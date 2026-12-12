@@ -1,30 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="2196227c-261f-4056-90b9-5095f1392d06" name="Changes" comment="init">
-      <change afterPath="$PROJECT_DIR$/src/styles/_vars.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/styles/colors.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/styles/layout.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/styles/media.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/styles/text.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="2196227c-261f-4056-90b9-5095f1392d06" name="Changes" comment="update stylů a komponent">
+      <change afterPath="$PROJECT_DIR$/public/maplibre/maplibre-gl-shared.mjs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/maplibre/maplibre-gl-worker.mjs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/maplibre/maplibre-gl.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/client/client.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/interactive-map/interactive-map.module.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/interactive-map/interactive-map.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/footer/footer.module.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/footer/footer.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/header/header.module.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/header/header.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/main-content/main-content.module.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/compositions/main-content/main-content.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/enums/device-width.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/device-hooks.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/lifecycle-hooks.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/pages/homepage.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/file.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/globe.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/next.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/window.svg" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page.module.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/icon/icon.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/icon/icon.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/input/text-box/text-box.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/input/text-box/text-box.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/link/link.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/link/link.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/list/li.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/list/list.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/list/list.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/list/list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/list/list.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/heading.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/heading.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/small.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/small.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/small.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/small.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/text-base.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text-base.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/text.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/text/text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/enums/iconType.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/enums/icon-type.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/_vars.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/_vars.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/layout.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/layout.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,8 +42,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript File" />
         <option value="SCSS File" />
+        <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -62,7 +71,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "javascript.preferred.runtime.type.id": "node",
     "js.debugger.nextJs.config.created.client": "true",
-    "last_opened_file_path": "/home/dlabaja/WebstormProjects/iniciativa-web",
+    "last_opened_file_path": "/home/dlabaja/WebstormProjects/mapa-bizaru/src/compositions/header",
     "list.type.of.created.stylesheet": "SCSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -75,16 +84,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/compositions/header" />
+      <recent name="$PROJECT_DIR$/src/compositions/footer" />
+      <recent name="$PROJECT_DIR$/public/maplibre" />
+      <recent name="$PROJECT_DIR$/src/components/interactive-map" />
       <recent name="$PROJECT_DIR$/src" />
-      <recent name="$PROJECT_DIR$/src/enums" />
-      <recent name="$PROJECT_DIR$/src/utils" />
-      <recent name="$PROJECT_DIR$/src/app/components" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/compositions" />
+      <recent name="$PROJECT_DIR$/public/maplibre" />
+      <recent name="$PROJECT_DIR$/public" />
       <recent name="$PROJECT_DIR$/src/components/text" />
       <recent name="$PROJECT_DIR$/src/enums" />
-      <recent name="$PROJECT_DIR$/src" />
-      <recent name="$PROJECT_DIR$" />
     </key>
   </component>
   <component name="RunManager" selected="npm.dev">
@@ -123,7 +134,7 @@
       <updated>1797074731896</updated>
       <workItem from="1797074732919" duration="2358000" />
       <workItem from="1797084699628" duration="340000" />
-      <workItem from="1797085052113" duration="3378000" />
+      <workItem from="1797085052113" duration="13921000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -133,7 +144,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797086210243</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="update stylů a komponent">
+      <option name="closed" value="true" />
+      <created>1797088440065</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797088440065</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -141,6 +160,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
-    <option name="LAST_COMMIT_MESSAGE" value="init" />
+    <MESSAGE value="update stylů a komponent" />
+    <option name="LAST_COMMIT_MESSAGE" value="update stylů a komponent" />
   </component>
 </project>

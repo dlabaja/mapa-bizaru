@@ -1,2 +1,2 @@
 # Mapa bizáru
-Sdílení míst kde se psaly dějiny
+Sdílení míst, kde se psaly dějiny

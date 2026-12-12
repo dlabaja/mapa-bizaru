@@ -1,4 +1,4 @@
-import {IconType} from "@/enums/iconType";
+import {IconType} from "@/enums/icon-type";
 import {Image} from "@/components/image/image";
 import {StaticImport} from "next/dist/shared/lib/get-img-props";
 
