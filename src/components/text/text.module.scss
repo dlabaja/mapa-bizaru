@@ -1,0 +1,69 @@
+@mixin align-classes($prefix: "") {
+  &.#{$prefix}align-center {
+    text-align: center;
+  }
+  &.#{$prefix}align-start {
+    text-align: start;
+  }
+  &.#{$prefix}align-end {
+    text-align: end;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.text {
+  @include align-classes()
+}
+
+.font-size-xxl {
+  font-size: $fontSizeXXL;
+}
+
+.font-size-xl {
+  font-size: $fontSizeXL;
+}
+
+.font-size-l {
+  font-size: $fontSizeL;
+}
+
+.font-size-ml {
+  font-size: $fontSizeML;
+}
+
+.font-size-m {
+  font-size: $fontSizeM;
+}
+
+.font-size-s {
+  font-size: $fontSizeS;
+}
+
+.font-size-xs {
+  font-size: $fontSizeXS;
+}
+
+.font-size-base {
+  font-size: $fontSizeBASE;
+}
+
+.font-size-sbase {
+  font-size: $fontSizeSBASE;
+}
+
+.color-default {
+  color: unset; // nastavuje body
+}
+
+.color-white {
+  color: $white;
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .text {
+    @include align-classes("mobile-")
+  }
+}

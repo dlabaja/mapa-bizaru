@@ -1,0 +1,92 @@
+$gap-values: (
+        4: 4px,
+        8: 8px,
+        16: 16px,
+        24: 24px,
+        32: 32px,
+        40: 40px,
+        48: 48px,
+        56: 56px,
+        64: 64px
+);
+
+@mixin gap-classes($prefix: "") {
+  @each $key, $value in $gap-values {
+    &.#{$prefix}gap-#{$key} {
+      gap: $value;
+    }
+  }
+}
+
+@mixin align-classes($prefix: "") {
+  &.#{$prefix}align-center {
+    align-items: center;
+  }
+  &.#{$prefix}align-flex-start {
+    align-items: flex-start;
+  }
+  &.#{$prefix}align-flex-end {
+    align-items: flex-end;
+  }
+}
+
+@mixin justify-classes($prefix: "") {
+  &.#{$prefix}justify-center {
+    justify-content: center;
+  }
+  &.#{$prefix}justify-flex-start {
+    justify-content: flex-start;
+  }
+  &.#{$prefix}justify-flex-end {
+    justify-content: flex-end;
+  }
+  &.#{$prefix}justify-space-around {
+    justify-content: space-around;
+  }
+  &.#{$prefix}justify-space-between {
+    justify-content: space-between;
+  }
+  &.#{$prefix}justify-stretch {
+    justify-content: stretch;
+  }
+}
+
+.flex {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+
+  @include gap-classes();
+  @include align-classes();
+  @include justify-classes();
+}
+
+.row {
+  flex-direction: row;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .flex {
+    @include gap-classes("mobile-");
+    @include align-classes("mobile-");
+    @include justify-classes("mobile-");
+  }
+  
+  .row {
+    &.responsive {
+      flex-direction: column;
+    }
+  }
+}
