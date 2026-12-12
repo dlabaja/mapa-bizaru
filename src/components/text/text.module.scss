@@ -1,22 +1,4 @@
-@mixin align-classes($prefix: "") {
-  &.#{$prefix}align-center {
-    text-align: center;
-  }
-  &.#{$prefix}align-start {
-    text-align: start;
-  }
-  &.#{$prefix}align-end {
-    text-align: end;
-  }
-}
-
-p {
-  margin: 0;
-}
-
-.text {
-  @include align-classes()
-}
+@use "text-base.module.scss";
 
 .font-size-xxl {
   font-size: $fontSizeXXL;
@@ -52,18 +34,4 @@ p {
 
 .font-size-sbase {
   font-size: $fontSizeSBASE;
-}
-
-.color-default {
-  color: unset; // nastavuje body
-}
-
-.color-white {
-  color: $white;
-}
-
-@media (max-width: $mediaQueryMobile) {
-  .text {
-    @include align-classes("mobile-")
-  }
 }

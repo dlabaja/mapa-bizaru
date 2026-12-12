@@ -1,5 +1,6 @@
 import {IconType} from "@/enums/iconType";
 import {Image} from "@/components/image/image";
+import {StaticImport} from "next/dist/shared/lib/get-img-props";
 
 interface Props {
     icon: IconType
@@ -11,7 +12,7 @@ export function Icon(props: Props) {
     const {icon, width, height} = props;
 
     const getImage = (icon: IconType) => {
-        return null;
+        return {} as StaticImport;
     }
 
     return <Image image={getImage(icon)} width={width} height={height} alt="icon"/>

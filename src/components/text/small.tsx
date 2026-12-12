@@ -1,5 +1,6 @@
 import styles from "./small.module.scss"
 import {ITextBaseProps} from "@/components/text/text-base";
+import {cn} from "@/utils/style-utils";
 
 interface Props extends ITextBaseProps {
     text: string
@@ -8,7 +9,7 @@ interface Props extends ITextBaseProps {
 export function Small(props: Props) {
     const {text} = props;
     
-    return <small className={styles.small}>
+    return <small className={cn(styles.small, styles.textBase)}>
         {text}
     </small>
 }

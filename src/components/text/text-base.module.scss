@@ -1,0 +1,29 @@
+@mixin align-classes($prefix: "") {
+  &.#{$prefix}align-center {
+    text-align: center;
+  }
+  &.#{$prefix}align-start {
+    text-align: start;
+  }
+  &.#{$prefix}align-end {
+    text-align: end;
+  }
+}
+
+.text-base {
+  @include align-classes();
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .text-base {
+    @include align-classes("mobile-");
+  }
+}
+
+.color-default {
+  color: unset; // nastavuje body
+}
+
+.color-white {
+  color: $white;
+}

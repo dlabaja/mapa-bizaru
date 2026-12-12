@@ -1,14 +1,4 @@
-@mixin align-classes($prefix: "") {
-  &.#{$prefix}align-center {
-    text-align: center;
-  }
-  &.#{$prefix}align-start {
-    text-align: start;
-  }
-  &.#{$prefix}align-end {
-    text-align: end;
-  }
-}
+@use "text-base.module.scss";
 
 h1 {
   font-size: $fontSizeXXXL;
@@ -22,29 +12,11 @@ h3 {
   font-size: $fontSizeL;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  margin: 0;
-}
-
-.color-default {
-  color: unset;
-}
-
-.color-white {
-  color: $white;
-}
-
 .heading {
-  font-family: "BebasNeue", sans-serif;
   font-weight: $fontWeightSemibold;
-  @include align-classes()
 }
 
 @media (max-width: $mediaQueryMobile) {
-  .heading {
-    @include align-classes("mobile-")
-  }
-
   h1 {
     font-size: $fontSizeXXL;
   }

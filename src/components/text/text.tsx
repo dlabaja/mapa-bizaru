@@ -41,7 +41,7 @@ export function Text(props: Props) {
 
     return <p
         className={cn(
-            styles.text,
+            styles.textBase,
             getFontSize(fontSize),
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true),

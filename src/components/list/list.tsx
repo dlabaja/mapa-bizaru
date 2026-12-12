@@ -4,15 +4,15 @@ import styles from "./list.module.scss"
 
 interface Props {
     type: ListType
-    children: ReactNode
+    items: ReactNode[]
 }
 
 export function List(props: Props) {
-    const {type, children} = props;
+    const {type, items} = props;
 
     const Elem = type;
 
     return <Elem className={styles.list}>
-        {children}
+        {items.map((x, i) => <li key={i}>{x}</li>)}
     </Elem>
 }
