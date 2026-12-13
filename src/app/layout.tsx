@@ -4,6 +4,7 @@ import "./globals.css";
 import {Footer} from "@/compositions/footer/footer";
 import {MainContent} from "@/compositions/main-content/main-content";
 import {Header} from "@/compositions/header/header";
+import {ContainerProvider} from "@/providers/container-provider";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -20,15 +21,17 @@ export const metadata: Metadata = {
     description: "Sdílení míst, kde se psaly dějiny"
 };
 
-export default function RootLayout({children}: LayoutProps<"/">) {
+export default async function RootLayout({children}: LayoutProps<"/">) {
     return (
         <html lang="cs" className={`${geistSans.variable} ${geistMono.variable}`}>
         <body>
-        <Header/>
-        <MainContent>
-            {children}
-        </MainContent>
-        <Footer/>
+        <ContainerProvider>
+            <Header/>
+            <MainContent>
+                {children}
+            </MainContent>
+            <Footer/>
+        </ContainerProvider>
         </body>
         </html>
     );

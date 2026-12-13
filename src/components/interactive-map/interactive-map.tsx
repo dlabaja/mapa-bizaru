@@ -3,7 +3,7 @@
 import {Map, setWorkerUrl} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
-import {useIsDesktop, useIsMobile} from "@/hooks/device-hooks";
+import {useIsDesktop} from "@/hooks/device-hooks";
 import {useMount} from "@/hooks/lifecycle-hooks";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
