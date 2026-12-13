@@ -1,8 +1,10 @@
-import {DeviceWidth} from "@/enums/device-width";
+import {useContainer} from "@/hooks/di-hooks";
 
 export function useIsDesktop() {
-    return window.innerWidth >= DeviceWidth.DESKTOP 
+    const container = useContainer()
+    return container.cradle.deviceService.isDesktopResolution
 }
 export function useIsMobile() {
-    return window.innerWidth <= DeviceWidth.MOBILE
+    const container = useContainer()
+    return container.cradle.deviceService.isMobileResolution
 }
