@@ -1,10 +1,10 @@
-import {useContainer} from "@/hooks/di-hooks";
+import {useService} from "@/hooks/container-hooks";
 
 export function useIsDesktop() {
-    const container = useContainer()
-    return container.cradle.deviceService.isDesktopResolution
+    const deviceService = useService("deviceService")
+    return deviceService.isDesktopResolution
 }
 export function useIsMobile() {
-    const container = useContainer()
-    return container.cradle.deviceService.isMobileResolution
+    const deviceService = useService("deviceService")
+    return deviceService.isMobileResolution
 }
