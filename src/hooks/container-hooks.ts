@@ -1,7 +1,6 @@
 import {useContext} from "react";
 import {ContainerContext} from "@/providers/container-provider";
 import {AppServices} from "@/containers/app-container";
-import {getServerContainer} from "@/containers/server-container";
 
 export function useContainer() {
     const context = useContext(ContainerContext);
@@ -12,6 +11,6 @@ export function useContainer() {
 }
 
 export function useService<T extends keyof AppServices>(serviceName: T) {
-    const container = getServerContainer();
+    const container = useContainer();
     return container.resolve(serviceName);
 }

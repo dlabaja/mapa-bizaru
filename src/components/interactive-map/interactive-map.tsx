@@ -8,13 +8,9 @@ import {useMount} from "@/hooks/lifecycle-hooks";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-interface Props {
-    sus: number
-}
-
 const containerName = "map";
 
-export function InteractiveMap(props: Props) {
+export function InteractiveMap() {
     const isDesktop = useIsDesktop()
 
     useMount(() => {
