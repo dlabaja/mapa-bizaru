@@ -3,10 +3,10 @@ import {Like} from "@/models/like";
 import {User} from "@/models/user";
 
 export interface Comment {
-    id: string
+    id: number
     authorId: string
     author: User
-    postId: string
+    postId: number
     post: Post
     datePublished: Date
     content: string
