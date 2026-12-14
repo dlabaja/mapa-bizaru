@@ -2,38 +2,45 @@ import {asClass, asFunction, AwilixContainer, Lifetime} from "awilix";
 import {DeviceServiceServer} from "@/services/device-service/device-service.server";
 import {AppContainer, AppServices, createAppContainer} from "@/containers/app-container";
 import {DatabaseService} from "@/services/database-service";
+import {MarkdownService} from "@/services/markdown-service";
+import {absPath} from "@/utils/path-utils";
 // import "server-only";
 
 let rootContainer: AwilixContainer<AppServices> | null = null;
 
-function createServerContainer() {
+async function createServerContainer() {
     const container = createAppContainer();
-    registerServer(container);
+    await registerServer(container);
 
     return container;
 }
 
-function registerServer(container: AppContainer) {
+async function registerServer(container: AppContainer) {
     const connectionString = process.env.DB_FILE_NAME;
     if (!connectionString) {
         throw new Error("Connection string not found");
     }
 
+    const markdownService = new MarkdownService(absPath("src/data/wiki"));
+    
     container.register({
         deviceService: asClass(DeviceServiceServer, {lifetime: Lifetime.SCOPED}),
         databaseService: asFunction(() => new DatabaseService(connectionString), {lifetime: Lifetime.SCOPED}),
+        markdownService: asFunction(() => markdownService, {lifetime: Lifetime.SINGLETON})
     });
+    
+    await markdownService.init();
 }
 
 // singletony nechá stejný, scoped a transient vytvoří znovu
-export function getServerContainer() {
+export async function getServerContainer() {
     if (!rootContainer) {
-        rootContainer = createServerContainer();        
+        rootContainer = await createServerContainer();        
     }
     return rootContainer.createScope();
 }
 
-export function getService<T extends keyof AppServices>(serviceName: T) {
-    const container = getServerContainer();
+export async function getService<T extends keyof AppServices>(serviceName: T) {
+    const container = await getServerContainer();
     return container.resolve(serviceName);
 }
