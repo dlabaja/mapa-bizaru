@@ -5,12 +5,17 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
 import {useIsDesktop} from "@/hooks/device-hooks";
 import {useMount} from "@/hooks/lifecycle-hooks";
+import {Point} from "@/models/point";
+
+interface Props {
+    points: Point[]
+}
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 const containerName = "map";
 
-export function InteractiveMap() {
+export function InteractiveMap(props: Props) {
     const isDesktop = useIsDesktop()
 
     useMount(() => {

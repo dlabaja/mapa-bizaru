@@ -1,10 +1,14 @@
 import {InteractiveMap} from "@/components/interactive-map/interactive-map";
-import {getService} from "@/containers/server-container";
+import {Point} from "@/models/point";
 
-export async function Homepage() {
-    const databaseService = await getService("databaseService");
+interface Props {
+    points: Point[]
+}
+
+export function Homepage(props: Props) {
+    const {points} = props;
     
     return <div style={{display: "flex", flex: 1}}>
-        <InteractiveMap/>
+        <InteractiveMap points={points}/>
     </div>
 }

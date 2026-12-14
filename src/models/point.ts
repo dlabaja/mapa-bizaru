@@ -6,5 +6,5 @@ export interface Point {
     lat: number // výška
     timeAdded: Date
     name: string
-    img: Media
+    img: Media|null
 }

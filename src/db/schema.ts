@@ -1,4 +1,4 @@
-import {integer, primaryKey, real, snakeCase, sqliteTable, text} from "drizzle-orm/sqlite-core";
+import {integer, primaryKey, real, snakeCase, text} from "drizzle-orm/sqlite-core";
 import {defineRelations, sql} from "drizzle-orm";
 import {user} from "@/auth/auth-schema";
 import {MediaType} from "@/enums/media-type";
@@ -37,12 +37,12 @@ export const point = snakeCase.table("point", {
 
 export const wiki = snakeCase.table("wiki", {
     id: integer().primaryKey(),
-    title: text()
+    title: text().notNull()
 })
 
 export const media = snakeCase.table("media", {
     id: integer().primaryKey(),
-    ownerId: integer(),
+    ownerId: integer().notNull(),
     mediaOwner: integer().$type<MediaOwner>().notNull(),
     src: text().notNull(),
     type: integer().$type<MediaType>().notNull()
@@ -63,8 +63,8 @@ export const comment = snakeCase.table("comment", {
         .references(() => user.id, {onDelete: "cascade"}),
     postId: integer()
         .references(() => post.id, {onDelete: "cascade"}),
-    datePublished: date(),
-    content: text(),
+    datePublished: date().notNull(),
+    content: text().notNull(),
 });
 
 export const dataRelations = defineRelations(

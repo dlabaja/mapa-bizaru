@@ -44,3 +44,8 @@ export async function getService<T extends keyof AppServices>(serviceName: T) {
     const container = await getServerContainer();
     return container.resolve(serviceName);
 }
+
+export async function getDb() {
+    const container = await getServerContainer();
+    return container.resolve("databaseService").db;
+}
