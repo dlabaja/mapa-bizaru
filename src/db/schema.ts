@@ -1,11 +1,11 @@
-import {integer, primaryKey, real, sqliteTable, text} from "drizzle-orm/sqlite-core";
+import {integer, primaryKey, real, snakeCase, sqliteTable, text} from "drizzle-orm/sqlite-core";
 import {defineRelations, sql} from "drizzle-orm";
 import {user} from "@/auth/auth-schema";
 import {MediaType} from "@/enums/media-type";
 import {LikedType} from "@/enums/liked-type";
 import {MediaOwner} from "@/enums/media-owner";
 
-export const userProfile = sqliteTable("user-profile", {
+export const userProfile =  snakeCase.table("user-profile", {
     // user.id == userProfile.id
     id: text().primaryKey()
         // při smazání fk se smaže i tenhle záznam
@@ -17,7 +17,7 @@ export const userProfile = sqliteTable("user-profile", {
     facebook: text()
 });
 
-export const post = sqliteTable("post", {
+export const post = snakeCase.table("post", {
     id: integer().primaryKey(),
     authorId: text()
         .references(() => user.id, {onDelete: "cascade"}),
@@ -27,7 +27,7 @@ export const post = sqliteTable("post", {
     content: text().notNull()
 });
 
-export const point = sqliteTable("point", {
+export const point = snakeCase.table("point", {
     id: integer().primaryKey(),
     long: real().notNull(),
     lat: real().notNull(),
@@ -35,12 +35,12 @@ export const point = sqliteTable("point", {
     name: text().unique().notNull(),
 });
 
-export const wiki = sqliteTable("wiki", {
+export const wiki = snakeCase.table("wiki", {
     id: integer().primaryKey(),
     title: text()
 })
 
-export const media = sqliteTable("media", {
+export const media = snakeCase.table("media", {
     id: integer().primaryKey(),
     ownerId: integer(),
     mediaOwner: integer().$type<MediaOwner>().notNull(),
@@ -48,7 +48,7 @@ export const media = sqliteTable("media", {
     type: integer().$type<MediaType>().notNull()
 });
 
-export const like = sqliteTable("like", {
+export const like = snakeCase.table("like", {
         likedId: integer(),
         userId: text().references(() => user.id, {onDelete: "cascade"}),
         likedType: integer().$type<LikedType>().notNull()
@@ -57,7 +57,7 @@ export const like = sqliteTable("like", {
         primaryKey({columns: [table.likedId, table.userId, table.likedType]}),
     ]);
 
-export const comment = sqliteTable("comment", {
+export const comment = snakeCase.table("comment", {
     id: integer().primaryKey(),
     authorId: text()
         .references(() => user.id, {onDelete: "cascade"}),

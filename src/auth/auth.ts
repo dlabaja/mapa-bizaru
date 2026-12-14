@@ -1,12 +1,11 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { drizzle } from "drizzle-orm/better-sqlite3";
 import * as schema from "./auth-schema";
-import Database from "better-sqlite3";
+import {getService} from "@/containers/server-container";
 
-const db = drizzle(new Database("database.sqlite"), { schema });
+const databaseService = await getService("databaseService");
 
 export const auth = betterAuth({
-  database: drizzleAdapter(db, { provider: "sqlite", schema }),
+  database: drizzleAdapter(databaseService.db, { provider: "sqlite", schema }),
   baseURL: "http://localhost:3000/",
 });
