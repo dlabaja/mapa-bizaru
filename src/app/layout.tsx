@@ -18,7 +18,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     title: "Mapa bizáru",
-    description: "Sdílení míst, kde se psaly dějiny"
+    description: "Sdílení míst, kde se psaly dějiny",
+    manifest: "/site.webmanifest"
 };
 
 export default async function RootLayout({children}: LayoutProps<"/">) {
