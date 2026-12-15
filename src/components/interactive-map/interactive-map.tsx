@@ -40,19 +40,27 @@ async function renderMap(map: Map, points: Point[]) {
         }
     });
 
+    // 256x256
     map.addLayer({
         id: "points-img",
         type: "symbol",
         source: "points",
         layout: {
             'icon-image': ["get", "src"],
-            "icon-size": 0.1,
+            "icon-size": [
+                "interpolate",
+                ["linear"],
+                ["zoom"],
+                2, 0.0675,
+                6, 0.125,
+                10, 0.25,
+                14, 0.375,
+                18, 0.75
+            ],
             "icon-anchor": "bottom",
-            // get the year from the source's "year" property
-            //'text-field': ['get', 'year'],
-            'text-font': ['Noto Sans Regular'],
-            'text-offset': [0, 1.25],
-            'text-anchor': 'top',
+            "icon-offset": [0, -140], // 40 nahoru
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true
         }
     });
 
@@ -62,13 +70,19 @@ async function renderMap(map: Map, points: Point[]) {
         source: "points",
         layout: {
             'icon-image': "custom-marker",
-            "icon-size": 0.1,
+            "icon-size": [
+                "interpolate",
+                ["linear"],
+                ["zoom"],
+                2, 0.05,
+                6, 0.1,
+                10, 0.2,
+                14, 0.3,
+                18, 0.6
+            ],
             "icon-anchor": "bottom",
-            // get the year from the source's "year" property
-            //'text-field': ['get', 'year'],
-            'text-font': ['Noto Sans Regular'],
-            'text-offset': [0, 1.25],
-            'text-anchor': 'top',
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true
         }
     });
 }
@@ -91,7 +105,8 @@ export function InteractiveMap(props: Props) {
         
         map.on("styleimagemissing", async (e) => {
             const src = e.id;
-            if (!e.id.startsWith("_next")) {
+            // jinak to načítá i missing ikony mapy
+            if (!e.id.startsWith("/maplibre/markers/")) {
                 return;
             }
             console.log("sus")
