@@ -1,18 +1,17 @@
 import {Route} from "@/router/route";
 import styles from "./link.module.scss"
 import {ReactNode} from "react";
+import LinkNext from "next/link"
 
 interface Props {
     route: Route | string
-    mail?: boolean
     children: ReactNode
 }
 
 export function Link(props: Props) {
-    const {route, children, mail} = props;
-    const href = mail ? `mailto:${route}` : route;
+    const {route, children} = props;
 
-    return <a href={href} className={styles.link}>
+    return <LinkNext href={route} className={styles.link}>
         {children}
-    </a>
+    </LinkNext>
 }

@@ -1,3 +1,20 @@
 .header {
+  display: flex;
   height: $headerHeight;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $offset;
+  max-height: 50px;
+}
+
+.title > img {
+  max-height: 50px;
+  max-width: 50px;
+  width: fit-content;
 }

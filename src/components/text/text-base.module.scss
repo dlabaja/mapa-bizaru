@@ -1,3 +1,5 @@
+@use "@/styles/vars" as *;
+
 @mixin align-classes($prefix: "") {
   &.#{$prefix}align-center {
     text-align: center;
