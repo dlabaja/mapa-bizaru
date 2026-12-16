@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   sassOptions: {
     loadPaths: [path.join(process.cwd(), "src/styles")],
-    additionalData: `@use "vars" as *;`,
+    additionalData: `@use "@/styles/_vars" as *;`, 
   },
 };
 

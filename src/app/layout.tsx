@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import {Patrick_Hand} from "next/font/google";
-import "./globals.css";
+import "./globals.scss";
 import {Footer} from "@/compositions/footer/footer";
 import {MainContent} from "@/compositions/main-content/main-content";
 import {Header} from "@/compositions/header/header";

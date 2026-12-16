@@ -1,5 +1,3 @@
-@use "@/styles/vars" as *;
-
 @mixin align-classes($prefix: "") {
   &.#{$prefix}align-center {
     text-align: center;
@@ -12,20 +10,20 @@
   }
 }
 
-.text-base {
+.textBase {
   @include align-classes();
 }
 
 @media (max-width: $mediaQueryMobile) {
-  .text-base {
+  .textBase {
     @include align-classes("mobile-");
   }
 }
 
-.color-default {
+.colorDefault {
   color: unset; // nastavuje body
 }
 
-.color-white {
+.colorWhite {
   color: $white;
 }

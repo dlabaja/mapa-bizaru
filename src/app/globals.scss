@@ -25,3 +25,29 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+h1 {
+  font-size: $fontSizeXXL;
+}
+
+h2 {
+  font-size: $fontSizeXL;
+}
+
+h3 {
+  font-size: $fontSizeL;
+}
+
+@media (max-width: $mediaQueryMobile) {
+  h1 {
+    font-size: $fontSizeXL;
+  }
+
+  h2 {
+    font-size: $fontSizeL;
+  }
+
+  h3 {
+    font-size: $fontSizeML;
+  }
+}

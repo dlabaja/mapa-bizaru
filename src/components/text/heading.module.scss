@@ -1,31 +1,3 @@
-@use "text-base.module.scss";
-
-h1 {
-  font-size: $fontSizeXXXL;
-}
-
-h2 {
-  font-size: $fontSizeXL;
-}
-
-h3 {
-  font-size: $fontSizeL;
-}
-
 .heading {
   font-weight: $fontWeightSemibold;
-}
-
-@media (max-width: $mediaQueryMobile) {
-  h1 {
-    font-size: $fontSizeXXL;
-  }
-
-  h2 {
-    font-size: $fontSizeL;
-  }
-
-  h3 {
-    font-size: $fontSizeML;
-  }
 }

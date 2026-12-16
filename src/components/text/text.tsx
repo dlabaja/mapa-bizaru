@@ -1,4 +1,5 @@
 import {FontSize, FontWeight, LineHeight, TextColor} from "@/enums/text";
+import baseStyles from "./text-base.module.scss"
 import styles from "./text.module.scss"
 import {cn} from "@/utils/style-utils";
 import { CSSProperties } from "react";
@@ -19,7 +20,7 @@ export function Text(props: Props) {
     const getFontSize = (fontSize: FontSize) => {
         switch (fontSize) {
             case FontSize.SBASE_12:
-                return styles.fontSizeSBase
+                return styles.fontSizeSbase
             case FontSize.BASE_14:
                 return styles.fontSizeBase
             case FontSize.XS_16:
@@ -38,10 +39,12 @@ export function Text(props: Props) {
                 return styles.fontSizeXxl
         }
     }
+    
+    console.log(styles, styles.textBase, getFontSize(fontSize))
 
     return <p
         className={cn(
-            styles.textBase,
+            baseStyles.textBase,
             getFontSize(fontSize),
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true),
