@@ -1,0 +1,50 @@
+$buttonWidth: 25px;
+
+.container {
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+  height: 100%;
+  top: 0;
+  right: 0;
+  transform: translateX(0);
+  z-index: 10; // kvůli štítku map, kterej má z-index 2 a nejde ho překrýt
+  transition: transform 0.15s ease;
+}
+
+.hidden {
+  transform: translateX(calc(100% - $buttonWidth));
+  transition: transform 0.15s ease;
+}
+
+.buttonContainer {
+  position: relative;
+  left: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.button {
+  width: $buttonWidth;
+  height: 50px;
+  border: none;
+  background: $white;
+  cursor: pointer;
+  font-size: 40px;
+  color: $iron;
+  border-radius: $borderRadiusBase 0 0 $borderRadiusBase;
+  transition: width 0.15s ease, color 0.15s ease;
+  box-shadow: -6px 0 0.2em -4px $aluminium;
+}
+
+.button:hover {
+  color: $default;
+  transition: color 0.15s ease;
+}
+
+.content {
+  background: $white;
+  box-shadow: -2px 0 0.2em $aluminium;
+  padding: $offset;
+  min-width: 100px;
+}

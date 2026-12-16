@@ -1,7 +1,7 @@
 "use client"
 
-import {InteractiveMap} from "@/components/interactive-map/interactive-map";
 import {Point} from "@/models/point";
+import {HomepageMap} from "@/compositions/pages/homepage/homepage-map/homepage-map";
 
 interface Props {
     points: Point[]
@@ -10,7 +10,5 @@ interface Props {
 export function Homepage(props: Props) {
     const {points} = props;
     
-    return <div style={{display: "flex", flex: 1}}>
-        <InteractiveMap points={points}/>
-    </div>
+    return <HomepageMap points={points}/>
 }
