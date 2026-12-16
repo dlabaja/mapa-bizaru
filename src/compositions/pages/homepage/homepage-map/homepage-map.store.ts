@@ -5,8 +5,9 @@ import {getMarkdownAction} from "@/actions/point-actions";
 import {getPostsByPointIdAction} from "@/actions/post-actions";
 
 export class HomepageMapStore {
-    private _requestId: number = 0;
-    private _currentPointId: number = -1;
+    private _requestId = 0;
+    private _currentPointId = -1;
+    public drawerOpen = false;
     public point: Point | null = null;
     public markdown: string | null = null;
     public posts: Post[] | null = null;

@@ -1,9 +1,12 @@
 import {Drawer} from "@/components/drawer/drawer";
 import styles from "./map-drawer.module.scss";
 import {Point} from "@/models/point";
-import {Heading} from "@/components/text/heading";
 import {Post} from "@/models/post";
 import {observer} from "mobx-react-lite";
+import {MapPointInfo} from "@/compositions/pages/homepage/map-point-info/map-point-info";
+import {Tabs} from "@/components/tabs/tabs";
+import {ReactNode, useState} from "react";
+import {MapPosts} from "@/compositions/pages/homepage/map-posts/map-posts";
 
 interface Props {
     open: boolean
@@ -13,29 +16,35 @@ interface Props {
     posts: Post[] | null
 }
 
-interface PointInfoProps {
-    point: Point
-    markdown: string | null
-}
-
 export const MapDrawer = observer((props: Props) => {
-    const {open, onToggle, point, markdown} = props;
+    const {open, onToggle, point, markdown, posts} = props;
+    const [tabIndex, setTabIndex] = useState<number>(0);
 
-
+    function getTabContent(tabIndex: number) {
+        if (!point) {
+            return null;
+        }
+        
+        switch (tabIndex) {
+            case 0:
+                return <MapPointInfo point={point} markdown={markdown}/>
+            case 1:
+                return <MapPosts posts={posts || []}/>
+        }
+    }
+    
     return <div className={styles.container}>
         <Drawer open={open} onToggle={onToggle}>
-            {point ? <PointInfo point={point} markdown={markdown}/>
-                : <div>nejdřív klikni na bod na mapě</div>}
+            <Tabs
+                titles={["Info", "Příspěvky"]}
+                onChange={(i) => {
+                    setTabIndex(i);
+                }}
+            />
+            {point
+                ? getTabContent(tabIndex)
+                : <div>nejdřív klikni na bod na mapě</div>
+            }
         </Drawer>
-    </div>
-})
-
-const PointInfo = observer((props: PointInfoProps) => {
-    const {point, markdown} = props;
-    console.log(markdown)
-
-    return <div>
-        <Heading text={point.name} level={1}/>
-        <div dangerouslySetInnerHTML={{__html: markdown || ""}}></div>
     </div>
 })
