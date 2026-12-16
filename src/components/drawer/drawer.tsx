@@ -1,6 +1,7 @@
 import {ReactNode} from "react";
 import styles from "./drawer.module.scss"
 import {cn} from "@/utils/style-utils";
+import {observer} from "mobx-react-lite";
 
 interface Props {
     open: boolean
@@ -8,7 +9,7 @@ interface Props {
     children: ReactNode
 }
 
-export function Drawer(props: Props) {
+export const Drawer = observer((props: Props) => {
     const {open, onToggle, children} = props;
     
     return <div className={cn(styles.container, !open && styles.hidden)}>
@@ -21,4 +22,4 @@ export function Drawer(props: Props) {
             {children}
         </div>
     </div>
-}
+})

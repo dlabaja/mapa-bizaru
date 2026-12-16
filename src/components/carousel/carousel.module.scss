@@ -1,0 +1,54 @@
+.container {
+  display: flex;
+  position: relative;
+}
+
+// fake tlačítko, líp se na to pak kliká
+// ukradeno z instagramu
+.button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: calc(50% - 30px);
+  width: 40px;
+  height: 60px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.buttonContent {
+  background: $white;
+  color: $black;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  border: 1px solid black;
+  font-size: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.button:hover > .buttonContent {
+  background: $aluminium;
+}
+
+.left {
+  left: 0;
+  justify-content: start;
+}
+
+.right {
+  right: 0;
+  justify-content: end;
+}
+
+.media {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.hidden {
+  display: none;
+}
