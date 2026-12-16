@@ -5,6 +5,8 @@ import {MediaType} from "@/enums/media-type";
 import {LikedType} from "@/enums/liked-type";
 import {MediaOwner} from "@/enums/media-owner";
 
+// autoIncrement -> nikdy se nepoužije pk, který už v databázi někdy byl (můžou být díry)
+
 export const userProfile =  snakeCase.table("user-profile", {
     // user.id == userProfile.id
     id: text().primaryKey()
@@ -19,7 +21,7 @@ export const userProfile =  snakeCase.table("user-profile", {
 
 export const post = snakeCase.table("post", {
     id: integer().primaryKey(),
-    authorId: text()
+    authorId: text().notNull()
         .references(() => user.id, {onDelete: "cascade"}),
     pointId: integer()
         .references(() => point.id, {onDelete: "cascade"}),
@@ -28,7 +30,7 @@ export const post = snakeCase.table("post", {
 });
 
 export const point = snakeCase.table("point", {
-    id: integer().primaryKey(),
+    id: integer().primaryKey({autoIncrement: true}),
     long: real().notNull(),
     lat: real().notNull(),
     timeAdded: date().notNull(),
@@ -36,7 +38,8 @@ export const point = snakeCase.table("point", {
 });
 
 export const wiki = snakeCase.table("wiki", {
-    id: integer().primaryKey(),
+    id: integer().primaryKey()
+        .references(() => point.id, {onDelete: "cascade"}),
     title: text().notNull()
 })
 

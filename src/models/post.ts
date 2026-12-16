@@ -5,14 +5,14 @@ import {Comment} from "@/models/comment";
 import {Like} from "@/models/like";
 
 export interface Post {
-    id: string
+    id: number
     authorId: string
-    author: User
-    pointId: string
-    point: Point
-    comments: Comment[]
-    likes: Like[]
+    author?: User
+    pointId: number
+    point?: Point
+    comments?: Comment[]
+    likes?: Like[]
     datePublished: Date
     content: string
-    media: Media[]
+    media?: Media[]
 }
