@@ -119,6 +119,10 @@ export function InteractiveMap(props: Props) {
                 console.error(`${src} can't load`)
             }
         })
+        
+        map.on("dblclick", "points", (e) => {
+            e.preventDefault();
+        })
 
         map.on("click", "points", (e) => {
             if (!e.features) {
