@@ -40,8 +40,6 @@ export function Text(props: Props) {
         }
     }
     
-    console.log(styles, styles.textBase, getFontSize(fontSize))
-
     return <p
         className={cn(
             baseStyles.textBase,
