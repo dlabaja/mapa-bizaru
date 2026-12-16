@@ -10,25 +10,32 @@ import rehypeStringify from "rehype-stringify";
 // do budoucna možná rozšířím o další markdowny
 export class MarkdownService {
     private readonly _markdownDir: string;
+    private readonly _markdowns = new Map<number, string>();
 
     constructor(markdownDir: string) {
         this._markdownDir = markdownDir;
     }
 
     public async init() {
-        const contents = await initMarkdownWithCache(this._markdownDir);
-        for (const content of contents) {
-            await this.parseMarkdown(content)
+        const markdowns = await initMarkdownWithCache(this._markdownDir);
+        for (const markdown of markdowns) {
+            const html = await this.parseMarkdown(markdown.content);
+            this._markdowns.set(parseInt(markdown.id), html);
         }
+    }
+    
+    public getMarkdown(pointId: number) {
+        return this._markdowns.get(pointId);
     }
 
     private async parseMarkdown(content: string) {
-        return await unified() // spojuje remark a rehype, předávání AST
+        const file = await unified() // spojuje remark a rehype, předávání AST
             .use(remarkParse)       // markdown string -> markdown AST
             .use(remarkRehype)      // markdown AST -> HTML AST
             .use(rehypeSanitize)    // sanitizace HTML AST
             .use(rehypeStringify)   // HTML.toString()
             .process(content);
+        return file.toString();
     }
 }
 
@@ -38,8 +45,9 @@ async function initMarkdownWithCache(markdownDir: string) {
     const filenames = await fs.promises.readdir(markdownDir, {recursive: true});
     for (const filename of filenames) {
         const full = path.join(markdownDir, filename);
+        const id = path.basename(filename, ".md");
         const content = await fs.promises.readFile(full, {encoding: "utf-8"});
-        contents.push(content);
+        contents.push({id, content});
     }
     return contents
 }

@@ -1,13 +1,8 @@
 import {Homepage} from "@/pages/homepage";
-import {getDb} from "@/containers/server-container";
+import {getPointsAction} from "@/actions/point-actions";
 
 export default async function Page() {
-    const db = await getDb();
-    const points = await db.query.point.findMany({
-      with: {
-        img: true
-      }      
-    })
+    const points = await getPointsAction()
 
     return <Homepage points={points}/>
 }

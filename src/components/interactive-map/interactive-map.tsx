@@ -8,6 +8,7 @@ import point from "@/assets/icons/point.webp"
 
 interface Props {
     points: Point[]
+    onPointClick: (point: Point) => void
 }
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -31,7 +32,8 @@ async function renderMap(map: Map, points: Point[]) {
                         coordinates: [point.long, point.lat]
                     },
                     properties: {
-                        "src": point.img?.src
+                        src: point.img?.src,
+                        point: point
                     }
                 }
             })
@@ -86,7 +88,7 @@ async function renderMap(map: Map, points: Point[]) {
 }
 
 export function InteractiveMap(props: Props) {
-    const {points} = props;
+    const {points, onPointClick} = props;
     const isDesktop = useIsDesktop()
 
     useMount(() => {
@@ -104,21 +106,36 @@ export function InteractiveMap(props: Props) {
         map.on("styleimagemissing", async (e) => {
             const src = e.id;
             // jinak to načítá i missing ikony mapy
-            if (!e.id.startsWith("/maplibre/markers/")) {
+            if (!src.startsWith("/maplibre/markers/")) {
                 return;
             }
-            console.log("sus")
             try {
                 const img = await map.loadImage(src);
-                if (!map.hasImage(e.id)) {
-                    map.addImage(e.id, img.data)
+                if (!map.hasImage(src)) {
+                    map.addImage(src, img.data)
                 }
             }
             catch {
-                
+                console.error(`${src} can't load`)
             }
-            
         })
+
+        map.on("click", "points", (e) => {
+            if (!e.features) {
+                return;
+            }
+
+            const point = e.features[0].properties.point as Point;
+            onPointClick(point);
+        });
+
+        map.on('mouseenter', 'points', () => {
+            map.getCanvas().style.cursor = 'pointer';
+        });
+
+        map.on('mouseleave', 'points', () => {
+            map.getCanvas().style.cursor = '';
+        });
     })
 
     return <div id={containerName} className={styles.map}/>
