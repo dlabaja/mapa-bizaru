@@ -1,21 +1,15 @@
 import type {Metadata} from "next";
-import {Geist, Geist_Mono} from "next/font/google";
+import {Patrick_Hand} from "next/font/google";
 import "./globals.css";
 import {Footer} from "@/compositions/footer/footer";
 import {MainContent} from "@/compositions/main-content/main-content";
 import {Header} from "@/compositions/header/header";
 import {ContainerProvider} from "@/providers/container-provider";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
+const patrickHand = Patrick_Hand({
+    subsets: ["latin", "latin-ext"],
+    weight: ["400"]
 });
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
     title: "Mapa bizáru",
     description: "Sdílení míst, kde se psaly dějiny",
@@ -24,7 +18,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({children}: LayoutProps<"/">) {
     return (
-        <html lang="cs" className={`${geistSans.variable} ${geistMono.variable}`}>
+        <html lang="cs" className={patrickHand.className}>
         <body>
         <ContainerProvider>
             <Header/>
