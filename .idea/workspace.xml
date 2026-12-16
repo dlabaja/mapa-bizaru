@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="2196227c-261f-4056-90b9-5095f1392d06" name="Changes" comment="mapa s markerem">
-      <change afterPath="$PROJECT_DIR$/src/assets/icons/point.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/interactive-map/interactive-map.store.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/containers/ssr-container.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+    <list default="true" id="2196227c-261f-4056-90b9-5095f1392d06" name="Changes" comment="stuff">
+      <change afterPath="$PROJECT_DIR$/src/app/not-found.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sus.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/button/button.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/button/button.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/input/text-box/text-box.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/input/text-box/text-box.module.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/interactive-map/interactive-map.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/interactive-map/interactive-map.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/compositions/footer/footer.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/compositions/footer/footer.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/providers/container-provider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/providers/container-provider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/router/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/router/route.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/markdown-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/markdown-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/heading.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/heading.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/small.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/small.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/small.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/small.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/text-base.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text-base.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/text.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/text/text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/text/text.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/compositions/header/header.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/compositions/header/header.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/pages/api/auth/[...all].ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/auth/[...all].ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/pages/homepage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/pages/homepage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/text.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/text.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,8 +42,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="SCSS File" />
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -71,6 +76,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.sus.js.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
@@ -107,18 +113,21 @@
       <recent name="$PROJECT_DIR$/src/app" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/src/app" />
       <recent name="$PROJECT_DIR$/public/maplibre/markers" />
       <recent name="$PROJECT_DIR$/src/assets/icons" />
       <recent name="$PROJECT_DIR$/public" />
-      <recent name="$PROJECT_DIR$/src/app" />
-      <recent name="$PROJECT_DIR$/src/services" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.dev">
+  <component name="RunManager" selected="Node.js.sus.js">
     <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
       <method v="2" />
     </configuration>
     <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="sus.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/sus.js" working-dir="$PROJECT_DIR$/src">
       <method v="2" />
     </configuration>
     <configuration name="dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
@@ -164,6 +173,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="npm.dev" />
+        <item itemvalue="Node.js.sus.js" />
         <item itemvalue="npm.drizzle-migrate" />
         <item itemvalue="npm.migrate" />
         <item itemvalue="npm.install-deps" />
@@ -192,7 +202,7 @@
       <workItem from="1797277278771" duration="225000" />
       <workItem from="1797277536371" duration="12163000" />
       <workItem from="1797364115881" duration="57000" />
-      <workItem from="1797364184733" duration="12769000" />
+      <workItem from="1797364184733" duration="15699000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -378,11 +388,62 @@
       <option name="project" value="LOCAL" />
       <updated>1797376169043</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="mapa s dynamickým markerem">
+      <option name="closed" value="true" />
+      <created>1797378897666</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1797378897666</updated>
+    </task>
+    <task id="LOCAL-00025" summary="markdown use cache (kvůli fs), je to stejně jedno protože je to singleton">
+      <option name="closed" value="true" />
+      <created>1797379380269</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1797379380269</updated>
+    </task>
+    <task id="LOCAL-00026" summary="ssr container">
+      <option name="closed" value="true" />
+      <created>1797379390895</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1797379390895</updated>
+    </task>
+    <task id="LOCAL-00027" summary="font">
+      <option name="closed" value="true" />
+      <created>1797379404880</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1797379404880</updated>
+    </task>
+    <task id="LOCAL-00028" summary="stuff">
+      <option name="closed" value="true" />
+      <created>1797379410499</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1797379410499</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
@@ -400,11 +461,15 @@
     <MESSAGE value="první migrace" />
     <MESSAGE value="knihovny" />
     <MESSAGE value="markdown service" />
-    <MESSAGE value="stuff" />
     <MESSAGE value="první select + tweaky db" />
     <MESSAGE value="ikony + manifest" />
     <MESSAGE value="header + footer" />
     <MESSAGE value="mapa s markerem" />
-    <option name="LAST_COMMIT_MESSAGE" value="mapa s markerem" />
+    <MESSAGE value="mapa s dynamickým markerem" />
+    <MESSAGE value="markdown use cache (kvůli fs), je to stejně jedno protože je to singleton" />
+    <MESSAGE value="ssr container" />
+    <MESSAGE value="font" />
+    <MESSAGE value="stuff" />
+    <option name="LAST_COMMIT_MESSAGE" value="stuff" />
   </component>
 </project>

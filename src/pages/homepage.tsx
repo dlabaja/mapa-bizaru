@@ -1,3 +1,5 @@
+"use client"
+
 import {InteractiveMap} from "@/components/interactive-map/interactive-map";
 import {Point} from "@/models/point";
 

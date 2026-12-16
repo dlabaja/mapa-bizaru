@@ -1,5 +1,3 @@
-"use client"
-
 import {Map, setWorkerUrl} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
