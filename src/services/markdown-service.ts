@@ -16,10 +16,8 @@ export class MarkdownService {
     }
 
     public async init() {
-        const filenames = await fs.promises.readdir(this._markdownDir, {recursive: true});
-        for (const filename of filenames) {
-            const full = path.join(this._markdownDir, filename);
-            const content = await fs.promises.readFile(full, {encoding: "utf-8"});
+        const contents = await initMarkdownWithCache(this._markdownDir);
+        for (const content of contents) {
             await this.parseMarkdown(content)
         }
     }
@@ -32,4 +30,16 @@ export class MarkdownService {
             .use(rehypeStringify)   // HTML.toString()
             .process(content);
     }
+}
+
+async function initMarkdownWithCache(markdownDir: string) {
+    "use cache"
+    const contents = [];
+    const filenames = await fs.promises.readdir(markdownDir, {recursive: true});
+    for (const filename of filenames) {
+        const full = path.join(markdownDir, filename);
+        const content = await fs.promises.readFile(full, {encoding: "utf-8"});
+        contents.push(content);
+    }
+    return contents
 }
