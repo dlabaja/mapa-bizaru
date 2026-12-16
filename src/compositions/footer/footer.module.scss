@@ -16,7 +16,7 @@
 
 .icons {
   display: flex;
-  gap: $offset / 2;
+  gap: calc($offset / 2);
 }
 
 .icon {

@@ -58,7 +58,7 @@ async function renderMap(map: Map, points: Point[]) {
                 18, 0.75
             ],
             "icon-anchor": "bottom",
-            "icon-offset": [0, -140], // 40 nahoru
+            "icon-offset": [0, -140], // 140 nahoru
             "icon-allow-overlap": true,
             "icon-ignore-placement": true
         }
