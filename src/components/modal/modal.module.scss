@@ -1,0 +1,20 @@
+.modal {
+  border: 2px solid black;
+  border-radius: $borderRadiusBase;
+  padding: $offset;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.button {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}

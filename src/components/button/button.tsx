@@ -7,11 +7,13 @@ interface Props {
     onClick: () => void
     type: ButtonType
     fullWidth?: boolean
+    command?: string
+    commandFor?: string
     children: ReactNode
 }
 
 export function Button(props: Props) {
-    const {onClick, type, children, fullWidth} = props;
+    const {onClick, type, children, fullWidth, command, commandFor} = props;
 
     const getType = (type: ButtonType) => {
         switch (type) {
@@ -28,6 +30,8 @@ export function Button(props: Props) {
             getType(type),
             fullWidth && styles.fullWidth)}
         onClick={() => onClick()}
+        command={command}
+        commandfor={commandFor}
     >
         {children}
     </button>
