@@ -27,9 +27,9 @@ export const MapDrawer = observer((props: Props) => {
         
         switch (tabIndex) {
             case 0:
-                return <MapPointInfo point={point} markdown={markdown}/>
+                return <MapPointInfo point={point} markdown={markdown} key={0}/>
             case 1:
-                return <MapPosts posts={posts || []}/>
+                return <MapPosts posts={posts || []} key={1}/>
         }
     }
     

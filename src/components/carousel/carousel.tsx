@@ -20,13 +20,15 @@ export const Carousel = observer((props: Props) => {
     function getMediaByType(media: Media, index: number) {
         switch (media.type) {
             case MediaType.IMAGE:
-                return <img 
+                return <img
+                    key={index}
                     src={media.src} 
                     alt={"post"} 
                     className={cn(styles.media, index !== currentIndex && styles.hidden)}
                 />
             case MediaType.VIDEO:
-                return <video 
+                return <video
+                    key={index}
                     src={media.src} 
                     controls
                     className={cn(styles.media, index !== currentIndex && styles.hidden)}
@@ -39,7 +41,6 @@ export const Carousel = observer((props: Props) => {
             onClick={() => {
                 setCurrentIndex(currentIndex - 1);
             }}
-            disabled={currentIndex === 0}
             className={cn(styles.button, styles.left, currentIndex === 0 && styles.hidden)}
         >
             <div className={cn(styles.buttonContent)}>

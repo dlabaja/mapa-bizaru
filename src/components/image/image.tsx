@@ -4,7 +4,7 @@ import ImageNext from "next/image";
 import {StaticImport} from "next/dist/shared/lib/get-img-props";
 
 interface Props {
-    image: StaticImport
+    image: StaticImport|string
     alt: string
     width?: number
     height?: number
