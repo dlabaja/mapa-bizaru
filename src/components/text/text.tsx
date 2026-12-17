@@ -15,7 +15,7 @@ interface Props extends ITextBaseProps {
 }
 
 export function Text(props: Props) {
-    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight, textColor} = props;
+    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight, textColor, noWrap} = props;
 
     const getFontSize = (fontSize: FontSize) => {
         switch (fontSize) {
@@ -46,6 +46,7 @@ export function Text(props: Props) {
             getFontSize(fontSize),
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true),
+            noWrap && baseStyles.noWrap,
             getTextColor(textColor ?? TextColor.DEFAULT)
         )}
         style={{fontWeight: fontWeight, lineHeight: lineHeight ?? LineHeight.NORMAL, ...style}}>

@@ -5,6 +5,7 @@ export interface ITextBaseProps {
     textColor?: TextColor
     textAlign?: TextAlign
     textAlignMobile?: TextAlign
+    noWrap?: boolean
 }
 
 export const getTextAlign = (textAlign: TextAlign, isMobile: boolean) => {
