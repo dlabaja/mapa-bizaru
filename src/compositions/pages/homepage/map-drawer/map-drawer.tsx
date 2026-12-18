@@ -33,18 +33,16 @@ export const MapDrawer = observer((props: Props) => {
         }
     }
     
-    return <div className={styles.container}>
-        <Drawer open={open} onToggle={onToggle}>
-            <Tabs
-                titles={["Info", "Příspěvky"]}
-                onChange={(i) => {
-                    setTabIndex(i);
-                }}
-            />
-            {point
-                ? getTabContent(tabIndex)
-                : <div>nejdřív klikni na bod na mapě</div>
-            }
-        </Drawer>
-    </div>
+    return <Drawer open={open} onToggle={onToggle}>
+        <Tabs
+            titles={["Info", "Příspěvky"]}
+            onChange={(i) => {
+                setTabIndex(i);
+            }}
+        />
+        {point
+            ? getTabContent(tabIndex)
+            : <div>nejdřív klikni na bod na mapě</div>
+        }
+    </Drawer>
 })
