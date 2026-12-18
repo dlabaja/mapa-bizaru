@@ -74,6 +74,7 @@ export function Flex(props: Props) {
     
     const Elem = (element || Element.DIV);
 
+    // @ts-ignore
     return <Elem className={cn(
         styles.flex,
         isRow && styles.row,

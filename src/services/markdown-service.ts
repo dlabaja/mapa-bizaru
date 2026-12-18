@@ -1,4 +1,4 @@
-import * as fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 import {unified} from "unified";
 import remarkRehype from "remark-rehype";
@@ -40,7 +40,7 @@ export class MarkdownService {
 }
 
 async function initMarkdownWithCache(markdownDir: string) {
-    "use cache"
+    //"use cache"
     const contents = [];
     const filenames = await fs.promises.readdir(markdownDir, {recursive: true});
     for (const filename of filenames) {

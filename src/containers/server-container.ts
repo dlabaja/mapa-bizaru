@@ -3,8 +3,8 @@ import {DeviceServiceServer} from "@/services/device-service/device-service.serv
 import {AppContainer, AppServices, createAppContainer} from "@/containers/app-container";
 import {DatabaseService} from "@/services/database-service";
 import {MarkdownService} from "@/services/markdown-service";
-import {absPath} from "@/utils/path-utils";
-// import "server-only";
+import path from "node:path";
+import "server-only";
 
 let rootContainer: AwilixContainer<AppServices> | null = null;
 
@@ -21,7 +21,7 @@ async function registerServer(container: AppContainer) {
         throw new Error("Connection string not found");
     }
 
-    const markdownService = new MarkdownService(absPath("src/data/wiki"));
+    const markdownService = new MarkdownService(path.resolve(process.cwd(), "src", "data", "wiki"));
     
     container.register({
         deviceService: asClass(DeviceServiceServer, {lifetime: Lifetime.SCOPED}),
