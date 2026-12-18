@@ -5,6 +5,7 @@
 }
 
 .normal {
+  padding: $offset;
   min-height: $buttonHeight;
   border-radius: $borderRadiusBase;
   border: 1px solid #787C94;

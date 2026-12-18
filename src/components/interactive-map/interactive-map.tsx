@@ -2,9 +2,10 @@ import {Map, setWorkerUrl} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
 import {useIsDesktop} from "@/hooks/device-hooks";
-import {useMount} from "@/hooks/lifecycle-hooks";
+import {useMount, useUnmount} from "@/hooks/lifecycle-hooks";
 import {Point} from "@/models/point";
 import point from "@/assets/icons/point.webp"
+import {useRef} from "react";
 
 interface Props {
     points: Point[]
@@ -90,6 +91,7 @@ async function renderMap(map: Map, points: Point[]) {
 export function InteractiveMap(props: Props) {
     const {points, onPointClick} = props;
     const isDesktop = useIsDesktop()
+    const mapRef = useRef<Map|null>(null)
 
     useMount(() => {
         const map = new Map({
@@ -98,6 +100,8 @@ export function InteractiveMap(props: Props) {
             center: [15.47, 49.81], // střed čr
             zoom: isDesktop ? 7 : 6.5
         });
+        
+        mapRef.current = map;
 
         map.on("load", async () => {
             await renderMap(map, points);
@@ -140,6 +144,10 @@ export function InteractiveMap(props: Props) {
         map.on('mouseleave', 'points', () => {
             map.getCanvas().style.cursor = '';
         });
+    })
+    
+    useUnmount(() => {
+        mapRef.current?.remove();
     })
 
     return <div id={containerName} className={styles.map}/>
