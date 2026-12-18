@@ -1,26 +1,22 @@
-import {authClient} from "@/auth/auth-client";
 import {UserService} from "@/services/user-service/user-service.abstract";
-import {auth} from "@/auth/auth";
 import {headers} from "next/headers";
 import {UserSession} from "@/models/user-session";
+import {getAuth} from "@/auth/auth";
 
 export class UserServiceServer extends UserService {
+    public client = null;
+    
     public async signIn() {
-        await authClient.signIn.social({
-            provider: "google",
-            callbackURL: "/",
-            errorCallbackURL: "/error"
-        });
+        throw new Error("Not implemented");
     }
 
     public async signOut() {
-        await authClient.signOut({
-            callbackURL: "/",
-        });
+        throw new Error("Not implemented");
     }
 
     public async session() {
         // serverová validace
+        const auth = await getAuth();
         const res = await auth.api.getSession({
             headers: await headers()
         });

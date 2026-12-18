@@ -5,7 +5,6 @@ import {DatabaseService} from "@/services/database-service";
 import {MarkdownService} from "@/services/markdown-service";
 import path from "node:path";
 import "server-only";
-import {UserServiceClient} from "@/services/user-service/user-service.client";
 import {UserServiceServer} from "@/services/user-service/user-service.server";
 
 let rootContainer: AwilixContainer<AppServices> | null = null;

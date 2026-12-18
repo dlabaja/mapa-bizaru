@@ -3,6 +3,8 @@ import {UserService} from "@/services/user-service/user-service.abstract";
 import {UserSession} from "@/models/user-session";
 
 export class UserServiceClient extends UserService {
+    public client = authClient;
+    
     public async signIn() {
         await authClient.signIn.social({
             provider: "google",
@@ -15,6 +17,7 @@ export class UserServiceClient extends UserService {
         await authClient.signOut({
             callbackURL: "/",
         });
+        window.location.reload();
     }
 
     public async session() {
