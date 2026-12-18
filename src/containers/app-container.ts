@@ -1,8 +1,9 @@
-import {asClass, createContainer, Lifetime} from 'awilix';
-import {DeviceService} from "@/services/device-service/device-service.abstract";
-import {DatabaseService} from "@/services/database-service";
-import {MarkdownService} from "@/services/markdown-service";
-import {UserService} from "@/services/user-service/user-service.abstract";
+import {createContainer} from 'awilix';
+import type {DeviceService} from "@/services/device-service/device-service.abstract";
+import type {DatabaseService} from "@/services/database-service";
+import type {MarkdownService} from "@/services/markdown-service";
+import type {UserService} from "@/services/user-service/user-service.abstract";
+import type {ComponentParkService} from "@/services/component-park-service";
 
 export type AppContainer = ReturnType<typeof createAppContainer>;
 
@@ -11,6 +12,7 @@ export interface AppServices {
     databaseService: DatabaseService
     markdownService: MarkdownService
     userService: UserService
+    componentParkService: ComponentParkService
 }
 
 export function createAppContainer() {

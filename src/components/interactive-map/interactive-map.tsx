@@ -5,16 +5,18 @@ import {useIsDesktop} from "@/hooks/device-hooks";
 import {useMount, useUnmount} from "@/hooks/lifecycle-hooks";
 import {Point} from "@/models/point";
 import point from "@/assets/icons/point.webp"
-import {useRef} from "react";
+import {useService} from "@/hooks/container-hooks";
+import {RefObject, useRef} from "react";
 
 interface Props {
     points: Point[]
     onPointClick: (point: Point) => void
+    parentRef: RefObject<HTMLElement|null>
 }
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-const containerName = "map";
+const elemId = "map-id";
 
 async function renderMap(map: Map, points: Point[]) {
     const image = await map.loadImage(point.src);
@@ -88,67 +90,74 @@ async function renderMap(map: Map, points: Point[]) {
     });
 }
 
+function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement) {
+    const map = new Map({
+        container: ref,
+        style: "https://tiles.openfreemap.org/styles/liberty",
+        center: [15.47, 49.81], // střed čr
+        zoom: isDesktop ? 7 : 6.5
+    });
+    
+    map.resize();
+    
+    map.on("load", async () => {
+        await renderMap(map, points);
+    })
+
+    map.on("styleimagemissing", async (e) => {
+        const src = e.id;
+        // jinak to načítá i missing ikony mapy
+        if (!src.startsWith("/maplibre/markers/")) {
+            return;
+        }
+        try {
+            const img = await map.loadImage(src);
+            if (!map.hasImage(src)) {
+                map.addImage(src, img.data)
+            }
+        }
+        catch {
+            console.error(`${src} can't load`)
+        }
+    })
+
+    map.on("dblclick", "points", (e) => {
+        e.preventDefault();
+    })
+
+    map.on("click", "points", (e) => {
+        if (!e.features) {
+            return;
+        }
+
+        const point = e.features[0].properties.point as Point;
+        onPointClick(point);
+    });
+
+    map.on('mouseenter', 'points', () => {
+        map.getCanvas().style.cursor = 'pointer';
+    });
+
+    map.on('mouseleave', 'points', () => {
+        map.getCanvas().style.cursor = '';
+    });
+}
+
 export function InteractiveMap(props: Props) {
-    const {points, onPointClick} = props;
+    const {points, onPointClick, parentRef} = props;
     const isDesktop = useIsDesktop()
-    const mapRef = useRef<Map|null>(null)
+    const componentParkService = useService("componentParkService");
+    const ref = useRef<HTMLDivElement>(null);
 
     useMount(() => {
-        const map = new Map({
-            container: containerName,
-            style: "https://tiles.openfreemap.org/styles/liberty",
-            center: [15.47, 49.81], // střed čr
-            zoom: isDesktop ? 7 : 6.5
-        });
-        
-        mapRef.current = map;
-
-        map.on("load", async () => {
-            await renderMap(map, points);
-        })
-        
-        map.on("styleimagemissing", async (e) => {
-            const src = e.id;
-            // jinak to načítá i missing ikony mapy
-            if (!src.startsWith("/maplibre/markers/")) {
-                return;
-            }
-            try {
-                const img = await map.loadImage(src);
-                if (!map.hasImage(src)) {
-                    map.addImage(src, img.data)
-                }
-            }
-            catch {
-                console.error(`${src} can't load`)
-            }
-        })
-        
-        map.on("dblclick", "points", (e) => {
-            e.preventDefault();
-        })
-
-        map.on("click", "points", (e) => {
-            if (!e.features) {
-                return;
-            }
-
-            const point = e.features[0].properties.point as Point;
-            onPointClick(point);
-        });
-
-        map.on('mouseenter', 'points', () => {
-            map.getCanvas().style.cursor = 'pointer';
-        });
-
-        map.on('mouseleave', 'points', () => {
-            map.getCanvas().style.cursor = '';
-        });
+        if (!componentParkService.unpark(elemId, parentRef.current!)) {
+            initMap(points, onPointClick, isDesktop, ref.current!);
+        }
     })
     
     useUnmount(() => {
-        mapRef.current?.remove();
+        componentParkService.park(elemId)
     })
 
-    return <div id={containerName} className={styles.map}/>
+    return <div id={elemId} className={styles.map} ref={ref}/>
 }

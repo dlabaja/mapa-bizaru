@@ -1,4 +1,3 @@
-import {useState} from "react";
 import {InteractiveMap} from "@/components/interactive-map/interactive-map";
 import {MapDrawer} from "@/compositions/pages/homepage/map-drawer/map-drawer";
 import {Point} from "@/models/point";
@@ -7,6 +6,7 @@ import {HomepageMapStore} from "@/compositions/pages/homepage/homepage-map/homep
 import {useStore} from "@/hooks/store-hooks";
 import {observer} from "mobx-react-lite";
 import {runInAction} from "mobx";
+import {useRef} from "react";
 
 interface Props {
     points: Point[]
@@ -15,8 +15,9 @@ interface Props {
 export const HomepageMap = observer((props: Props) => {
     const {points} = props;
     const store = useStore(() => new HomepageMapStore());
+    const anchor = useRef<HTMLDivElement|null>(null);
 
-    return <div className={styles.container}>
+    return <div className={styles.container} ref={anchor}>
         <InteractiveMap
             points={points}
             // useState + async je na kokot
@@ -34,6 +35,7 @@ export const HomepageMap = observer((props: Props) => {
                 })
                 await store.fetchPointData(point.id)
             }}
+            parentRef={anchor}
         />
         <MapDrawer
             open={store.drawerOpen}
