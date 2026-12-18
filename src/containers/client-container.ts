@@ -3,6 +3,7 @@
 import {AppContainer, createAppContainer} from "@/containers/app-container";
 import {asClass, Lifetime} from "awilix";
 import {DeviceServiceClient} from "@/services/device-service/device-service.client";
+import {UserServiceClient} from "@/services/user-service/user-service.client";
 
 export function createClientContainer() {
     const container = createAppContainer();
@@ -14,5 +15,6 @@ export function createClientContainer() {
 function registerClient(container: AppContainer) {
     container.register({
         deviceService: asClass(DeviceServiceClient, { lifetime: Lifetime.SCOPED }),
+        userService: asClass(UserServiceClient, { lifetime: Lifetime.SCOPED }),
     });
 }

@@ -5,6 +5,8 @@ import {DatabaseService} from "@/services/database-service";
 import {MarkdownService} from "@/services/markdown-service";
 import path from "node:path";
 import "server-only";
+import {UserServiceClient} from "@/services/user-service/user-service.client";
+import {UserServiceServer} from "@/services/user-service/user-service.server";
 
 let rootContainer: AwilixContainer<AppServices> | null = null;
 
@@ -26,7 +28,8 @@ async function registerServer(container: AppContainer) {
     container.register({
         deviceService: asClass(DeviceServiceServer, {lifetime: Lifetime.SCOPED}),
         databaseService: asFunction(() => new DatabaseService(connectionString), {lifetime: Lifetime.SCOPED}),
-        markdownService: asFunction(() => markdownService, {lifetime: Lifetime.SINGLETON})
+        markdownService: asFunction(() => markdownService, {lifetime: Lifetime.SINGLETON}),
+        userService: asClass(UserServiceServer, { lifetime: Lifetime.SCOPED }),
     });
     
     await markdownService.init();
