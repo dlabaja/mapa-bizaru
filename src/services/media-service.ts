@@ -1,0 +1,100 @@
+import path from "node:path";
+import fs from "node:fs";
+import { fileTypeFromBlob } from "file-type";
+import filetype from "magic-bytes.js"
+import sharp from "sharp";
+import ffmpegPath from "ffmpeg-static";
+import {spawn} from "node:child_process";
+
+export class MediaService {
+    private _mediaFolder = path.resolve(process.cwd(), "public", "media");
+    private readonly _imgFormats = ["jpeg", "jpg", "png", "webp", "avif", "gif", "bmp"];
+    private readonly _videoFormats = ["mp4", "webm", "mov", "mkv", "avi", "m4v"];
+    
+    public async saveMedia(relPath: string, bytes: Uint8Array<ArrayBuffer>) {
+        const absPath = path.resolve(this._mediaFolder, relPath);
+        await fs.promises.writeFile(absPath, bytes)
+    }
+    
+    public async convertMedia(blob: Blob) {
+        const mime = await fileTypeFromBlob(blob);
+        if (!mime) {
+            return null;
+        }
+        
+        if (this._imgFormats.includes(mime.ext)) {
+            return await this.convertImage(await blob.bytes())
+        }
+        else if (this._videoFormats.includes(mime.ext)) {
+            return await this.convertVideo(await blob.bytes());
+        }
+        return null;
+    }
+    
+    // ffmpeg knihovna neumí pracovat se streamem dat :(
+    public async convertImage(bytes: Uint8Array<ArrayBuffer>) {
+        if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
+            return null;
+        }
+        
+        return await new sharp(bytes)
+            .webp()
+            .toBuffer();
+    }
+    
+    public async convertVideo(bytes: Uint8Array<ArrayBuffer>): Promise<Buffer<ArrayBuffer>> {
+        // resolve = hodnota pokud nebyla chyba
+        // reject = chyba, vyhodí vyjímku
+        // await počká dokud něco z toho nenastane
+        return new Promise((resolve, reject) => {
+            if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
+                return reject("Filetype not supported");
+            }
+
+            if (!ffmpegPath) {
+                return reject("ffmpeg path not found");
+            }
+
+            const ffmpeg = spawn(ffmpegPath, [
+                "-hide_banner", // skryje ffmpeg garbage print
+                "-loglevel", "error", // do stderr píše jenom chyby
+
+                "-i", "pipe:0", // stdin
+
+                "-c:v", "libvpx-vp9", // vp9 webm kodek
+                "-crf", "32", // komprese (0-63), 0 = lepší ale větší
+                "-b:v", "0", // nějaká sračka
+                "-f", "webm", // output formát
+
+                "-c:a", "libopus", // audio kodek (opus)
+                "-b:a", "128k", // audio bitrate
+
+                "pipe:1" // stdout
+            ])
+
+            const outChunks: Uint8Array[] = [];
+            const errChunks: Uint8Array[] = [];
+
+            ffmpeg.stdout.on("data", (chunk) => outChunks.push(chunk));
+            ffmpeg.stderr.on("data", (chunk) => errChunks.push(chunk));
+            ffmpeg.on("error", () => reject())
+            ffmpeg.on("close", (code) => {
+                if (code !== 0) {
+                    return reject(Buffer.concat(errChunks));
+                }
+                return resolve(Buffer.concat(outChunks));
+            });
+
+            ffmpeg.stdin.end(Buffer.from(bytes));
+        })
+    }
+    
+    public async fetchMedia(url: string) {
+        const response = await fetch(url);
+        if (!response.ok) {
+            return null;
+        }
+
+        return await response.bytes();
+    }
+}
