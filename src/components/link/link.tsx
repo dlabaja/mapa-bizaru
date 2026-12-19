@@ -1,7 +1,7 @@
-import {Route} from "@/router/route";
 import styles from "./link.module.scss"
 import {ReactNode} from "react";
 import LinkNext from "next/link"
+import {Route} from "@/enums/route";
 
 interface Props {
     route: Route | string
