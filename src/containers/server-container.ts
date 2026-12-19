@@ -1,16 +1,23 @@
 import {asClass, asFunction, AwilixContainer, Lifetime} from "awilix";
 import {DeviceServiceServer} from "@/services/device-service/device-service.server";
-import {AppContainer, AppServices, createAppContainer} from "@/containers/app-container";
+import {AppContainer, BaseServices, createAppContainer} from "@/containers/app-container";
 import {DatabaseService} from "@/services/database-service";
 import {MarkdownService} from "@/services/markdown-service";
 import path from "node:path";
 import "server-only";
 import {UserServiceServer} from "@/services/user-service/user-service.server";
+import type {DeviceService} from "@/services/device-service/device-service.abstract";
 
-let rootContainer: AwilixContainer<AppServices> | null = null;
+let rootContainer: AwilixContainer<ServerServices> | null = null;
+
+export interface ServerServices extends BaseServices {
+    deviceService: DeviceService
+    databaseService: DatabaseService
+    markdownService: MarkdownService
+}
 
 async function createServerContainer() {
-    const container = createAppContainer();
+    const container = createAppContainer() as AwilixContainer<ServerServices>;
     await registerServer(container);
 
     return container;
@@ -42,7 +49,7 @@ export async function getServerContainer() {
     return rootContainer.createScope();
 }
 
-export async function getService<T extends keyof AppServices>(serviceName: T) {
+export async function getService<T extends keyof ServerServices>(serviceName: T) {
     const container = await getServerContainer();
     return container.resolve(serviceName);
 }

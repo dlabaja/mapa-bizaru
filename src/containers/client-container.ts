@@ -1,10 +1,16 @@
 "use client"
 
-import {AppContainer, createAppContainer} from "@/containers/app-container";
+import {AppContainer, BaseServices, createAppContainer} from "@/containers/app-container";
 import {asClass, Lifetime} from "awilix";
 import {DeviceServiceClient} from "@/services/device-service/device-service.client";
 import {UserServiceClient} from "@/services/user-service/user-service.client";
 import {ComponentParkService} from "@/services/component-park-service";
+import type {DeviceService} from "@/services/device-service/device-service.abstract";
+
+export interface ClientServices extends BaseServices {
+    deviceService: DeviceService
+    componentParkService: ComponentParkService
+}
 
 export function createClientContainer() {
     const container = createAppContainer();

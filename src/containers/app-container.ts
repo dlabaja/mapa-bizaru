@@ -1,22 +1,14 @@
 import {createContainer} from 'awilix';
-import type {DeviceService} from "@/services/device-service/device-service.abstract";
-import type {DatabaseService} from "@/services/database-service";
-import type {MarkdownService} from "@/services/markdown-service";
-import type {UserService} from "@/services/user-service/user-service.abstract";
-import type {ComponentParkService} from "@/services/component-park-service";
+import {UserService} from "@/services/user-service/user-service.abstract";
 
 export type AppContainer = ReturnType<typeof createAppContainer>;
 
-export interface AppServices {
-    deviceService: DeviceService
-    databaseService: DatabaseService
-    markdownService: MarkdownService
+export type BaseServices = {
     userService: UserService
-    componentParkService: ComponentParkService
 }
 
 export function createAppContainer() {
-    const container = createContainer<AppServices>({
+    const container = createContainer<BaseServices>({
         injectionMode: "PROXY", // kontejner = jeden parametr
         strict: true
     });
