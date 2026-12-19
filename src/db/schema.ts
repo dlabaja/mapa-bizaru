@@ -1,17 +1,17 @@
-import {integer, real, snakeCase, text} from "drizzle-orm/sqlite-core";
+import {index, integer, real, snakeCase, text} from "drizzle-orm/sqlite-core";
 import {defineRelations, sql} from "drizzle-orm";
-import {user} from "@/auth/auth-schema";
 import {MediaType} from "@/enums/media-type";
 import {MediaOwner} from "@/enums/media-owner";
 
-// autoIncrement -> nikdy se nepoužije pk, který už v databázi někdy byl (můžou být díry)
-
-export const userProfile =  snakeCase.table("user-profile", {
-    // user.id == userProfile.id
-    id: text().primaryKey()
-        // při smazání fk se smaže i tenhle záznam
-        .references(() => user.id, {onDelete: "cascade"}),
-    backgroundSrc: text().notNull(),
+export const user = snakeCase.table("user", {
+    id: text().primaryKey(),
+    name: text().notNull(),
+    email: text().notNull().unique(),
+    emailVerified: integer({mode: "boolean"}).default(false).notNull(),
+    admin: integer({mode: "boolean"}).default(false).notNull(),
+    createdAt: date().notNull(),
+    updatedAt: date().notNull()
+        .$onUpdate(() => /* @__PURE__ */ new Date()),
 });
 
 export const post = snakeCase.table("post", {
@@ -24,8 +24,12 @@ export const post = snakeCase.table("post", {
     content: text().notNull()
 });
 
+// autoIncrement -> nikdy se nepoužije pk, který už v databázi někdy byl (můžou být díry)
 export const point = snakeCase.table("point", {
     id: integer().primaryKey({autoIncrement: true}),
+    createdBy: text().notNull()
+        // při smazání uživatele chci point nechat
+        .references(() => user.id),
     long: real().notNull(),
     lat: real().notNull(),
     timeAdded: date().notNull(),
@@ -46,13 +50,71 @@ export const media = snakeCase.table("media", {
     type: integer().$type<MediaType>().notNull()
 });
 
+export const session = snakeCase.table("session",
+    {
+        id: text().primaryKey(),
+        expiresAt: date(false).notNull(),
+        token: text().notNull().unique(),
+        createdAt: date().notNull(),
+        updatedAt: date(false).notNull()
+            .$onUpdate(() => /* @__PURE__ */ new Date()),
+        ipAddress: text(),
+        userAgent: text(),
+        userId: text().notNull()
+            .references(() => user.id, {onDelete: "cascade"}),
+    },
+    (table) => [index("session_userId_idx").on(table.userId)],
+);
+
+export const account = snakeCase.table("account",
+    {
+        id: text().primaryKey(),
+        accountId: text().notNull(),
+        providerId: text().notNull(),
+        userId: text().notNull()
+            .references(() => user.id, {onDelete: "cascade"}),
+        accessToken: text(),
+        refreshToken: text(),
+        idToken: text(),
+        accessTokenExpiresAt: date(false),
+        refreshTokenExpiresAt: date(false),
+        scope: text(),
+        password: text(),
+        createdAt: date().notNull(),
+        updatedAt: date(false).notNull()
+            .$onUpdate(() => /* @__PURE__ */ new Date()),
+    },
+    (table) => [index("account_userId_idx").on(table.userId)],
+);
+
+export const verification = snakeCase.table("verification",
+    {
+        id: text().primaryKey(),
+        identifier: text().notNull(),
+        value: text().notNull(),
+        expiresAt: date(false).notNull(),
+        createdAt: date().notNull(),
+        updatedAt: date().notNull()
+            .$onUpdate(() => /* @__PURE__ */ new Date()),
+    },
+    (table) => [index("verification_identifier_idx").on(table.identifier)],
+);
+
 export const dataRelations = defineRelations(
-    {userProfile, user, post, point, media, wiki},
+    {user, post, point, media, wiki, session, account, verification},
     (r => ({
-        userProfile: {
-            user: r.one.user({
-                from: r.userProfile.id,
-                to: r.user.id
+        user: {
+            posts: r.many.post({
+                from: r.user.id,
+                to: r.post.authorId
+            }),
+            sessions: r.many.session({
+                from: r.user.id,
+                to: r.session.userId
+            }),
+            accounts: r.many.account({
+                from: r.user.id,
+                to: r.account.userId
             })
         },
         post: {
@@ -89,13 +151,26 @@ export const dataRelations = defineRelations(
                     mediaOwner: MediaOwner.WIKI
                 }
             })
+        },
+        session: {
+            user: r.one.user({
+                from: r.session.userId,
+                to: r.user.id
+            })
+        },
+        account: {
+            user: r.one.user({
+                from: r.account.userId,
+                to: r.user.id
+            })
         }
     }))
 )
 
-function date() {
-    return integer({mode: "timestamp_ms"})
-        .default(sql`(cast (unixepoch('subsecond') * 1000 as integer))`)
+function date(includeDefault: boolean = true) {
+    const i = integer({mode: "timestamp_ms"});
+    if (includeDefault) {
+        i.default(sql`(cast (unixepoch('subsecond') * 1000 as integer))`)
+    }
+    return i;
 }
-
-export * from "../auth/auth-schema";

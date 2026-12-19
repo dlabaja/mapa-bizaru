@@ -1,6 +1,6 @@
 import {betterAuth} from "better-auth";
 import {drizzleAdapter} from "better-auth/adapters/drizzle";
-import * as schema from "./auth-schema";
+import * as schema from "@/db/schema";
 import {getDb} from "@/containers/server-container";
 
 let authInstance: ReturnType<typeof createAuth> | null = null;

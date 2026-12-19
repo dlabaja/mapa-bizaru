@@ -1,9 +1,8 @@
 export interface User {
-    id: string
-    name: string
-    email: string
-    emailVerified: boolean
-    image: string
-    createdAt: Date
-    updatedAt: Date
+    userId: string;
+    username: string;
+    createdAt: Date;
+    updatedAt: Date;
+    email: string;
+    expiresAt: Date
 }
