@@ -8,7 +8,6 @@
     "start": "next start",
     "install-deps": "npm install",
     "drizzle-migrate": "npx drizzle-kit generate && npx drizzle-kit migrate",
-    "drizzle-push": "npx drizzle-kit push",
     "lint": "eslint"
   },
   "dependencies": {

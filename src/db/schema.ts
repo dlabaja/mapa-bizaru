@@ -1,8 +1,7 @@
-import {integer, primaryKey, real, snakeCase, text} from "drizzle-orm/sqlite-core";
+import {integer, real, snakeCase, text} from "drizzle-orm/sqlite-core";
 import {defineRelations, sql} from "drizzle-orm";
 import {user} from "@/auth/auth-schema";
 import {MediaType} from "@/enums/media-type";
-import {LikedType} from "@/enums/liked-type";
 import {MediaOwner} from "@/enums/media-owner";
 
 // autoIncrement -> nikdy se nepoužije pk, který už v databázi někdy byl (můžou být díry)
@@ -12,11 +11,7 @@ export const userProfile =  snakeCase.table("user-profile", {
     id: text().primaryKey()
         // při smazání fk se smaže i tenhle záznam
         .references(() => user.id, {onDelete: "cascade"}),
-    avatarSrc: text().notNull(),
     backgroundSrc: text().notNull(),
-    bio: text(),
-    instagram: text(),
-    facebook: text()
 });
 
 export const post = snakeCase.table("post", {
@@ -51,27 +46,8 @@ export const media = snakeCase.table("media", {
     type: integer().$type<MediaType>().notNull()
 });
 
-export const like = snakeCase.table("like", {
-        likedId: integer(),
-        userId: text().references(() => user.id, {onDelete: "cascade"}),
-        likedType: integer().$type<LikedType>().notNull()
-    },
-    (table) => [
-        primaryKey({columns: [table.likedId, table.userId, table.likedType]}),
-    ]);
-
-export const comment = snakeCase.table("comment", {
-    id: integer().primaryKey(),
-    authorId: text()
-        .references(() => user.id, {onDelete: "cascade"}),
-    postId: integer()
-        .references(() => post.id, {onDelete: "cascade"}),
-    datePublished: date().notNull(),
-    content: text().notNull(),
-});
-
 export const dataRelations = defineRelations(
-    {userProfile, user, post, point, comment, like, media, wiki},
+    {userProfile, user, post, point, media, wiki},
     (r => ({
         userProfile: {
             user: r.one.user({
@@ -87,17 +63,6 @@ export const dataRelations = defineRelations(
             point: r.one.point({
                 from: r.post.pointId,
                 to: r.point.id
-            }),
-            comments: r.many.comment({
-                from: r.post.id,
-                to: r.comment.postId
-            }),
-            likes: r.many.like({
-                from: r.post.id,
-                to: r.like.likedId,
-                where: {
-                    likedType: LikedType.POST
-                }
             }),
             media: r.many.media({
                 from: r.post.id,
@@ -122,29 +87,6 @@ export const dataRelations = defineRelations(
                 to: r.media.ownerId,
                 where: {
                     mediaOwner: MediaOwner.WIKI
-                }
-            })
-        },
-        like: {
-            user: r.one.user({
-                from: r.like.userId,
-                to: r.user.id
-            })
-        },
-        comment: {
-            user: r.one.user({
-                from: r.comment.authorId,
-                to: r.user.id
-            }),
-            post: r.one.post({
-                from: r.comment.postId,
-                to: r.post.id
-            }),
-            likes: r.many.like({
-                from: r.comment.id,
-                to: r.like.likedId, 
-                where: {
-                    likedType: LikedType.COMMENT
                 }
             })
         }
