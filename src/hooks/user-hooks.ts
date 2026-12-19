@@ -1,9 +1,9 @@
 import {useService} from "@/hooks/container-hooks";
-import {UserSession} from "@/models/user-session";
 import {BetterFetchError} from "better-auth/client";
+import {User} from "@/models/user";
 
 interface SessionWithError {
-    data: UserSession | null
+    data: User | null
     error: BetterFetchError | null
 }
 
@@ -24,19 +24,13 @@ export function useSession(): SessionWithError {
     }
 
     const user = data.user;
-    const session = data.session;
 
     return {
-        data: {
-            id: user.id,
-            createdAt: user.createdAt,
-            updatedAt: user.updatedAt,
-            email: user.email,
-            emailVerified: user.emailVerified,
-            name: user.name,
-            image: user.image,
-            expiresAt: session.expiresAt
-        },
+        data: new User({
+            ...user,
+            username: user.name,
+            avatarUrl: user.image!,
+        }),
         error: null
     } as SessionWithError
 }

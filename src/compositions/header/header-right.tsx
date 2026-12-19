@@ -26,7 +26,7 @@ export const HeaderRight = observer(() => {
                     Odhlásit se
                 </Text>
             </Button>
-            {data.image && <Avatar username={data.name} src={data.image} radius={40}/>}
+            <Avatar username={data.username} src={data.avatarUrl} radius={40}/>
         </div>
     } 
     

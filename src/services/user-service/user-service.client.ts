@@ -1,6 +1,6 @@
 import {authClient} from "@/auth/auth-client";
 import {UserService} from "@/services/user-service/user-service.abstract";
-import {UserSession} from "@/models/user-session";
+import {User} from "@/models/user";
 
 export class UserServiceClient extends UserService {
     public client = authClient;
@@ -28,18 +28,11 @@ export class UserServiceClient extends UserService {
         }
         
         const user = data.user;
-        const session = data.session;
-        
-        return {
-            id: user.id,
-            createdAt: user.createdAt,
-            updatedAt: user.updatedAt,
-            email: user.email,
-            emailVerified: user.emailVerified,
-            name: user.name,
-            image: user.image,
-            expiresAt: session.expiresAt
-            
-        } as UserSession
+
+        return new User({
+            ...user,
+            username: user.name,
+            avatarUrl: user.image!,
+        })
     }
 }

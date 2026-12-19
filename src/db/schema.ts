@@ -5,10 +5,12 @@ import {MediaOwner} from "@/enums/media-owner";
 
 export const user = snakeCase.table("user", {
     id: text().primaryKey(),
-    name: text().notNull(),
+    username: text().notNull(),
     email: text().notNull().unique(),
-    emailVerified: integer({mode: "boolean"}).default(false).notNull(),
-    admin: integer({mode: "boolean"}).default(false).notNull(),
+    emailVerified: boolean().default(false).notNull(),
+    admin: boolean().default(false).notNull(),
+    avatarUrl: text(),
+    backgroundUrl: text(),
     createdAt: date().notNull(),
     updatedAt: date().notNull()
         .$onUpdate(() => /* @__PURE__ */ new Date()),
@@ -173,4 +175,8 @@ function date(includeDefault: boolean = true) {
         i.default(sql`(cast (unixepoch('subsecond') * 1000 as integer))`)
     }
     return i;
+}
+
+function boolean() {
+    return integer({mode: "boolean"});
 }
