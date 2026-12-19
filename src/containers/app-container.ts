@@ -1,10 +1,12 @@
-import {createContainer} from 'awilix';
+import {asClass, createContainer} from 'awilix';
 import {UserService} from "@/services/user-service/user-service.abstract";
+import {RouterService} from "@/services/router-service";
 
 export type AppContainer = ReturnType<typeof createAppContainer>;
 
 export type BaseServices = {
     userService: UserService
+    routerService: RouterService
 }
 
 export function createAppContainer() {
@@ -19,5 +21,7 @@ export function createAppContainer() {
 }
 
 export function registerBase(container: AppContainer) {
-    
+    container.register({
+        routerService: asClass(RouterService, {lifetime: "SCOPED"})
+    })
 }
