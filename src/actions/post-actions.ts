@@ -12,8 +12,6 @@ export async function getPostsByPointIdAction(pointId: number) {
         },
         with: {
             author: true,
-            comments: true,
-            likes: true,
             media: true
         }
     }) as Post[]

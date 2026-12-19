@@ -2,11 +2,17 @@ import {createClient} from "@libsql/client";
 import {drizzle} from "drizzle-orm/libsql";
 import {dataRelations} from "@/db/schema"
 
+export type DbClient = ReturnType<typeof createDb>;
+
 export class DatabaseService {
-    public db;
+    public readonly db: DbClient;
 
     constructor(connectionString: string) {
-        const client = createClient({url: connectionString});
-        this.db = drizzle({client, relations: dataRelations});
+        this.db = createDb(connectionString);
     }
+}
+
+function createDb(connectionString: string) {
+    const client = createClient({ url: connectionString });
+    return drizzle({ client, relations: dataRelations });
 }
