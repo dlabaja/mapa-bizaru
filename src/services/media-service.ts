@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
-import { fileTypeFromBlob } from "file-type";
+import {fileTypeFromBlob} from "file-type";
 import filetype from "magic-bytes.js"
 import sharp from "sharp";
 import ffmpegPath from "ffmpeg-static";
@@ -10,38 +10,41 @@ export class MediaService {
     private _mediaFolder = path.resolve(process.cwd(), "public", "media");
     private readonly _imgFormats = ["jpeg", "jpg", "png", "webp", "avif", "gif", "bmp"];
     private readonly _videoFormats = ["mp4", "webm", "mov", "mkv", "avi", "m4v"];
-    
+
     public async saveMedia(relPath: string, bytes: Uint8Array<ArrayBuffer>) {
         const absPath = path.resolve(this._mediaFolder, relPath);
         await fs.promises.writeFile(absPath, bytes)
     }
-    
+
     public async convertMedia(blob: Blob) {
         const mime = await fileTypeFromBlob(blob);
         if (!mime) {
             return null;
         }
-        
+
         if (this._imgFormats.includes(mime.ext)) {
             return await this.convertImage(await blob.bytes())
-        }
-        else if (this._videoFormats.includes(mime.ext)) {
+        } else if (this._videoFormats.includes(mime.ext)) {
             return await this.convertVideo(await blob.bytes());
         }
         return null;
     }
-    
+
     // ffmpeg knihovna neumí pracovat se streamem dat :(
-    public async convertImage(bytes: Uint8Array<ArrayBuffer>) {
-        if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
-            return null;
-        }
-        
-        return await new sharp(bytes)
-            .webp()
-            .toBuffer();
+    public async convertImage(bytes: Uint8Array<ArrayBuffer>): Promise<Buffer<ArrayBuffer>> {
+        return new Promise(async (resolve, reject) => {
+            if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
+                return reject("Filetype not supported");
+            }
+
+            const image = await new sharp(bytes)
+                .webp()
+                .toBuffer();
+            return resolve(image);
+        })
+
     }
-    
+
     public async convertVideo(bytes: Uint8Array<ArrayBuffer>): Promise<Buffer<ArrayBuffer>> {
         // resolve = hodnota pokud nebyla chyba
         // reject = chyba, vyhodí vyjímku
@@ -88,7 +91,7 @@ export class MediaService {
             ffmpeg.stdin.end(Buffer.from(bytes));
         })
     }
-    
+
     public async fetchMedia(url: string) {
         const response = await fetch(url);
         if (!response.ok) {

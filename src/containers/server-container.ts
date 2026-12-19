@@ -7,6 +7,7 @@ import path from "node:path";
 import "server-only";
 import {UserServiceServer} from "@/services/user-service/user-service.server";
 import type {DeviceService} from "@/services/device-service/device-service.abstract";
+import {MediaService} from "@/services/media-service";
 
 let rootContainer: AwilixContainer<ServerServices> | null = null;
 
@@ -14,6 +15,7 @@ export interface ServerServices extends BaseServices {
     deviceService: DeviceService
     databaseService: DatabaseService
     markdownService: MarkdownService
+    mediaService: MediaService
 }
 
 async function createServerContainer() {
@@ -57,4 +59,10 @@ export async function getService<T extends keyof ServerServices>(serviceName: T)
 export async function getDb() {
     const container = await getServerContainer();
     return container.resolve("databaseService").db;
+}
+
+export async function getSession() {
+    const container = await getServerContainer();
+    const userService = container.resolve("userService");
+    return await userService.session();
 }
