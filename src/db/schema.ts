@@ -3,18 +3,20 @@ import {defineRelations, sql} from "drizzle-orm";
 import {MediaType} from "@/enums/media-type";
 import {MediaOwner} from "@/enums/media-owner";
 
-export const user = snakeCase.table("user", {
-    id: text().primaryKey(),
-    username: text().notNull(),
-    email: text().notNull().unique(),
-    emailVerified: boolean().default(false).notNull(),
-    admin: boolean().default(false).notNull(),
-    avatarUrl: text(),
-    backgroundUrl: text(),
-    createdAt: date().notNull(),
-    updatedAt: date().notNull()
-        .$onUpdate(() => /* @__PURE__ */ new Date()),
-});
+export const user = snakeCase.table("user",
+    {
+        id: text().primaryKey(),
+        username: text().notNull(),
+        email: text().notNull().unique(),
+        emailVerified: boolean().default(false).notNull(),
+        admin: boolean().default(false).notNull(),
+        avatarUrl: text(),
+        backgroundUrl: text(),
+        createdAt: date().notNull(),
+        updatedAt: date().notNull()
+            .$onUpdate(() => /* @__PURE__ */ new Date()),
+    }, (table) => [index("user_username_idx").on(table.username)]
+);
 
 export const post = snakeCase.table("post", {
     id: integer().primaryKey(),
