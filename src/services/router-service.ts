@@ -1,13 +1,14 @@
 import {Route} from "@/enums/route";
 
+// singleton
 export class RouterService {
     public readonly baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     
     public profilePath(username: string) {
-        return this.absPath(this.join(Route.PROFILE, username))
+        return this.absUrl(this.join(Route.PROFILE, username))
     }
 
-    public absPath(relPath: string) {
+    public absUrl(relPath: string) {
         if (!this.baseUrl) {
             throw new Error("BaseUrl not set")
         }

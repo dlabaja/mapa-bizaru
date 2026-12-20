@@ -33,10 +33,10 @@ export class User {
     }
     
     public static getDefaultAvatarUrl(routerService: RouterService) {
-        return routerService.absPath("media/default/avatar.webp")
+        return routerService.absUrl("media/default/avatar.webp")
     }
 
     public static getDefaultBackgroundUrl(routerService: RouterService) {
-        return routerService.absPath("media/default/background.webp")
+        return routerService.absUrl("media/default/background.webp")
     }
 }

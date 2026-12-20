@@ -42,3 +42,6 @@ next-env.d.ts
 
 database.db
 .idea
+
+public/media/avatar/*
+public/media/background/*

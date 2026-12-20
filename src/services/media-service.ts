@@ -6,14 +6,26 @@ import sharp from "sharp";
 import ffmpegPath from "ffmpeg-static";
 import {spawn} from "node:child_process";
 
+// singleton
 export class MediaService {
-    private _mediaFolder = path.resolve(process.cwd(), "public", "media");
+    public readonly mediaRelUrl = "media"
+    private readonly _mediaFolder = path.resolve(process.cwd(), "public", this.mediaRelUrl);
     private readonly _imgFormats = ["jpeg", "jpg", "png", "webp", "avif", "gif", "bmp"];
     private readonly _videoFormats = ["mp4", "webm", "mov", "mkv", "avi", "m4v"];
 
+    public async init(subfolders: string[]) {
+        for (const subfolder of subfolders) {
+            await fs.promises.mkdir(path.join(this._mediaFolder, subfolder), {recursive: true})
+        }
+    }
+    
     public async saveMedia(relPath: string, bytes: Uint8Array<ArrayBuffer>) {
         const absPath = path.resolve(this._mediaFolder, relPath);
         await fs.promises.writeFile(absPath, bytes)
+        return {
+            relUrl: path.join(this.mediaRelUrl, relPath),
+            path: absPath
+        }
     }
 
     public async convertMedia(blob: Blob) {

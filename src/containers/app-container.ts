@@ -22,6 +22,6 @@ export function createAppContainer() {
 
 export function registerBase(container: AppContainer) {
     container.register({
-        routerService: asClass(RouterService, {lifetime: "SCOPED"})
+        routerService: asClass(RouterService, {lifetime: "SINGLETON"}),
     })
 }
