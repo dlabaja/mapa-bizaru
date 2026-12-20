@@ -1,8 +1,8 @@
 import {Point} from "@/models/point";
 import {Post} from "@/models/post";
 import {makeAutoObservable, runInAction} from "mobx";
-import {getMarkdownAction} from "@/actions/point-actions";
-import {getPostsByPointIdAction} from "@/actions/post-actions";
+import {getMarkdownAction} from "@/actions/public/point-actions";
+import {getPostsByPointIdAction} from "@/actions/public/post-actions";
 
 export class HomepageMapStore {
     private _requestId = 0;

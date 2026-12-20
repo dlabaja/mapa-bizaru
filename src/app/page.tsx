@@ -1,5 +1,5 @@
 import {Homepage} from "@/pages-compositions/homepage";
-import {getPointsAction} from "@/actions/point-actions";
+import {getPointsAction} from "@/actions/public/point-actions";
 
 export default async function Page() {
     const points = await getPointsAction()

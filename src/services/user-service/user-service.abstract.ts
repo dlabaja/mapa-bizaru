@@ -8,5 +8,6 @@ export abstract class UserService {
 
     public abstract signOut(): Promise<void>;
 
-    public abstract session(): Promise<User | null>;
+    // kvůli serveru
+    public abstract getSessionAsync(): Promise<User | null>;
 }

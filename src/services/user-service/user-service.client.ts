@@ -4,7 +4,7 @@ import {User} from "@/models/user";
 
 export class UserServiceClient extends UserService {
     public client = authClient;
-    
+
     public async signIn() {
         await authClient.signIn.social({
             provider: "google",
@@ -20,19 +20,7 @@ export class UserServiceClient extends UserService {
         window.location.reload();
     }
 
-    public async session() {
-        const res = await authClient.getSession();
-        const data = res.data;
-        if (!data) {
-            return null;
-        }
-        
-        const user = data.user;
-
-        return new User({
-            ...user,
-            username: user.name,
-            avatarUrl: user.image!,
-        })
+    public async getSessionAsync(): Promise<User | null> {
+        throw new Error("Not implemented, use the useSession hook instead");
     }
 }

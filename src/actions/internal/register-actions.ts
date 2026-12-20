@@ -1,6 +1,6 @@
 import {getService} from "@/containers/server-container";
 import {User} from "@/models/user";
-import {changeAvatarUrlAction} from "@/actions/media-actions";
+import {changeAvatarUrlAction} from "@/actions/public/media-actions";
 import {MediaFolder} from "@/enums/media-folder";
 
 export async function afterRegistrationAction(userId: string, username: string, imageUrl: string|null) {
