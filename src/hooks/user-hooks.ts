@@ -4,6 +4,7 @@ import {User} from "@/models/user";
 
 interface SessionWithError {
     data: User | null
+    isPending: boolean
     error: BetterFetchError | null
 }
 
@@ -19,6 +20,7 @@ export function useSession(): SessionWithError {
     if (!data) {
         return {
             data: null,
+            isPending: hook.isPending,
             error: hook.error
         };
     }
@@ -31,6 +33,7 @@ export function useSession(): SessionWithError {
             username: user.name,
             avatarUrl: user.image!,
         }),
+        isPending: hook.isPending,
         error: null
     } as SessionWithError
 }

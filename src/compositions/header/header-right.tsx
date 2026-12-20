@@ -8,12 +8,18 @@ import {useService} from "@/hooks/container-hooks";
 import styles from "./header.module.scss"
 import {LoginModal} from "@/compositions/login-modal/login-modal";
 import {Avatar} from "@/compositions/avatar/avatar";
+import {useIsClient} from "@/hooks/is-client";
 
 export const HeaderRight = observer(() => {
     const userService = useService("userService");
-    const {data, error} = useSession();
+    const {data, isPending} = useSession();
+    const isClient = useIsClient();
     const modalId = "login-modal";
-
+    
+    if (!isClient || isPending) {
+        return <div/>
+    }
+    
     if (data) {
         return <div className={styles.login}>
             <Button
