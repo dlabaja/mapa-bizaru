@@ -1,4 +1,4 @@
-import {Map, setWorkerUrl} from "maplibre-gl";
+import {Map, setWorkerUrl, StyleSpecification} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
 import {useIsDesktop} from "@/hooks/device-hooks";
@@ -17,6 +17,81 @@ interface Props {
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 const elemId = "map-id";
+const defaultStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
+
+export function InteractiveMap(props: Props) {
+    const {points, onPointClick, parentRef} = props;
+    const isDesktop = useIsDesktop()
+    const componentParkService = useService("componentParkService");
+    const ref = useRef<HTMLDivElement>(null);
+
+    useMount(() => {
+        if (!componentParkService.unpark(elemId, parentRef.current!)) {
+            initMap(points, onPointClick, isDesktop, ref.current!);
+        }
+    })
+    
+    useUnmount(() => {
+        componentParkService.park(elemId)
+    })
+
+    return <div id={elemId} className={styles.map} ref={ref}/>
+}
+
+async function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement) {
+    const style = await fetchStyle() ?? defaultStyleUrl;
+    
+    const map = new Map({
+        container: ref,
+        style: style,
+        center: [15.47, 49.81], // střed čr
+        zoom: isDesktop ? 7 : 6.5
+    });
+
+    map.resize();
+
+    map.on("load", async () => {
+        await renderMap(map, points);
+    })
+
+    map.on("styleimagemissing", async (e) => {
+        const src = e.id;
+        // jinak to načítá i missing ikony mapy
+        if (!src.startsWith("/maplibre/markers/")) {
+            return;
+        }
+        try {
+            const img = await map.loadImage(src);
+            if (!map.hasImage(src)) {
+                map.addImage(src, img.data)
+            }
+        }
+        catch {
+            console.error(`${src} can't load`)
+        }
+    })
+
+    map.on("dblclick", "points", (e) => {
+        e.preventDefault();
+    })
+
+    map.on("click", "points", (e) => {
+        if (!e.features) {
+            return;
+        }
+
+        const point = e.features[0].properties.point as Point;
+        onPointClick(point);
+    });
+
+    map.on('mouseenter', 'points', () => {
+        map.getCanvas().style.cursor = 'pointer';
+    });
+
+    map.on('mouseleave', 'points', () => {
+        map.getCanvas().style.cursor = '';
+    });
+}
 
 async function renderMap(map: Map, points: Point[]) {
     const image = await map.loadImage(point.src);
@@ -90,74 +165,35 @@ async function renderMap(map: Map, points: Point[]) {
     });
 }
 
-function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement) {
-    const map = new Map({
-        container: ref,
-        style: "https://tiles.openfreemap.org/styles/liberty",
-        center: [15.47, 49.81], // střed čr
-        zoom: isDesktop ? 7 : 6.5
-    });
+// obsahuje šablonu s vrstvama jak renderovat data
+async function fetchStyle() {
+    const styleResponse = await fetch(defaultStyleUrl);
+    if (!styleResponse.ok) {
+        return null;
+    }
+    const style: StyleSpecification = await styleResponse.json()
     
-    map.resize();
-    
-    map.on("load", async () => {
-        await renderMap(map, points);
-    })
-
-    map.on("styleimagemissing", async (e) => {
-        const src = e.id;
-        // jinak to načítá i missing ikony mapy
-        if (!src.startsWith("/maplibre/markers/")) {
-            return;
-        }
-        try {
-            const img = await map.loadImage(src);
-            if (!map.hasImage(src)) {
-                map.addImage(src, img.data)
-            }
-        }
-        catch {
-            console.error(`${src} can't load`)
-        }
-    })
-
-    map.on("dblclick", "points", (e) => {
-        e.preventDefault();
-    })
-
-    map.on("click", "points", (e) => {
-        if (!e.features) {
-            return;
+    for (const layer of style.layers) {
+        // vrstva musí být textová
+        if (layer.type !== "symbol") {
+            continue;
         }
 
-        const point = e.features[0].properties.point as Point;
-        onPointClick(point);
-    });
-
-    map.on('mouseenter', 'points', () => {
-        map.getCanvas().style.cursor = 'pointer';
-    });
-
-    map.on('mouseleave', 'points', () => {
-        map.getCanvas().style.cursor = '';
-    });
-}
-
-export function InteractiveMap(props: Props) {
-    const {points, onPointClick, parentRef} = props;
-    const isDesktop = useIsDesktop()
-    const componentParkService = useService("componentParkService");
-    const ref = useRef<HTMLDivElement>(null);
-
-    useMount(() => {
-        if (!componentParkService.unpark(elemId, parentRef.current!)) {
-            initMap(points, onPointClick, isDesktop, ref.current!);
+        // vrstva musí mít text
+        const textField = layer.layout?.["text-field"];
+        if (!textField) {
+            continue;
         }
-    })
-    
-    useUnmount(() => {
-        componentParkService.park(elemId)
-    })
 
-    return <div id={elemId} className={styles.map} ref={ref}/>
+        layer.layout = {
+            ...layer.layout,
+            "text-field": [
+                "coalesce", // vrátí první výraz kterej není null (cz, fallback en)
+                ["get", "name:cs"],
+                ["get", "name"]
+            ]
+        };
+    }
+
+    return style;
 }
