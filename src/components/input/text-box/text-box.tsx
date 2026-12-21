@@ -1,18 +1,21 @@
 import styles from "./text-box.module.scss"
 
 interface Props {
-    name: string
+    value?: string
+    defaultValue?: string
+    onValueChange: (value: string) => void
     placeholder?: string
 }
 
 export function TextBox(props: Props) {
-    const {name, placeholder} = props;
+    const {placeholder, value, defaultValue, onValueChange} = props;
 
     return <input
-        name={name}
-        id={name}
         placeholder={placeholder}
         className={styles.textBox}
         type={"text"}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(e) => onValueChange(e.currentTarget.value)}
     />
 }

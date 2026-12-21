@@ -6,7 +6,7 @@ import { CSSProperties } from "react";
 import { ReactNode } from "react";
 import {getTextAlign, getTextColor, ITextBaseProps} from "@/components/text/text-base";
 
-interface Props extends ITextBaseProps {
+export interface ITextProps extends ITextBaseProps {
     fontSize: FontSize
     fontWeight?: FontWeight
     lineHeight?: LineHeight
@@ -14,7 +14,7 @@ interface Props extends ITextBaseProps {
     children: ReactNode
 }
 
-export function Text(props: Props) {
+export function Text(props: ITextProps) {
     const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight, textColor, noWrap} = props;
 
     const getFontSize = (fontSize: FontSize) => {

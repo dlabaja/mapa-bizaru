@@ -3,6 +3,7 @@ import {Image} from "@/components/image/image";
 import google from "@/assets/icons/google.png";
 import remove from "@/assets/icons/remove.png";
 import edit from "@/assets/icons/edit.png";
+import confirm from "@/assets/icons/confirm.webp";
 
 interface Props {
     icon: IconType
@@ -20,7 +21,9 @@ export function Icon(props: Props) {
             case IconType.REMOVE:
                 return remove;
             case IconType.EDIT:
-                return edit
+                return edit;
+            case IconType.CONFIRM:
+                return confirm;
         }
     }
 

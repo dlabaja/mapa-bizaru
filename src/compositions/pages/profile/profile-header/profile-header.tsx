@@ -7,6 +7,10 @@ import {Text} from "@/components/text/text";
 import {FontSize, FontWeight, TextAlign} from "@/enums/text";
 import {BreakpointSwitch} from "@/components/breakpoint-switch/breakpoint-switch";
 import {DeviceWidth} from "@/enums/device-width";
+import {ToggleableTextBox} from "@/components/input/toggleable-text-box/toggleable-text-box";
+import {FlexRow} from "@/components/flex/flex-row";
+import {AlignItems, FlexGap} from "@/enums/flex";
+import {changeUsernameAction} from "@/actions/public/user-actions";
 
 interface Props {
     store: ProfileStore
@@ -17,15 +21,27 @@ export const ProfileHeader = observer((props: Props) => {
 
     const text = (fontSizeUsername: FontSize, fontSizeSubtitle: FontSize, align: TextAlign) => {
         return <div className={styles.avatarContent}>
-            <Text fontSize={fontSizeUsername} fontWeight={FontWeight.SEMIBOLD}>
-                @{store.user.username}
-            </Text>
+            <FlexRow alignItems={AlignItems.CENTER}>
+                <Text
+                    fontSize={fontSizeUsername}
+                    fontWeight={FontWeight.SEMIBOLD}
+                >
+                    @
+                </Text>
+                <ToggleableTextBox
+                    fontSize={fontSizeUsername}
+                    fontWeight={FontWeight.SEMIBOLD}
+                    initialText={store.user.username}
+                    onConfirm={async (value) => await store.changeUsername(value)}
+                    height={40}
+                />
+            </FlexRow>
             <Text fontSize={fontSizeSubtitle} textAlign={align}>
                 20 navštívených bizárů
             </Text>
         </div>
     }
-    
+
     return <div className={styles.container}>
         <ProfileBackground store={store}/>
         <BreakpointSwitch
