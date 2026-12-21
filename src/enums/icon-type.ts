@@ -1,3 +1,5 @@
 export enum IconType {
-    GOOGLE
+    GOOGLE,
+    REMOVE,
+    EDIT
 }

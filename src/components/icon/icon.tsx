@@ -1,6 +1,8 @@
 import {IconType} from "@/enums/icon-type";
 import {Image} from "@/components/image/image";
-import google from "@/assets/icons/google.png"
+import google from "@/assets/icons/google.png";
+import remove from "@/assets/icons/remove.png";
+import edit from "@/assets/icons/edit.png";
 
 interface Props {
     icon: IconType
@@ -15,6 +17,10 @@ export function Icon(props: Props) {
         switch (icon) {
             case IconType.GOOGLE:
                 return google;
+            case IconType.REMOVE:
+                return remove;
+            case IconType.EDIT:
+                return edit
         }
     }
 
