@@ -9,18 +9,21 @@ import styles from "./header.module.scss"
 import {LoginModal} from "@/compositions/login-modal/login-modal";
 import {Avatar} from "@/compositions/avatar/avatar";
 import {useIsClient} from "@/hooks/is-client";
+import {Link} from "@/components/link/link";
 
 export const HeaderRight = observer(() => {
     const userService = useService("userService");
-    const {data, isPending} = useSession();
+    const routerService = useService("routerService");
+    
+    const {user, isPending} = useSession();
     const isClient = useIsClient();
     const modalId = "login-modal";
-    
+
     if (!isClient || isPending) {
         return <div/>
     }
-    
-    if (data) {
+
+    if (user) {
         return <div className={styles.login}>
             <Button
                 type={ButtonType.TRANSPARENT}
@@ -32,10 +35,12 @@ export const HeaderRight = observer(() => {
                     Odhlásit se
                 </Text>
             </Button>
-            <Avatar username={data.username} src={data.avatarUrl} radius={40}/>
+            <Link route={routerService.profilePath(user.username)}>
+                <Avatar src={user.avatarUrl} radius={40}/>
+            </Link>
         </div>
-    } 
-    
+    }
+
     return <div className={styles.login}>
         <Button
             type={ButtonType.TRANSPARENT}
