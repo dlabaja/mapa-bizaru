@@ -1,0 +1,29 @@
+@mixin switch($name, $mediaQuery) {
+  .#{$name} {
+    display: contents;
+    
+    .first  {
+      display: none;
+    }
+    
+    .second {
+      display: contents;
+    }
+
+    @media (max-width: #{$mediaQuery}) {
+      .first {
+        display: contents;
+      }
+
+      .second {
+        display: none;
+      }
+    }
+  }
+}
+
+@include switch("mobile", $mediaQueryMobile);
+@include switch("tablet", $mediaQueryTablet);
+@include switch("desktop", $mediaQueryDesktop);
+@include switch("mediumDesktop", $mediaQueryMediumDesktop);
+@include switch("bigDesktop", $mediaQueryBigDesktop);
