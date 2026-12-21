@@ -3,7 +3,7 @@ import {BetterFetchError} from "better-auth/client";
 import {User} from "@/models/user";
 
 interface SessionWithError {
-    data: User | null
+    user: User | null
     isPending: boolean
     error: BetterFetchError | null
 }
@@ -19,7 +19,7 @@ export function useSession(): SessionWithError {
     const data = hook.data;
     if (!data) {
         return {
-            data: null,
+            user: null,
             isPending: hook.isPending,
             error: hook.error
         };
@@ -28,7 +28,7 @@ export function useSession(): SessionWithError {
     const user = data.user;
 
     return {
-        data: new User({
+        user: new User({
             ...user,
             username: user.name,
             avatarUrl: user.image!,

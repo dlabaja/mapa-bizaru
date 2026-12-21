@@ -1,14 +1,14 @@
 import {getService} from "@/containers/server-container";
 import {User} from "@/models/user";
-import {changeAvatarUrlAction} from "@/actions/public/media-actions";
 import {MediaFolder} from "@/enums/media-folder";
+import {changeAvatarUrlByIdAction} from "@/actions/internal/media-actions";
 
 export async function afterRegistrationAction(userId: string, username: string, imageUrl: string|null) {
     const loggingService = await getService("loggingService");
     loggingService.log(`User ${username} registered`);
 
     const avatarUrl = await saveAvatarAndGetPath(userId, imageUrl || "");
-    await changeAvatarUrlAction(avatarUrl, userId);
+    await changeAvatarUrlByIdAction(avatarUrl, userId);
 }
 
 async function saveAvatarAndGetPath(userId: string, imageUrl?: string) {

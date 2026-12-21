@@ -1,4 +1,4 @@
-import {Homepage} from "@/pages-compositions/homepage";
+import {Homepage} from "@/compositions-pages/homepage/homepage";
 import {getPointsAction} from "@/actions/public/point-actions";
 
 export default async function Page() {

@@ -1,21 +1,24 @@
 "use server"
 
-import {getDb} from "@/containers/server-container";
-import {user} from "@/db/schema";
-import {eq} from "drizzle-orm";
+import {getSession} from "@/containers/server-container";
+import {changeAvatarUrlByIdAction, changeBackgroundUrlByIdAction} from "@/actions/internal/media-actions";
 
-export async function changeAvatarUrlAction(url: string, userId: string) {
-    const db = await getDb();
+export async function changeAvatarUrlAction(url: string) {
+    const session = await getSession();
+
+    if (!session) {
+        return null;
+    }
     
-    await db.update(user)
-        .set({avatarUrl: url})
-        .where(eq(user.id, userId))
+    await changeAvatarUrlByIdAction(url, session.id)
 }
 
-export async function changeBackgroundUrlAction(url: string, userId: string) {
-    const db = await getDb();
+export async function changeBackgroundUrlAction(url: string) {
+    const session = await getSession();
 
-    await db.update(user)
-        .set({backgroundUrl: url})
-        .where(eq(user.id, userId))
+    if (!session) {
+        return null;
+    }
+
+    await changeBackgroundUrlByIdAction(url, session.id)
 }

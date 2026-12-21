@@ -72,5 +72,5 @@ export async function getDb() {
 export async function getSession() {
     const container = await getServerContainer();
     const userService = container.resolve("userService");
-    return await userService.session();
+    return await userService.getSessionAsync();
 }
