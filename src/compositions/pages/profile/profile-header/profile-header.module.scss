@@ -1,0 +1,28 @@
+.container {
+  position: relative;
+}
+
+.avatar {
+  position: absolute;
+  bottom: -100px;
+  left: 10%;
+  display: flex;
+  align-items: flex-end;
+  gap: $offset * 2;
+}
+
+.avatarContent {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+  gap: $offset;
+}
+
+.avatarTablet {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 120px;
+  align-items: center;
+  width: 100%;
+}

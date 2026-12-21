@@ -1,0 +1,22 @@
+$backgroundHeight: 200px;
+
+.container {
+  position: relative;
+  height: $backgroundHeight;
+}
+
+.background {
+  object-fit: cover;
+  width: 100%;
+  max-width: 800px;
+  height: $backgroundHeight;
+  border: 2px solid $black;
+  border-radius: $borderRadiusSmall;
+}
+
+.icons {
+  position: absolute;
+  padding: $offset;
+  top: 0;
+  right: 0;
+}
