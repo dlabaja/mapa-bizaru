@@ -21,6 +21,9 @@
   padding: calc($offset / 2);
   line-height: 0;
   border-radius: $borderRadiusBase;
+  border: 2px solid black;
+  width: fit-content;
+  height: fit-content;
 }
 
 .fullWidth {

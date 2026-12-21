@@ -2,8 +2,7 @@ import {IFlexProps} from "@/components/flex/flex-props";
 import {Flex} from "@/components/flex/flex";
 import {FlexGap} from "@/enums/flex";
 
-interface Props extends IFlexProps {
-}
+type Props = IFlexProps
 
 export function FlexItem(props: Props) {
     const {children} = props;

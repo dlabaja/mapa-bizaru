@@ -1,8 +1,7 @@
 import {Flex} from "@/components/flex/flex";
 import {IFlexLayoutProps} from "@/components/flex/flex-props";
 
-interface Props extends IFlexLayoutProps {
-}
+type Props = IFlexLayoutProps
 
 export function FlexRow(props: Props) {
     const {children} = props;

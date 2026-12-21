@@ -5,6 +5,7 @@ import filetype from "magic-bytes.js"
 import sharp from "sharp";
 import ffmpegPath from "ffmpeg-static";
 import {spawn} from "node:child_process";
+import {MediaType} from "@/enums/media-type";
 
 // singleton
 export class MediaService {
@@ -18,7 +19,7 @@ export class MediaService {
             await fs.promises.mkdir(path.join(this._mediaFolder, subfolder), {recursive: true})
         }
     }
-    
+
     public async saveMedia(relPath: string, bytes: Uint8Array<ArrayBuffer>) {
         const absPath = path.resolve(this._mediaFolder, relPath);
         await fs.promises.writeFile(absPath, bytes)
@@ -35,9 +36,15 @@ export class MediaService {
         }
 
         if (this._imgFormats.includes(mime.ext)) {
-            return await this.convertImage(await blob.bytes())
+            return {
+                data: await this.convertImage(await blob.bytes()),
+                type: MediaType.IMAGE
+            }
         } else if (this._videoFormats.includes(mime.ext)) {
-            return await this.convertVideo(await blob.bytes());
+            return {
+                data: await this.convertVideo(await blob.bytes()),
+                type: MediaType.VIDEO
+            }
         }
         return null;
     }

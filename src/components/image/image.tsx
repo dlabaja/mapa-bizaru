@@ -19,7 +19,7 @@ export function Image(props: Props) {
         alt={alt}
         width={width}
         height={height}
-        style={style}
+        style={{...style, minWidth: width, minHeight: height}}
         className={styles.image}
     />
 }
