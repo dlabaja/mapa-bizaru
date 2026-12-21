@@ -184,6 +184,10 @@ async function fetchStyle() {
         if (!textField) {
             continue;
         }
+        
+        if (!layer.id.startsWith("label")) {
+            continue;
+        }
 
         layer.layout = {
             ...layer.layout,
