@@ -17,6 +17,12 @@
   cursor: pointer;
 }
 
+.icon {
+  padding: calc($offset / 2);
+  line-height: 0;
+  border-radius: $borderRadiusBase;
+}
+
 .fullWidth {
   width: 100%;
 }

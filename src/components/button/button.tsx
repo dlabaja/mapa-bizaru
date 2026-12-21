@@ -21,6 +21,8 @@ export function Button(props: Props) {
                 return styles.normal;
             case ButtonType.TRANSPARENT:
                 return styles.transparent;
+            case ButtonType.ICON:
+                return styles.icon
         }
     }
     

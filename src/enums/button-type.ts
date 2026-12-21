@@ -1,4 +1,5 @@
 export enum ButtonType {
-    NORMAL = "NORMAL",
-    TRANSPARENT = "TRANSPARENT"
+    NORMAL,
+    TRANSPARENT,
+    ICON
 }
