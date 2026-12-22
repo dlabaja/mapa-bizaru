@@ -9,8 +9,7 @@ import {BreakpointSwitch} from "@/components/breakpoint-switch/breakpoint-switch
 import {DeviceWidth} from "@/enums/device-width";
 import {ToggleableTextBox} from "@/components/input/toggleable-text-box/toggleable-text-box";
 import {FlexRow} from "@/components/flex/flex-row";
-import {AlignItems, FlexGap} from "@/enums/flex";
-import {changeUsernameAction} from "@/actions/public/user-actions";
+import {AlignItems} from "@/enums/flex";
 
 interface Props {
     store: ProfileStore
@@ -21,7 +20,7 @@ export const ProfileHeader = observer((props: Props) => {
 
     const text = (fontSizeUsername: FontSize, fontSizeSubtitle: FontSize, align: TextAlign) => {
         return <div className={styles.avatarContent}>
-            <FlexRow alignItems={AlignItems.CENTER}>
+            <FlexRow alignItems={AlignItems.CENTER} style={{width: "fit-content"}}>
                 <Text
                     fontSize={fontSizeUsername}
                     fontWeight={FontWeight.SEMIBOLD}
@@ -31,7 +30,7 @@ export const ProfileHeader = observer((props: Props) => {
                 <ToggleableTextBox
                     fontSize={fontSizeUsername}
                     fontWeight={FontWeight.SEMIBOLD}
-                    initialText={store.user.username}
+                    displayedText={store.user.username}
                     onConfirm={async (value) => await store.changeUsername(value)}
                     height={40}
                 />

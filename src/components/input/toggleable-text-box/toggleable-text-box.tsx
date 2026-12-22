@@ -9,17 +9,27 @@ import styles from "./toggleable-text-box.module.scss";
 
 interface Props extends Omit<ITextProps, "children"> {
     onConfirm: (text: string) => void
-    initialText: string
+    displayedText: string
     height: number
 }
 
 export const ToggleableTextBox = ((props: Props) => {
-    const {onConfirm, initialText, height} = props;
+    const {onConfirm, displayedText, height} = props;
     const container = useRef<HTMLDivElement>(null);
     const [inputMode, setInputMode] = useState(false);
     const [width, setWidth] = useState(0);
-    const [text, setText] = useState(initialText);
+    const [text, setText] = useState(displayedText);
     const iconHeight = height - 6 * 2; // padding
+
+    function onConfirmClick() {
+        setWidth(container.current?.clientWidth || 0)
+        const newInputMode = !inputMode;
+        setInputMode(newInputMode)
+        // text
+        if (!newInputMode) {
+            onConfirm(text)
+        }
+    }
 
     return <div className={styles.container} style={{height: height}}>
         <div style={{minWidth: width}} ref={container}>
@@ -27,22 +37,16 @@ export const ToggleableTextBox = ((props: Props) => {
                 ? <TextBox
                     defaultValue={text}
                     onValueChange={(value) => setText(value)}
+                    onEnterPressed={() => onConfirmClick()}
+                    focus={true}
                 />
                 : <Text {...props}>
-                    {text}
+                    {displayedText}
                 </Text>
             }
         </div>
         <Button
-            onClick={() => {
-                setWidth(container.current?.clientWidth || 0)
-                const newInputMode = !inputMode;
-                setInputMode(newInputMode)
-                // text
-                if (!newInputMode) {
-                    onConfirm(text)
-                }
-            }}
+            onClick={() => onConfirmClick()}
             type={ButtonType.ICON}
         >
             <Icon icon={inputMode ? IconType.CONFIRM : IconType.EDIT} width={iconHeight} height={iconHeight}/>
