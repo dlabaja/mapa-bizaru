@@ -4,6 +4,8 @@ import google from "@/assets/icons/google.png";
 import remove from "@/assets/icons/remove.png";
 import edit from "@/assets/icons/edit.png";
 import confirm from "@/assets/icons/confirm.webp";
+import error from "@/assets/icons/error.png";
+import info from "@/assets/icons/info.png";
 
 interface Props {
     icon: IconType
@@ -24,6 +26,10 @@ export function Icon(props: Props) {
                 return edit;
             case IconType.CONFIRM:
                 return confirm;
+            case IconType.ERROR:
+                return error;
+            case IconType.INFO:
+                return info;
         }
     }
 
