@@ -5,6 +5,7 @@ import {Footer} from "@/compositions/footer/footer";
 import {MainContent} from "@/compositions/main-content/main-content";
 import {Header} from "@/compositions/header/header";
 import {ContainerProvider} from "@/providers/container-provider";
+import {Portals} from "@/compositions/portals/portals";
 
 const patrickHand = Patrick_Hand({
     subsets: ["latin", "latin-ext"],
@@ -26,6 +27,7 @@ export default async function RootLayout({children}: LayoutProps<"/">) {
                 {children}
             </MainContent>
             <Footer/>
+            <Portals/>
         </ContainerProvider>
         </body>
         </html>

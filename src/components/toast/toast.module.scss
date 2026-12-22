@@ -1,0 +1,9 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: $offset;
+  padding: $offset;
+  border: 2px solid $black;
+  border-radius: $borderRadiusBase;
+  background: $gray;
+}

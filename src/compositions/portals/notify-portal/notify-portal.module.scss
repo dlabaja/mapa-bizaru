@@ -1,0 +1,20 @@
+.container {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  bottom: 0;
+  width: 100%;
+  padding: $offset;
+}
+
+// cubic-bezier mi vygenerovala ai, já bych tam dal ease ale ten není tak pěknej
+.toast {
+  margin: 0 auto;
+  transform: translateY(-32px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hidden {
+  transform: translateY(100px);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
