@@ -8,6 +8,8 @@ import {ProfileHeader} from "@/compositions/pages/profile/profile-header/profile
 import {MainLayout} from "@/compositions/main-layout/main-layout";
 import {PostComponent} from "@/compositions/post/post";
 import {useService} from "@/hooks/container-hooks";
+import {useSession} from "@/hooks/user-hooks";
+import {useEffect} from "react";
 
 interface Props {
     user: User
@@ -15,9 +17,14 @@ interface Props {
 
 export const ProfilePage = observer((props: Props) => {
     const {user} = props;
+    const session = useSession();
     const routerService = useService("routerService");
     const notifyService = useService("notifyService");
-    const store = useStore(() => new ProfileStore(user, routerService, notifyService))
+    const store = useStore(() => new ProfileStore(user, session.user, routerService, notifyService))
+    
+    useEffect(() => {
+        store.session = session.user;
+    }, [session.user, store])
     
     return <MainLayout>
         <ProfileHeader store={store}/>

@@ -20,11 +20,13 @@ export class MediaService {
         }
     }
 
-    public async saveMedia(relPath: string, bytes: Uint8Array<ArrayBuffer>) {
-        const absPath = path.resolve(this._mediaFolder, relPath);
+    public async saveMedia(relPathWithoutExt: string, mediaType: MediaType, bytes: Uint8Array<ArrayBuffer>) {
+        const filename = `${relPathWithoutExt}.${getExt(mediaType)}`;
+        const absPath = path.resolve(this._mediaFolder, filename);
         await fs.promises.writeFile(absPath, bytes)
+        
         return {
-            relUrl: path.join(this.mediaRelUrl, relPath),
+            relUrl: path.join(this.mediaRelUrl, filename),
             path: absPath
         }
     }
@@ -118,5 +120,14 @@ export class MediaService {
         }
 
         return await response.bytes();
+    }
+}
+
+function getExt(type: MediaType) {
+    switch (type) {
+        case MediaType.IMAGE:
+            return "webp";
+        case MediaType.VIDEO:
+            return "webm"
     }
 }

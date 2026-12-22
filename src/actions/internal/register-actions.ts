@@ -2,6 +2,7 @@ import {getService} from "@/containers/server-container";
 import {User} from "@/models/user";
 import {MediaFolder} from "@/enums/media-folder";
 import {changeAvatarUrlByIdAction} from "@/actions/internal/media-actions";
+import {MediaType} from "@/enums/media-type";
 
 export async function afterRegistrationAction(userId: string, username: string, imageUrl: string|null) {
     const loggingService = await getService("loggingService");
@@ -26,8 +27,8 @@ async function saveAvatarAndGetPath(userId: string, imageUrl?: string) {
         return defaultUrl;
     }
 
-    const path = routerService.join(MediaFolder.AVATAR, `${userId}.webp`);
-    const {relUrl} =  await mediaService.saveMedia(path, image)
+    const path = routerService.join(MediaFolder.AVATAR, userId);
+    const {relUrl} =  await mediaService.saveMedia(path, MediaType.IMAGE, image)
     return routerService.absUrl(relUrl);
 }
 

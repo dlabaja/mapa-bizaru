@@ -1,21 +1,36 @@
 import {getService, getSession} from "@/containers/server-container";
 import path from "node:path";
+import {unauthorized} from "next/navigation";
+import {
+    changeAvatarUrlByIdAction,
+    getFileFromRequest
+} from "@/actions/internal/media-actions";
+import {ok, serverError} from "@/utils/response-utils";
+import {MediaType} from "@/enums/media-type";
+import {MediaFolder} from "@/enums/media-folder";
 
-/*export async function POST(request: Request) {
+export async function POST(request: Request) {
     const mediaService = await getService("mediaService");
-    const session = await getSession();
-    
-    if (!session) {
-        return notAuthorized()
+    const routerService = await getService("routerService");
+    const user = await getSession();
+
+    if (!user) {
+        return unauthorized()
+    }
+
+    const {data, response} = await getFileFromRequest(request);
+
+    if (!data) {
+        return response;
     }
 
     try {
-        const bytes = await request.bytes();
-        const image = await mediaService.convertImage(bytes);
-        await mediaService.saveMedia(path.join("avatar", session.userId), image)
-        await changeAvatarAction(session.userId);
-        
+        const image = await mediaService.convertImage(data);
+        const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.AVATAR, user.id), MediaType.IMAGE, image)
+        await changeAvatarUrlByIdAction(routerService.absUrl(relUrl), user.id)
     } catch {
-        return BadRequest()
+        return serverError("cannot save media")
     }
-}*/
+    
+    return ok();
+}

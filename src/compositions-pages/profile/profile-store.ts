@@ -3,17 +3,32 @@ import {changeUsernameAction} from "@/actions/public/user-actions";
 import {RouterService} from "@/services/router-service/router-service.abstract";
 import {NotifyService} from "@/services/notify-service";
 import {NotificationType} from "@/enums/notification-type";
+import {makeAutoObservable, runInAction} from "mobx";
+import {FileService} from "@/services/file-service";
+import {stripQueryParams, withRandomQueryParam} from "@/utils/url-utils";
 
 export class ProfileStore {
     public user: User
+    private _session: User|null;
     private _routerService: RouterService;
     private _notifyService: NotifyService;
 
-    constructor(user: User, routerService: RouterService, notifyService: NotifyService) {
+    constructor(user: User, session: User|null, routerService: RouterService, notifyService: NotifyService) {
         this.user = user;
+        this._session = session;
         this._routerService = routerService;
         this._notifyService = notifyService;
+        makeAutoObservable(this)
     }
+    
+    public set session(value: User|null) {
+        this._session = value;
+    }
+    
+    public get canEdit() {
+        return this._session 
+            && (this._session.admin || this._session.id == this.user.id)
+    } 
 
     public async changeUsername(username: string) {
         if (this.user.username === username) {
@@ -32,6 +47,36 @@ export class ProfileStore {
             this._notifyService.notify(NotificationType.SUCCESS, "Přezdívka úspěšně změněna");
         } catch {
             this._notifyService.notify(NotificationType.ERROR, "Něco se pokazilo");
+        }
+    }
+    
+    public async changeAvatar(file: File, fileService: FileService) {
+        try {
+            await fileService.uploadFile(file, "/api/media/change-avatar")
+            
+            runInAction(() => {
+                this.user.avatarUrl = withRandomQueryParam(stripQueryParams(this.user.avatarUrl));
+            })
+            
+            this._notifyService.notify(NotificationType.SUCCESS, "Avatar změněn")
+        }
+        catch {
+            this._notifyService.notify(NotificationType.ERROR, "Nejde změnit avatar")
+        }
+    }
+    
+    public async changeBackground(file: File, fileService: FileService) {
+        try {
+            await fileService.uploadFile(file, "/api/media/change-background")
+
+            runInAction(() => {
+                this.user.backgroundUrl = withRandomQueryParam(stripQueryParams(this.user.backgroundUrl));
+            })
+            
+            this._notifyService.notify(NotificationType.SUCCESS, "Pozadí změněno")
+        }
+        catch {
+            this._notifyService.notify(NotificationType.ERROR, "Nejde změnit pozadí")
         }
     }
 }

@@ -27,13 +27,21 @@ export const ProfileHeader = observer((props: Props) => {
                 >
                     @
                 </Text>
-                <ToggleableTextBox
-                    fontSize={fontSizeUsername}
-                    fontWeight={FontWeight.SEMIBOLD}
-                    displayedText={store.user.username}
-                    onConfirm={async (value) => await store.changeUsername(value)}
-                    height={40}
-                />
+                {store.canEdit
+                    ? <ToggleableTextBox
+                        fontSize={fontSizeUsername}
+                        fontWeight={FontWeight.SEMIBOLD}
+                        displayedText={store.user.username}
+                        onConfirm={async (value) => await store.changeUsername(value)}
+                        height={40}
+                    />
+                    : <Text
+                        fontSize={fontSizeUsername}
+                        fontWeight={FontWeight.SEMIBOLD}
+                    >
+                        {store.user.username}
+                    </Text>
+                }
             </FlexRow>
             <Text fontSize={fontSizeSubtitle} textAlign={align}>
                 20 navštívených bizárů
