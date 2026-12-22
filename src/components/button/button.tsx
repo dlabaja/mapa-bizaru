@@ -1,5 +1,5 @@
 import styles from "./button.module.scss"
-import {ReactNode} from "react";
+import {ReactNode, useRef} from "react";
 import {ButtonType} from "@/enums/button-type";
 import {cn} from "@/utils/style-utils";
 
@@ -9,11 +9,15 @@ interface Props {
     fullWidth?: boolean
     command?: string
     commandFor?: string
+    fileOpener?: boolean
+    acceptString?: string
+    onFileChoose?: (file: File) => void
     children: ReactNode
 }
 
 export function Button(props: Props) {
-    const {onClick, type, children, fullWidth, command, commandFor} = props;
+    const {onClick, type, children, fullWidth, command, commandFor, fileOpener, acceptString, onFileChoose} = props;
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const getType = (type: ButtonType) => {
         switch (type) {
@@ -25,16 +29,31 @@ export function Button(props: Props) {
                 return styles.icon
         }
     }
-    
-    return <button
-        className={cn(
-            styles.button,  
-            getType(type),
-            fullWidth && styles.fullWidth)}
-        onClick={() => onClick()}
-        command={command}
-        commandfor={commandFor}
-    >
-        {children}
-    </button>
+
+    return <>
+        <button
+            className={cn(
+                styles.button,
+                getType(type),
+                fullWidth && styles.fullWidth)}
+            onClick={() => {
+                onClick();
+                inputRef.current?.click();
+            }}
+            command={command}
+            commandfor={commandFor}
+        >
+            {children}
+        </button>
+        {fileOpener &&
+            <input
+                ref={inputRef}
+                type={"file"}
+                accept={acceptString}
+                onChange={(e) => 
+                    onFileChoose && e.target.files && onFileChoose(e.target.files[0])}
+                hidden
+            />
+        }
+    </>
 }

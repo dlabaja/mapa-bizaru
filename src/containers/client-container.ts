@@ -8,10 +8,12 @@ import {ComponentParkService} from "@/services/component-park-service";
 import type {DeviceService} from "@/services/device-service/device-service.abstract";
 import {RouterServiceClient} from "@/services/router-service/router-service.client";
 import {AppRouterInstance} from "next/dist/shared/lib/app-router-context.shared-runtime";
+import {FileService} from "@/services/file-service";
 
 export interface ClientServices extends BaseServices {
     deviceService: DeviceService
     componentParkService: ComponentParkService
+    fileService: FileService
 }
 
 export function createClientContainer(router: AppRouterInstance) {
@@ -26,6 +28,7 @@ function registerClient(container: AppContainer, router: AppRouterInstance) {
     
     container.register({
         componentParkService: asClass(ComponentParkService, {lifetime: Lifetime.SINGLETON}),
+        fileService: asClass(FileService, {lifetime: Lifetime.SINGLETON}),
 
         deviceService: asClass(DeviceServiceClient, { lifetime: Lifetime.SCOPED }),
         userService: asClass(UserServiceClient, { lifetime: Lifetime.SCOPED }),
