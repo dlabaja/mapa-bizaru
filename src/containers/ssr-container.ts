@@ -5,6 +5,7 @@ import {asClass, Lifetime} from "awilix";
 import {DeviceServiceServer} from "@/services/device-service/device-service.server";
 import {UserServiceClient} from "@/services/user-service/user-service.client";
 import {ComponentParkService} from "@/services/component-park-service";
+import {RouterServiceServer} from "@/services/router-service/router-service.server";
 
 export function createSsrContainer() {
     const container = createAppContainer();
@@ -15,8 +16,10 @@ export function createSsrContainer() {
 
 function registerSsr(container: AppContainer) {
     container.register({
+        componentParkService: asClass(ComponentParkService, {lifetime: Lifetime.SINGLETON}),
+
         deviceService: asClass(DeviceServiceServer, { lifetime: Lifetime.SCOPED }),
         userService: asClass(UserServiceClient, { lifetime: Lifetime.SCOPED }),
-        componentParkService: asClass(ComponentParkService, {lifetime: Lifetime.SINGLETON})
+        routerService: asClass(RouterServiceServer, {lifetime: Lifetime.SCOPED})
     });
 }

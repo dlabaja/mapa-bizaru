@@ -1,4 +1,4 @@
-import {RouterService} from "@/services/router-service";
+import {RouterService} from "@/services/router-service/router-service.abstract";
 import {Post} from "@/models/post";
 
 export interface IUser {

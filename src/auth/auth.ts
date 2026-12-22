@@ -3,9 +3,9 @@ import {drizzleAdapter} from "better-auth/adapters/drizzle";
 import * as schema from "@/db/schema";
 import {getDb, getService} from "@/containers/server-container";
 import {User} from "@/models/user";
-import {RouterService} from "@/services/router-service";
 import {DbClient} from "@/services/database-service";
 import {afterRegistrationAction, generateUsernameAction} from "@/actions/internal/register-actions";
+import {RouterService} from "@/services/router-service/router-service.abstract";
 
 export type Auth = ReturnType<typeof createAuth>
 

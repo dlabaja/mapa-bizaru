@@ -1,9 +1,12 @@
 import {Route} from "@/enums/route";
 
-// singleton
-export class RouterService {
+export abstract class RouterService {
     public readonly baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-    
+
+    public abstract redirect(path: string): void;
+    public abstract redirectNoHistory(path: string): void;
+    public abstract reload(): void;
+
     public profilePath(username: string) {
         return this.absUrl(this.join(Route.PROFILE, username))
     }
@@ -12,10 +15,10 @@ export class RouterService {
         if (!this.baseUrl) {
             throw new Error("BaseUrl not set")
         }
-        
+
         return this.join(this.baseUrl, relPath)
     }
-    
+
     public join(...paths: string[]) {
         return paths
             .map(path => {

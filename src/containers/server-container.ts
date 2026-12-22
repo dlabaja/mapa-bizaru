@@ -10,6 +10,7 @@ import type {DeviceService} from "@/services/device-service/device-service.abstr
 import {MediaService} from "@/services/media-service";
 import {LoggingService} from "@/services/logging-service";
 import {MediaFolder} from "@/enums/media-folder";
+import {RouterServiceServer} from "@/services/router-service/router-service.server";
 
 let rootContainer: AwilixContainer<ServerServices> | null = null;
 
@@ -45,6 +46,7 @@ async function registerServer(container: AppContainer) {
         userService: asClass(UserServiceServer, { lifetime: Lifetime.SCOPED }),
         deviceService: asClass(DeviceServiceServer, {lifetime: Lifetime.SCOPED}),
         databaseService: asFunction(() => new DatabaseService(connectionString), {lifetime: Lifetime.SCOPED}),
+        routerService: asClass(RouterServiceServer, {lifetime: Lifetime.SCOPED})
     });
     
     await markdownService.init();
