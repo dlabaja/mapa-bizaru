@@ -6,16 +6,13 @@ import {MainContent} from "@/compositions/main-content/main-content";
 import {Header} from "@/compositions/header/header";
 import {ContainerProvider} from "@/providers/container-provider";
 import {Portals} from "@/compositions/portals/portals";
+import {pageMetadata} from "@/utils/page-utils";
 
 const patrickHand = Patrick_Hand({
     subsets: ["latin", "latin-ext"],
     weight: ["400"]
 });
-export const metadata: Metadata = {
-    title: "Mapa bizáru",
-    description: "Sdílení míst, kde se psaly dějiny",
-    manifest: "/site.webmanifest"
-};
+export const metadata: Metadata = pageMetadata();
 
 export default async function RootLayout({children}: LayoutProps<"/">) {
     return (
