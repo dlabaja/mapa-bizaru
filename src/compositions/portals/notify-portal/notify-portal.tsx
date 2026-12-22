@@ -20,7 +20,7 @@ export const NotifyPortal = () => {
             setHidden(false);
             setTimeout(() => {
                 setHidden(true);
-            }, 1000)
+            }, 3000)
         })
     })
     

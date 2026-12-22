@@ -8,17 +8,20 @@ import {Heading} from "@/components/text/heading";
 import {observer} from "mobx-react-lite";
 import {HeaderRight} from "@/compositions/header/header-right";
 import {Route} from "@/enums/route";
+import {FlexRow} from "@/components/flex/flex-row";
 
 export const Header = observer(() => {
     return <header className={styles.header}>
         <div className={styles.item}/>
         <div className={styles.item}>
-            <Link route={Route.HOME}>
-                <div className={styles.title}>
-                    <Image image={logo} alt={"Logo"}/>
-                    <Heading level={1} text={"Mapa bizáru"} noWrap/>
-                </div>
-            </Link>
+            <div className={styles.title}>
+                <Link route={Route.HOME}>
+                    <FlexRow>
+                        <Image image={logo} alt={"Logo"} height={50} width={50}/>
+                        <Heading level={1} text={"Mapa bizáru"} noWrap/>
+                    </FlexRow>
+                </Link>
+            </div>
         </div>
         <div className={styles.item}>
             <HeaderRight/>
