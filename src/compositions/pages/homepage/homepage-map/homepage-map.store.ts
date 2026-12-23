@@ -3,13 +3,14 @@ import {Post} from "@/models/post";
 import {makeAutoObservable, runInAction} from "mobx";
 import {getMarkdownAction} from "@/actions/public/point-actions";
 import {getPostsByPointIdAction} from "@/actions/public/post-actions";
+import {MapPointAddStore} from "@/compositions/pages/homepage/map-point-add/map-point-add.store";
 
 export class HomepageMapStore {
     private _requestId = 0;
     private _currentPointId = -1;
+    public mapPointAddStore = new MapPointAddStore();
     public drawerOpen = false;
     public point: Point | null = null;
-    public pointForm: Point | null = null;
     public markdown: string | null = null;
     public posts: Post[] | null = null;
     

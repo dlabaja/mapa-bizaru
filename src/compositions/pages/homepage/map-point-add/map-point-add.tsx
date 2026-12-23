@@ -43,28 +43,33 @@ const MapPointAddForm = observer((props: Props) => {
             <TextBox
                 placeholder={"Název bizáru"}
                 value={store.name || ""}
+                required
                 onValueChange={(value) => store.setName(value)}
             />
             <FlexRow gap={FlexGap.SMALL_16} fullWidth>
                 <TextBox
                     placeholder={"Zeměpisná šířka"}
                     value={store.long || ""}
+                    required
                     onValueChange={(value) => store.setLong(value)}
                 />
                 <TextBox
-                    placeholder={"Zeměpisná výška"}
+                    placeholder={"Zeměpisná délka"}
                     value={store.lat || ""}
+                    required
                     onValueChange={(value) => store.setLat(value)}
                 />
             </FlexRow>
             <TextArea
                 placeholder={"Popisek bizáru (origin, zdroje, trivia, ...) - podporuje Markdown"}
                 value={store.description || ""}
+                required
                 onValueChange={(value) => store.setDescription(value)}
             />
             <Checkbox
                 label={"Potvrzuji, že se na tomto místě daný bizár opravdu odehrál a informace jsou pravdivé"}
                 checked={store.isChecked}
+                required
                 onCheck={(value) => store.setIsChecked(value)}
             />
             <Button

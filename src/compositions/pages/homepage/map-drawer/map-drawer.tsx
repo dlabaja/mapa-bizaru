@@ -45,7 +45,7 @@ export const MapDrawer = observer((props: Props) => {
                 />
                 {getTabContent(tabIndex)}
             </>
-            : <MapPointAdd store={new MapPointAddStore()}/> // todo
+            : <MapPointAdd store={store.mapPointAddStore}/>
         }
     </Drawer>
 })

@@ -6,11 +6,12 @@ interface Props {
     onValueChange?: (value: string) => void
     onEnterPressed?: (value: string) => void
     focus?: boolean
+    required?: boolean
     placeholder?: string
 }
 
 export function TextBox(props: Props) {
-    const {placeholder, value, defaultValue, onValueChange, onEnterPressed, focus} = props;
+    const {placeholder, value, defaultValue, onValueChange, onEnterPressed, focus, required} = props;
 
     return <input
         placeholder={placeholder}
@@ -18,6 +19,7 @@ export function TextBox(props: Props) {
         type={"text"}
         value={value}
         autoFocus={focus}
+        required={required}
         defaultValue={defaultValue}
         onChange={(e) => onValueChange && onValueChange(e.currentTarget.value)}
         onKeyDown={(e) => {

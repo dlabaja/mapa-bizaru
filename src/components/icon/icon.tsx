@@ -6,6 +6,8 @@ import edit from "@/assets/icons/edit.png";
 import confirm from "@/assets/icons/confirm.webp";
 import error from "@/assets/icons/error.png";
 import info from "@/assets/icons/info.png";
+import add from "@/assets/icons/add.png";
+import logout from "@/assets/icons/logout.png";
 
 interface Props {
     icon: IconType
@@ -30,10 +32,14 @@ export function Icon(props: Props) {
                 return error;
             case IconType.INFO:
                 return info;
+            case IconType.ADD:
+                return add;
+            case IconType.LOGOUT:
+                return logout;
         }
     }
 
-    return <Image image={getImage(icon)} width={width} height={height} alt="icon"/>
+    return <Image image={getImage(icon)} width={width} height={height} alt={"icon"}/>
 }
 
 

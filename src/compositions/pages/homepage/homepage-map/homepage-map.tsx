@@ -7,17 +7,53 @@ import {useStore} from "@/hooks/store-hooks";
 import {observer} from "mobx-react-lite";
 import {runInAction} from "mobx";
 import {useRef} from "react";
+import {useService} from "@/hooks/container-hooks";
+import {useMount, useUnmount} from "@/hooks/lifecycle-hooks";
+import {NotificationType} from "@/enums/notification-type";
+import {MapPopover} from "@/compositions/pages/homepage/map-popover/map-popover";
+import {NotificationData} from "@/services/notify-service";
 
 interface Props {
     points: Point[]
 }
 
+interface Data {
+    lat: number
+    long: number
+}
+
 export const HomepageMap = observer((props: Props) => {
     const {points} = props;
+    const notifyService = useService("notifyService");
     const store = useStore(() => new HomepageMapStore());
-    const anchor = useRef<HTMLDivElement|null>(null);
+    const mapParentRef = useRef<HTMLDivElement|null>(null);
+    const popoverRef = useRef<HTMLDivElement>(null);
 
-    return <div className={styles.container} ref={anchor}>
+    useMount(() => {
+        notifyService.registerNotification((type, data: NotificationData<Data>) => {
+            if (type !== NotificationType.ADD_POINT) {
+                return;
+            }
+            
+            runInAction(() => {
+                if (data) {
+                    store.mapPointAddStore.setLat(data.data.lat.toString() || null);
+                    store.mapPointAddStore.setLong(data.data.long.toString() || null);
+                    // zbytek zatím nepotřebuju
+                }
+
+                store.point = null;
+                store.drawerOpen = true;
+            })
+        })
+    })
+    
+    useUnmount(() => {
+        store.drawerOpen = false;
+    })
+    
+    return <div className={styles.container} ref={mapParentRef}>
+        <MapPopover ref={popoverRef}/>
         <InteractiveMap
             points={points}
             // useState + async je na kokot
@@ -35,7 +71,8 @@ export const HomepageMap = observer((props: Props) => {
                 })
                 await store.fetchPointData(point.id)
             }}
-            parentRef={anchor}
+            parentRef={mapParentRef}
+            popoverRef={popoverRef}
         />
         <MapDrawer
             store={store}

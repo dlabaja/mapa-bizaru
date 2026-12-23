@@ -4,5 +4,7 @@ export enum IconType {
     EDIT,
     CONFIRM,
     ERROR,
-    INFO
+    INFO,
+    ADD,
+    LOGOUT
 }
