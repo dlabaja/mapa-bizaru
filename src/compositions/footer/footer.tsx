@@ -15,7 +15,7 @@ export function Footer() {
             <Link route={Route.PRIVACY_POLICY}>Ta věc co nikdo nečte</Link>
         </div>
         <div className={styles.title}>
-            <Text fontSize={FontSize.XS_16}>Vytvořil <Link route={"https://github.com/dlabaja"}>@dlabaja</Link> v roce 2026</Text>
+            <Text fontSize={FontSize.XS_16}>Vytvořil <Link route={"https://github.com/dlabaja"}>@dlabaja</Link> v roce 2027</Text>
         </div>
         <div className={styles.icons}>
             <FooterIcon image={mrtkiBlock} link={"https://linktr.ee/mrtkiblock"} title={"Moje rozšíření do prohlížeče"}/>
