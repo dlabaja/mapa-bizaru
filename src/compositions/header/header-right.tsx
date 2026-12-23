@@ -10,11 +10,16 @@ import {LoginModal} from "@/compositions/login-modal/login-modal";
 import {Avatar} from "@/compositions/avatar/avatar";
 import {useIsClient} from "@/hooks/is-client";
 import {Link} from "@/components/link/link";
+import {Icon} from "@/components/icon/icon";
+import {IconType} from "@/enums/icon-type";
+import {FlexRow} from "@/components/flex/flex-row";
+import {AlignItems, FlexGap, JustifyContent} from "@/enums/flex";
+import {NotificationType} from "@/enums/notification-type";
 
 export const HeaderRight = observer(() => {
     const userService = useService("userService");
     const routerService = useService("routerService");
-    
+    const notifyService = useService("notifyService");
     const {user, isPending} = useSession();
     const isClient = useIsClient();
     const modalId = "login-modal";
@@ -24,24 +29,30 @@ export const HeaderRight = observer(() => {
     }
 
     if (user) {
-        return <div className={styles.login}>
+        return <FlexRow gap={FlexGap.SMALL_16} alignItems={AlignItems.CENTER} justifyContent={JustifyContent.FLEX_END}>
+            <Button
+                type={ButtonType.TRANSPARENT}
+                onClick={async () => {
+                    notifyService.notify(NotificationType.ADD_POINT, {message: "", data: null})
+                }}
+            >
+                <Icon icon={IconType.ADD} width={35}/>
+            </Button>
+            <Link route={routerService.profilePath(user.username)}>
+                <Avatar src={user.avatarUrl} radius={40}/>
+            </Link>
             <Button
                 type={ButtonType.TRANSPARENT}
                 onClick={async () => {
                     await userService.signOut();
                 }}
             >
-                <Text fontSize={FontSize.M_24}>
-                    Odhlásit se
-                </Text>
+                <Icon icon={IconType.LOGOUT} width={35}/>
             </Button>
-            <Link route={routerService.profilePath(user.username)}>
-                <Avatar src={user.avatarUrl} radius={40}/>
-            </Link>
-        </div>
+        </FlexRow>
     }
 
-    return <div className={styles.login}>
+    return <FlexRow gap={FlexGap.SMALL_16} alignItems={AlignItems.CENTER} justifyContent={JustifyContent.FLEX_END}>
         <Button
             type={ButtonType.TRANSPARENT}
             onClick={() => {}}
@@ -53,5 +64,5 @@ export const HeaderRight = observer(() => {
             </Text>
         </Button>
         <LoginModal id={modalId}/>
-    </div>
+    </FlexRow>
 })
