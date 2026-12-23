@@ -1,15 +1,21 @@
 import {NotificationType} from "@/enums/notification-type";
 
+export interface NotificationData<T> {
+    message: string
+    data: T
+}
+
 export class NotifyService {
-    private _notificationFns: Array<(type: NotificationType, message: string) => void> = [];
+    private _notificationFns: Set<(type: NotificationType, data: NotificationData<unknown>) => void> = new Set();
     
-    public registerNotification(fn: (type: NotificationType, message: string) => void) {
-        this._notificationFns.push(fn);
+    public registerNotification<T>(fn: (type: NotificationType, data: NotificationData<T>) => void) {
+        // @ts-ignore
+        this._notificationFns.add(fn);
     };
     
-    public notify(type: NotificationType, message: string) {
+    public notify<T>(type: NotificationType, data: NotificationData<T>) {
         for (const fn of this._notificationFns) {
-            fn(type, message)
+            fn(type, data)
         }
     }
 }

@@ -7,6 +7,8 @@ import {IconType} from "@/enums/icon-type";
 import styles from "./notify-portal.module.scss";
 import { cn } from "@/utils/style-utils";
 
+const allowedTypes = [NotificationType.SUCCESS, NotificationType.INFO, NotificationType.ERROR]
+
 export const NotifyPortal = () => {
     const notifyService = useService("notifyService");
     const [message, setMessage] = useState("");
@@ -14,8 +16,12 @@ export const NotifyPortal = () => {
     const [hidden, setHidden] = useState(true);
     
     useMount(() => {
-        notifyService.registerNotification((type, message) => {
-            setMessage(message);
+        notifyService.registerNotification((type, data) => {
+            if (!allowedTypes.includes(type)) {
+                return
+            }
+            
+            setMessage(data.message);
             setType(type);
             setHidden(false);
             setTimeout(() => {
@@ -32,6 +38,8 @@ export const NotifyPortal = () => {
                 return IconType.ERROR;
             case NotificationType.INFO:
                 return IconType.INFO;
+            default:
+                return IconType.INFO
         }
     }
     

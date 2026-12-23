@@ -1,5 +1,6 @@
 export enum NotificationType {
     INFO,
     SUCCESS,
-    ERROR
+    ERROR,
+    ADD_POINT
 }
