@@ -12,12 +12,14 @@ interface Props {
     fileOpener?: boolean
     acceptString?: string
     submit?: boolean
+    disabled?: boolean
     onFileChoose?: (file: File) => void
     children: ReactNode
 }
 
 export function Button(props: Props) {
-    const {onClick, type, children, fullWidth, command, commandFor, fileOpener, acceptString, onFileChoose, submit} = props;
+    const {onClick, type, children, fullWidth, command, commandFor, fileOpener, acceptString,
+        onFileChoose, submit, disabled} = props;
     const inputRef = useRef<HTMLInputElement>(null);
 
     const getType = (type: ButtonType) => {
@@ -44,6 +46,7 @@ export function Button(props: Props) {
             command={command}
             commandfor={commandFor}
             type={submit ? "submit" : "button"}
+            disabled={disabled}
         >
             {children}
         </button>

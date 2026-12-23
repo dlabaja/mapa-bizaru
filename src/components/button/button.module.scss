@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+.button:disabled {
+  cursor: default;
+}
+
 .normal {
   padding: $offset;
   min-height: $buttonHeight;
