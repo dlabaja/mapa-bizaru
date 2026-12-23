@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  align-items: flex-start;
+  gap: $offset;
+  font-size: $fontSizeS;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
