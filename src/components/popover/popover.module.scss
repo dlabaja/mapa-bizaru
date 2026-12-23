@@ -1,0 +1,11 @@
+.popover {
+  display: flex;
+  padding: $offset;
+  border: 2px solid $black;
+  border-radius: $borderRadiusBase;
+}
+
+// jinak kkt zůstal otevřenej i když jsem ho nezavolal
+.popover:not(:popover-open) {
+  display: none;
+}

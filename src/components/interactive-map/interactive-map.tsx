@@ -12,6 +12,7 @@ interface Props {
     points: Point[]
     onPointClick: (point: Point) => void
     parentRef: RefObject<HTMLElement|null>
+    popoverRef: RefObject<HTMLElement|null>
 }
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -20,17 +21,17 @@ const elemId = "map-id";
 const defaultStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
 export function InteractiveMap(props: Props) {
-    const {points, onPointClick, parentRef} = props;
+    const {points, onPointClick, parentRef, popoverRef} = props;
     const isDesktop = useIsDesktop()
     const componentParkService = useService("componentParkService");
     const ref = useRef<HTMLDivElement>(null);
 
     useMount(() => {
         if (!componentParkService.unpark(elemId, parentRef.current!)) {
-            initMap(points, onPointClick, isDesktop, ref.current!);
+            initMap(points, onPointClick, isDesktop, ref.current!, popoverRef);
         }
     })
-    
+
     useUnmount(() => {
         componentParkService.park(elemId)
     })
@@ -38,9 +39,9 @@ export function InteractiveMap(props: Props) {
     return <div id={elemId} className={styles.map} ref={ref}/>
 }
 
-async function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement) {
+async function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement, popoverRef: RefObject<HTMLElement|null>) {
     const style = await fetchStyle() ?? defaultStyleUrl;
-    
+
     const map = new Map({
         container: ref,
         style: style,
@@ -65,8 +66,7 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
             if (!map.hasImage(src)) {
                 map.addImage(src, img.data)
             }
-        }
-        catch {
+        } catch {
             console.error(`${src} can't load`)
         }
     })
@@ -83,7 +83,29 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
         const point = e.features[0].properties.point as Point;
         onPointClick(point);
     });
+    
+    map.on("mousedown", () => {
+        popoverRef.current?.hidePopover();
+    })
+    
+    map.on("contextmenu", (e) => {
+        const rect = ref.getBoundingClientRect();
+        const x = rect.left + e.point.x;
+        const y = rect.top + e.point.y;
 
+        const popover = popoverRef.current;
+        if (!popover) {
+            return;
+        }
+        
+        popover.style.left = `${x}px`;
+        popover.style.top = `${y}px`;
+        
+        popover.showPopover();
+        popover.dataset.long = e.lngLat.lng.toString();
+        popover.dataset.lat = e.lngLat.lat.toString();
+    })
+    
     map.on('mouseenter', 'points', () => {
         map.getCanvas().style.cursor = 'pointer';
     });
@@ -172,7 +194,7 @@ async function fetchStyle() {
         return null;
     }
     const style: StyleSpecification = await styleResponse.json()
-    
+
     for (const layer of style.layers) {
         // vrstva musí být textová
         if (layer.type !== "symbol") {
@@ -184,7 +206,7 @@ async function fetchStyle() {
         if (!textField) {
             continue;
         }
-        
+
         if (!layer.id.startsWith("label")) {
             continue;
         }
