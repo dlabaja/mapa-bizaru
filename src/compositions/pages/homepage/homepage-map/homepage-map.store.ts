@@ -9,6 +9,7 @@ export class HomepageMapStore {
     private _currentPointId = -1;
     public drawerOpen = false;
     public point: Point | null = null;
+    public pointForm: Point | null = null;
     public markdown: string | null = null;
     public posts: Post[] | null = null;
     

@@ -3,7 +3,7 @@ import styles from "./text-box.module.scss"
 interface Props {
     value?: string
     defaultValue?: string
-    onValueChange: (value: string) => void
+    onValueChange?: (value: string) => void
     onEnterPressed?: (value: string) => void
     focus?: boolean
     placeholder?: string
@@ -19,7 +19,7 @@ export function TextBox(props: Props) {
         value={value}
         autoFocus={focus}
         defaultValue={defaultValue}
-        onChange={(e) => onValueChange(e.currentTarget.value)}
+        onChange={(e) => onValueChange && onValueChange(e.currentTarget.value)}
         onKeyDown={(e) => {
             if (onEnterPressed && e.key == "Enter") {
                 onEnterPressed(e.currentTarget.value);

@@ -5,5 +5,10 @@
   width: 100%;
   border: 2px solid $black;
   font-family: inherit;
-  font-size: $fontSizeM;
+  font-size: $fontSizeS;
+}
+
+.textBox:focus {
+  outline: none;
+  border: 2px solid $blue;
 }

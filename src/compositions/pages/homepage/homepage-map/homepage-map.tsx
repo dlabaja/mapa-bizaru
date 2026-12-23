@@ -38,9 +38,9 @@ export const HomepageMap = observer((props: Props) => {
             parentRef={anchor}
         />
         <MapDrawer
+            store={store}
             open={store.drawerOpen}
             onToggle={() => runInAction(() => store.drawerOpen = !store.drawerOpen)}
-            point={store.point}
             posts={store.posts}
             markdown={store.markdown}
         />

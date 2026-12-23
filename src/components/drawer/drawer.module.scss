@@ -45,6 +45,6 @@ $buttonWidth: 25px;
 .content {
   background: $white;
   box-shadow: -2px 0 0.2em $aluminium;
-  padding: $offset;
+  padding: $offset $offset * 2;
   width: 500px;
 }
