@@ -40,12 +40,6 @@ export const point = snakeCase.table("point", {
     name: text().unique().notNull(),
 });
 
-export const wiki = snakeCase.table("wiki", {
-    id: integer().primaryKey()
-        .references(() => point.id, {onDelete: "cascade"}),
-    title: text().notNull()
-})
-
 export const media = snakeCase.table("media", {
     id: integer().primaryKey(),
     ownerId: integer().notNull(),
@@ -105,7 +99,7 @@ export const verification = snakeCase.table("verification",
 );
 
 export const dataRelations = defineRelations(
-    {user, post, point, media, wiki, session, account, verification},
+    {user, post, point, media, session, account, verification},
     (r => ({
         user: {
             posts: r.many.post({
@@ -144,15 +138,6 @@ export const dataRelations = defineRelations(
                 to: r.media.ownerId,
                 where: {
                     mediaOwner: MediaOwner.POINT
-                }
-            })
-        },
-        wiki: {
-            media: r.many.media({
-                from: r.wiki.id,
-                to: r.media.ownerId,
-                where: {
-                    mediaOwner: MediaOwner.WIKI
                 }
             })
         },
