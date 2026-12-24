@@ -7,7 +7,6 @@ import {MapPosts} from "@/compositions/pages/homepage/map-posts/map-posts";
 import {Tabs} from "@/components/tabs/tabs";
 import {HomepageMapStore} from "@/compositions/pages/homepage/homepage-map/homepage-map.store";
 import {MapPointAdd} from "@/compositions/pages/homepage/map-point-add/map-point-add";
-import {MapPointAddStore} from "@/compositions/pages/homepage/map-point-add/map-point-add.store";
 
 interface Props {
     store: HomepageMapStore

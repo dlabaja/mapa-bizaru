@@ -45,3 +45,6 @@ database.db
 
 public/media/avatar/*
 public/media/background/*
+public/media/point/*
+public/media/post/*
+src/data/wiki/*

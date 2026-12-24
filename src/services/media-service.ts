@@ -51,8 +51,7 @@ export class MediaService {
         return null;
     }
 
-    // ffmpeg knihovna neumí pracovat se streamem dat :(
-    public async convertImage(bytes: Uint8Array<ArrayBuffer>): Promise<Buffer<ArrayBuffer>> {
+    public async convertImage(bytes: Uint8Array<ArrayBuffer>, width?: number, height?: number): Promise<Buffer<ArrayBuffer>> {
         return new Promise(async (resolve, reject) => {
             if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
                 return reject("Filetype not supported");
@@ -60,12 +59,13 @@ export class MediaService {
 
             const image = await new sharp(bytes)
                 .webp()
+                .resize(width, height, { fit: "cover", position: "centre" })
                 .toBuffer();
             return resolve(image);
         })
-
     }
 
+    // ffmpeg knihovna neumí pracovat se streamem dat :(
     public async convertVideo(bytes: Uint8Array<ArrayBuffer>): Promise<Buffer<ArrayBuffer>> {
         // resolve = hodnota pokud nebyla chyba
         // reject = chyba, vyhodí vyjímku

@@ -1,12 +1,13 @@
 import { Media } from "@/models/media";
 
 export interface IPoint {
-    id: number;
-    long: number; // šířka
-    lat: number; // výška
-    timeAdded: Date;
-    name: string;
-    img: Media | null;
+    id: number
+    long: number // šířka
+    lat: number // výška
+    timeAdded: Date
+    createdBy: string
+    name: string
+    img: Media | null
 }
 
 export class Point {
@@ -14,6 +15,7 @@ export class Point {
     public long: number;
     public lat: number;
     public timeAdded: Date;
+    public createdBy: string
     public name: string;
     public img: Media | null;
 
@@ -22,6 +24,7 @@ export class Point {
         this.long = data.long;
         this.lat = data.lat;
         this.timeAdded = data.timeAdded;
+        this.createdBy = data.createdBy;
         this.name = data.name;
         this.img = data.img;
     }

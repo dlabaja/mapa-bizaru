@@ -39,6 +39,7 @@ export async function POST(request: Request) {
     const imgUrl = routerService.absUrl(relUrl);
     
     const point = new Point({
+        id: 0,
         ...data,
         timeAdded: new Date(),
         createdBy: user.id,
