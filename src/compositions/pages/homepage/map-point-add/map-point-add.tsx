@@ -12,6 +12,8 @@ import {TextArea} from "@/components/input/textarea/text-area";
 import {MapPointAddStore} from "@/compositions/pages/homepage/map-point-add/map-point-add.store";
 import {Button} from "@/components/button/button";
 import { ButtonType } from "@/enums/button-type";
+import {FileInput} from "@/components/input/file-input/file-input";
+import {useService} from "@/hooks/container-hooks";
 
 interface Props {
     store: MapPointAddStore
@@ -37,34 +39,44 @@ export const MapPointAdd = observer((props: Props) => {
 
 const MapPointAddForm = observer((props: Props) => {
     const {store} = props;
+    const fileService = useService("fileService");
 
     return <form>
         <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
             <TextBox
                 placeholder={"Název bizáru"}
-                value={store.name || ""}
+                value={store.name.value || ""}
+                error={store.name.errorMsg}
                 required
                 onValueChange={(value) => store.setName(value)}
             />
             <FlexRow gap={FlexGap.SMALL_16} fullWidth>
                 <TextBox
                     placeholder={"Zeměpisná šířka"}
-                    value={store.long || ""}
+                    value={store.long.value || ""}
+                    error={store.long.errorMsg}
                     required
                     onValueChange={(value) => store.setLong(value)}
                 />
                 <TextBox
                     placeholder={"Zeměpisná délka"}
-                    value={store.lat || ""}
+                    value={store.lat.value || ""}
+                    error={store.lat.errorMsg}
                     required
                     onValueChange={(value) => store.setLat(value)}
                 />
             </FlexRow>
             <TextArea
                 placeholder={"Popisek bizáru (origin, zdroje, trivia, ...) - podporuje Markdown"}
-                value={store.description || ""}
+                value={store.description.value || ""}
                 required
                 onValueChange={(value) => store.setDescription(value)}
+            />
+            <FileInput
+                text={"Náhledový obrázek"}
+                onChange={(file) => file[0] && store.setFile(file[0])}
+                acceptString={fileService.imageAcceptString}
+                required
             />
             <Checkbox
                 label={"Potvrzuji, že se na tomto místě daný bizár opravdu odehrál a informace jsou pravdivé"}
