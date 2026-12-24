@@ -24,6 +24,12 @@ export class MarkdownService {
         }
     }
     
+    public async addMarkdown(markdown: string, id: number) {
+        await fs.promises.writeFile(path.join(this._markdownDir, `${id}.md`), markdown, {encoding: "utf-8"});
+        const parsed = await this.parseMarkdown(markdown);
+        this._markdowns.set(id, parsed);
+    }
+    
     public getMarkdown(pointId: number) {
         return this._markdowns.get(pointId);
     }
