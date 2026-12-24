@@ -25,7 +25,8 @@ interface Data {
 export const HomepageMap = observer((props: Props) => {
     const {points} = props;
     const notifyService = useService("notifyService");
-    const store = useStore(() => new HomepageMapStore());
+    const fileService = useService("fileService");
+    const store = useStore(() => new HomepageMapStore(fileService));
     const mapParentRef = useRef<HTMLDivElement|null>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
 
@@ -36,11 +37,9 @@ export const HomepageMap = observer((props: Props) => {
             }
             
             runInAction(() => {
-                if (data) {
-                    store.mapPointAddStore.setLat(data.data.lat.toString() || null);
-                    store.mapPointAddStore.setLong(data.data.long.toString() || null);
-                    // zbytek zatím nepotřebuju
-                }
+                store.mapPointAddStore.setLat(data.data?.lat?.toString() || null);
+                store.mapPointAddStore.setLong(data.data?.long?.toString() || null);
+                // zbytek zatím nepotřebuju
 
                 store.point = null;
                 store.drawerOpen = true;

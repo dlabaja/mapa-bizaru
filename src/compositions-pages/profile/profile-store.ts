@@ -36,7 +36,7 @@ export class ProfileStore {
         }
         
         if (username.length < 6 || username.length > 20) {
-            this._notifyService.notify(NotificationType.ERROR, "Přezdívka musí mít mezi 6 a 20 znaky")
+            this._notifyService.notify(NotificationType.ERROR, {message: "Přezdívka musí mít mezi 6 a 20 znaky", data: null})
             return;
         }
 
@@ -44,39 +44,39 @@ export class ProfileStore {
             await changeUsernameAction(username)
             this.user.username = username;
             this._routerService.redirect(this._routerService.profilePath(username));
-            this._notifyService.notify(NotificationType.SUCCESS, "Přezdívka úspěšně změněna");
+            this._notifyService.notify(NotificationType.SUCCESS, {message: "Přezdívka úspěšně změněna", data: null});
         } catch {
-            this._notifyService.notify(NotificationType.ERROR, "Něco se pokazilo");
+            this._notifyService.notify(NotificationType.ERROR, {message: "Něco se pokazilo", data: null});
         }
     }
     
     public async changeAvatar(file: File, fileService: FileService) {
         try {
-            await fileService.uploadFile(file, "/api/media/change-avatar")
+            await fileService.uploadData(file, "/api/media/change-avatar")
             
             runInAction(() => {
                 this.user.avatarUrl = withRandomQueryParam(stripQueryParams(this.user.avatarUrl));
             })
             
-            this._notifyService.notify(NotificationType.SUCCESS, "Avatar změněn")
+            this._notifyService.notify(NotificationType.SUCCESS, {message: "Avatar změněn", data: null})
         }
         catch {
-            this._notifyService.notify(NotificationType.ERROR, "Nejde změnit avatar")
+            this._notifyService.notify(NotificationType.ERROR, {message: "Nejde změnit avatar", data: null})
         }
     }
     
     public async changeBackground(file: File, fileService: FileService) {
         try {
-            await fileService.uploadFile(file, "/api/media/change-background")
+            await fileService.uploadData(file, "/api/media/change-background")
 
             runInAction(() => {
                 this.user.backgroundUrl = withRandomQueryParam(stripQueryParams(this.user.backgroundUrl));
             })
             
-            this._notifyService.notify(NotificationType.SUCCESS, "Pozadí změněno")
+            this._notifyService.notify(NotificationType.SUCCESS, {message: "Pozadí změněno", data: null})
         }
         catch {
-            this._notifyService.notify(NotificationType.ERROR, "Nejde změnit pozadí")
+            this._notifyService.notify(NotificationType.ERROR, {message: "Nejde změnit pozadí", data: null})
         }
     }
 }
