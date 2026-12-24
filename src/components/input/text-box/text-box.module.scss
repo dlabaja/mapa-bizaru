@@ -1,3 +1,7 @@
+.container {
+    width: 100%;
+}
+
 .textBox {
   min-height: $inputHeight;
   padding: 0 $inputPadding;
@@ -6,6 +10,10 @@
   border: 2px solid $black;
   font-family: inherit;
   font-size: $fontSizeS;
+}
+
+.error {
+  border-color: $red;
 }
 
 .textBox:focus {

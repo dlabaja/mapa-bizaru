@@ -1,3 +1,7 @@
+.container {
+  width: 100%;
+}
+
 .textArea {
   min-height: $inputHeight;
   padding: $inputPadding;
@@ -7,6 +11,10 @@
   font-family: inherit;
   font-size: $fontSizeS;
   resize: vertical;
+}
+
+.error {
+  border-color: $red;
 }
 
 .textArea:focus {

@@ -27,5 +27,7 @@ export const getTextColor = (color: TextColor) => {
             return styles.colorDefault;
         case TextColor.WHITE:
             return styles.colorWhite;
+        case TextColor.RED:
+            return styles.colorRed;
     }
 }

@@ -28,5 +28,6 @@ export enum LineHeight {
 
 export enum TextColor {
     DEFAULT,
-    WHITE
+    WHITE,
+    RED
 }
