@@ -58,9 +58,10 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
     map.on("styleimagemissing", async (e) => {
         const src = e.id;
         // jinak to načítá i missing ikony mapy
-        if (!src.startsWith("/maplibre/markers/")) {
+        if (!src.includes("/media/point")) {
             return;
         }
+        
         try {
             const img = await map.loadImage(src);
             if (!map.hasImage(src)) {
