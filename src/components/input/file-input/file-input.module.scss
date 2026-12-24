@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $offset;
+  font-size: $fontSizeS;
+  color: #757575;
+  border: 2px solid $black;
+  border-radius: $borderRadiusBase;
+  padding: $inputPadding;
+  width: 100%;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
