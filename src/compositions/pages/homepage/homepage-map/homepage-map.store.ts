@@ -3,52 +3,119 @@ import {Post} from "@/models/post";
 import {makeAutoObservable, runInAction} from "mobx";
 import {getMarkdownAction} from "@/actions/public/point-actions";
 import {getPostsByPointIdAction} from "@/actions/public/post-actions";
-import {MapPointAddStore} from "@/compositions/pages/homepage/map-point-add/map-point-add.store";
+import {MapPointFormStore} from "@/compositions/pages/homepage/map-point-form/map-point-form.store";
 import {FileService} from "@/services/file-service";
+import {IMarkdown} from "@/services/markdown-service";
+
+export enum HomepageMapStoreMode {
+    VIEW,
+    ADD_POINT,
+    EDIT_POINT
+}
 
 export class HomepageMapStore {
     private _requestId = 0;
-    private _currentPointId = -1;
-    public mapPointAddStore;
-    public drawerOpen = false;
-    public point: Point | null = null;
-    public markdown: string | null = null;
-    public posts: Post[] | null = null;
-    
-    constructor(fileService: FileService) {
-        this.mapPointAddStore = new MapPointAddStore(fileService);
-        
+    private _cache = new Map<number, { posts: Post[], markdown: IMarkdown | null }>();
+    private _mode = HomepageMapStoreMode.VIEW;
+    private _drawerOpen = false;
+    private _currentPoint: Point | null = null;
+    private _currentMarkdown: IMarkdown | null = null;
+    private readonly _points: Point[];
+    private _pointFormStore;
+    private _posts: Post[] | null = null;
+
+    constructor(points: Point[], fileService: FileService) {
+        this._points = points;
+        this._pointFormStore = new MapPointFormStore({id: null}, fileService);
+
         // important, všechny fieldy jsou teď observable (i bez dekorátorů)
         makeAutoObservable(this);
     }
-    
-    public async fetchPointData(pointId: number) {
-        if (pointId === this._currentPointId) {
+
+    get mode(): HomepageMapStoreMode {
+        return this._mode;
+    }
+
+    set mode(value: HomepageMapStoreMode) {
+        runInAction(() => {
+            this._mode = value;
+        })
+    }
+
+    get drawerOpen(): boolean {
+        return this._drawerOpen;
+    }
+
+    set drawerOpen(value: boolean) {
+        runInAction(() => {
+            this._drawerOpen = value;
+        })
+    }
+
+    get currentPoint(): Point | null {
+        return this._currentPoint;
+    }
+
+    get currentMarkdown(): IMarkdown | null {
+        return this._currentMarkdown;
+    }
+
+    get points(): Point[] {
+        return this._points;
+    }
+
+    get pointFormStore() {
+        return this._pointFormStore;
+    }
+
+    set pointFormStore(value) {
+        runInAction(() => {
+            this._pointFormStore = value;
+        })
+    }
+
+    get posts(): Post[] | null {
+        return this._posts;
+    }
+
+    public async changePoint(point: Point) {
+        if (point.id === this._currentPoint?.id) {
             return;
         }
-        
+
+        const cacheValue = this._cache.get(point.id);
+        if (cacheValue) {
+            runInAction(() => {
+                this._currentMarkdown = cacheValue.markdown;
+                this._posts = cacheValue.posts;
+                this._currentPoint = point;
+            });
+            return;
+        }
+
+        // id requestu, pokud se to stihne změnit během fetche, data se zahoděj a fetchnou se nový
         this._requestId++;
         const requestId = this._requestId;
-        
-        try {
-            this._currentPointId = pointId;
-            const [markdown, posts] = await Promise.all([
-                getMarkdownAction(pointId),
-                getPostsByPointIdAction(pointId)
-            ])
-            
-            // přišel novej request kterej se fetchuje, na tohle srát
-            if (requestId !== this._requestId) {
-                return;
-            }
-            
-            runInAction(() => {
-                this.markdown = markdown || null;
-                this.posts = posts || null;
-            });
+
+        const [markdown, posts] = await Promise.all([
+            getMarkdownAction(point.id),
+            getPostsByPointIdAction(point.id)
+        ])
+
+        this._cache.set(point.id, {
+            markdown: markdown || null,
+            posts: posts
+        })
+
+        // přišel novej request kterej se fetchuje, na tohle srát
+        if (requestId !== this._requestId) {
+            return;
         }
-        catch {
-            this._currentPointId = -1
-        }
+
+        runInAction(() => {
+            this._currentMarkdown = markdown || null;
+            this._posts = posts || null;
+            this._currentPoint = point;
+        });
     }
 }
