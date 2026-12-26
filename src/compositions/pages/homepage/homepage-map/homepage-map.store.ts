@@ -6,6 +6,8 @@ import {getPostsByPointIdAction} from "@/actions/public/post-actions";
 import {MapPointFormStore} from "@/compositions/pages/homepage/map-point-form/map-point-form.store";
 import {FileService} from "@/services/file-service";
 import {IMarkdown} from "@/services/markdown-service";
+import {NotifyService} from "@/services/notify-service";
+import {RouterService} from "@/services/router-service/router-service.abstract";
 
 export enum HomepageMapStoreMode {
     VIEW,
@@ -25,9 +27,9 @@ export class HomepageMapStore {
     private _posts: Post[] | null = null;
     private _isLoading = false;
 
-    constructor(points: Point[], fileService: FileService) {
+    constructor(points: Point[], fileService: FileService, notifyService: NotifyService, routerService: RouterService) {
         this._points = points;
-        this._pointFormStore = new MapPointFormStore({id: null}, fileService);
+        this._pointFormStore = new MapPointFormStore({id: null}, fileService, notifyService, routerService);
 
         // important, všechny fieldy jsou teď observable (i bez dekorátorů)
         makeAutoObservable(this);

@@ -9,6 +9,12 @@ import {HomepageMapStore, HomepageMapStoreMode} from "@/compositions/pages/homep
 import {MapPointForm} from "@/compositions/pages/homepage/map-point-form/map-point-form";
 import {MapPointFormStore} from "@/compositions/pages/homepage/map-point-form/map-point-form.store";
 import {useService} from "@/hooks/container-hooks";
+import {Text} from "@/components/text/text";
+import {FontSize} from "@/enums/text";
+import {AlignItems, FlexGap} from "@/enums/flex";
+import {FlexColumn} from "@/components/flex/flex-column";
+import {FlexItem} from "@/components/flex/flex-item";
+import {Loader} from "@/components/loader/loader.";
 
 interface Props {
     store: HomepageMapStore
@@ -21,6 +27,8 @@ export const MapDrawer = observer((props: Props) => {
     const {open, onToggle, posts, store} = props;
     const [tabIndex, setTabIndex] = useState<number>(0);
     const fileService = useService("fileService");
+    const notifyService = useService("notifyService");
+    const routerService = useService("routerService");
 
     function getTabContent(tabIndex: number) {
         if (!store.currentPoint) {
@@ -29,9 +37,9 @@ export const MapDrawer = observer((props: Props) => {
 
         switch (tabIndex) {
             case 0:
-                return <MapPointInfo 
-                    point={store.currentPoint} 
-                    htmlMarkdown={store.currentMarkdown?.html || ""} 
+                return <MapPointInfo
+                    point={store.currentPoint}
+                    htmlMarkdown={store.currentMarkdown?.html || ""}
                     onEditPointClick={() => {
                         const point = store.currentPoint;
                         if (!point) {
@@ -45,9 +53,9 @@ export const MapDrawer = observer((props: Props) => {
                             name: point.name,
                             description: store.currentMarkdown?.raw || "",
                             editMode: true
-                        }, fileService)
+                        }, fileService, notifyService, routerService)
                         store.mode = HomepageMapStoreMode.EDIT_POINT;
-                    }} 
+                    }}
                     key={0}
                 />
             case 1:
@@ -55,21 +63,41 @@ export const MapDrawer = observer((props: Props) => {
         }
     }
 
-    return <Drawer open={open} onToggle={onToggle}>
-        {store.mode === HomepageMapStoreMode.VIEW
-            ? <>
+    function renderContent() {
+        if (!store.currentPoint && store.mode === HomepageMapStoreMode.VIEW) {
+            return <MapDrawerEmpty/>
+        }
+
+
+        if (store.mode === HomepageMapStoreMode.VIEW) {
+            return <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
                 <Tabs
                     titles={["Info", "Příspěvky"]}
                     onChange={(i) => {
                         setTabIndex(i);
                     }}
                 />
-                {getTabContent(tabIndex)}
-            </>
-            : <MapPointForm 
-                store={store.pointFormStore}
-                onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
-            />
+                {store.isLoading
+                    ? <FlexItem alignItems={AlignItems.CENTER}>
+                        <Loader/>
+                    </FlexItem>
+                    : getTabContent(tabIndex)}
+            </FlexColumn>
         }
+
+        return <MapPointForm
+            store={store.pointFormStore}
+            onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
+        />
+    }
+
+    return <Drawer open={open} onToggle={onToggle}>
+        {renderContent()}
     </Drawer>
 })
+
+const MapDrawerEmpty = () => {
+    return <Text fontSize={FontSize.M_24}>
+        Nejdřív klikni na nějaký bizár na mapě :)
+    </Text>
+}

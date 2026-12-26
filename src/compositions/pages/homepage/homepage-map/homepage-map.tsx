@@ -1,7 +1,7 @@
 import {InteractiveMap} from "@/components/interactive-map/interactive-map";
 import {MapDrawer} from "@/compositions/pages/homepage/map-drawer/map-drawer";
 import styles from "./homepage-map.module.scss"
-import {HomepageMapStore} from "@/compositions/pages/homepage/homepage-map/homepage-map.store";
+import {HomepageMapStore, HomepageMapStoreMode} from "@/compositions/pages/homepage/homepage-map/homepage-map.store";
 import {observer} from "mobx-react-lite";
 import {useRef} from "react";
 import {useService} from "@/hooks/container-hooks";
@@ -18,6 +18,7 @@ export const HomepageMap = observer((props: Props) => {
     const {store} = props;
     const notifyService = useService("notifyService");
     const fileService = useService("fileService");
+    const routerService = useService("routerService");
     const mapParentRef = useRef<HTMLDivElement | null>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
     const addPointStoreRef = useRef<MapPointFormStore | null>(null);
@@ -28,7 +29,8 @@ export const HomepageMap = observer((props: Props) => {
                 return;
             }
 
-            store.pointFormStore = new MapPointFormStore({id: null}, fileService)
+            store.pointFormStore = new MapPointFormStore({id: null}, fileService, notifyService, routerService)
+            store.mode = HomepageMapStoreMode.ADD_POINT
             store.drawerOpen = true;
         })
     })
@@ -38,9 +40,10 @@ export const HomepageMap = observer((props: Props) => {
     })
 
     return <div className={styles.container} ref={mapParentRef}>
-        <MapPopover 
-            ref={popoverRef} 
-            onClick={() => store.pointFormStore = addPointStoreRef.current ?? new MapPointFormStore({id: null}, fileService)}/>
+        <MapPopover
+            ref={popoverRef}
+            onClick={() => store.pointFormStore = addPointStoreRef.current
+                ?? new MapPointFormStore({id: null}, fileService, notifyService, routerService)}/>
         <InteractiveMap
             points={store.points}
             // useState + async je na kokot
@@ -51,6 +54,7 @@ export const HomepageMap = observer((props: Props) => {
                     return
                 }
 
+                store.mode = HomepageMapStoreMode.VIEW
                 store.drawerOpen = true;
                 await store.changePoint(point)
             }}
@@ -61,7 +65,7 @@ export const HomepageMap = observer((props: Props) => {
                     id: null,
                     long: long.toString(),
                     lat: lat.toString()
-                }, fileService)}
+                }, fileService, notifyService, routerService)}
         />
         <MapDrawer
             store={store}

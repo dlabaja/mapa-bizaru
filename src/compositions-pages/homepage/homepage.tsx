@@ -13,7 +13,11 @@ interface Props {
 export function Homepage(props: Props) {
     const {points} = props;
     const fileService = useService("fileService");
-    const store = useStore(() => new HomepageMapStore(points, fileService));
+    const notifyService = useService("notifyService");
+    const routerService = useService("routerService");
+    
+    const store = useStore(() => 
+        new HomepageMapStore(points, fileService, notifyService, routerService));
 
     return <HomepageMap store={store}/>
 }
