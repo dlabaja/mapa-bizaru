@@ -29,7 +29,8 @@ export class FileService {
         });
 
         if (!res.ok) {
-            throw new Error(`Upload selhal`);
+            const message = await res.text();
+            throw new Error(message);
         }
 
         return res.json();

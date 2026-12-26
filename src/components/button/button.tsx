@@ -1,10 +1,10 @@
 import styles from "./button.module.scss"
-import {ReactNode, useRef} from "react";
+import React, {ReactNode, useRef} from "react";
 import {ButtonType} from "@/enums/button-type";
 import {cn} from "@/utils/style-utils";
 
 interface Props {
-    onClick: () => void
+    onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
     type: ButtonType
     fullWidth?: boolean
     command?: string
@@ -39,8 +39,8 @@ export function Button(props: Props) {
                 styles.button,
                 getType(type),
                 fullWidth && styles.fullWidth)}
-            onClick={() => {
-                onClick();
+            onClick={(e) => {
+                onClick(e);
                 inputRef.current?.click();
             }}
             command={command}
