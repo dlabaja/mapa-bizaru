@@ -7,6 +7,7 @@ import {editPointSchema} from "@/schemas/point-schema";
 export async function POST(request: Request) {
     const user = await getSession();
     const markdownService = await getService("markdownService");
+    const loggingService = await getService("loggingService");
 
     if (!user) {
         return unauthorized();
@@ -27,8 +28,9 @@ export async function POST(request: Request) {
     }
     
     const data = parsed.data;
-    
     await editPointAction(data.id, data.lat, data.long, data.name)
+
+    loggingService.log(`Edited point ${JSON.stringify(data)}`)
 
     await markdownService.addMarkdown(data.description, data.id)
 

@@ -7,6 +7,7 @@ import {addPointSchema} from "@/schemas/point-schema";
 export async function POST(request: Request) {
     const user = await getSession();
     const markdownService = await getService("markdownService");
+    const loggingService = await getService("loggingService");
 
     if (!user) {
         return unauthorized();
@@ -27,6 +28,8 @@ export async function POST(request: Request) {
     
     const data = parsed.data;
     const id = await addPointAction(data.lat, data.long, new Date(), user.id, data.name)
+    
+    loggingService.log(`Přidán point ${JSON.stringify(data)}`)
 
     if (!id) {
         return serverError("Can't save data");
