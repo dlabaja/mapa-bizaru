@@ -35,6 +35,12 @@ export class MarkdownService {
         this._markdowns.set(id, {html: parsed, raw: markdown});
     }
     
+    public async removeMarkdown(id: number) {
+        await fs.promises.rm(path.join(this._markdownDir, `${id}.md`));
+        this._markdowns.delete(id);
+
+    }
+    
     public getMarkdown(pointId: number) {
         return this._markdowns.get(pointId);
     }

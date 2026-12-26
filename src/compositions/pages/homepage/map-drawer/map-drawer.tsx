@@ -15,6 +15,7 @@ import {AlignItems, FlexGap} from "@/enums/flex";
 import {FlexColumn} from "@/components/flex/flex-column";
 import {FlexItem} from "@/components/flex/flex-item";
 import {Loader} from "@/components/loader/loader.";
+import {removePointAction} from "@/actions/public/point-actions";
 
 interface Props {
     store: HomepageMapStore
@@ -40,12 +41,7 @@ export const MapDrawer = observer((props: Props) => {
                 return <MapPointInfo
                     point={store.currentPoint}
                     htmlMarkdown={store.currentMarkdown?.html || ""}
-                    onEditPointClick={() => {
-                        const point = store.currentPoint;
-                        if (!point) {
-                            return;
-                        }
-
+                    onEditPointClick={(point) => {
                         store.pointFormStore = new MapPointFormStore({
                             id: point.id,
                             long: point.long.toString(),
@@ -55,6 +51,10 @@ export const MapDrawer = observer((props: Props) => {
                             editMode: true
                         }, fileService, notifyService, routerService)
                         store.mode = HomepageMapStoreMode.EDIT_POINT;
+                    }}
+                    onDeletePointClick={async (point) => {
+                        await removePointAction(point.id)
+                        routerService.reload();
                     }}
                     key={0}
                 />
