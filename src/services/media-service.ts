@@ -51,17 +51,26 @@ export class MediaService {
         return null;
     }
 
-    public async convertImage(bytes: Uint8Array<ArrayBuffer>, width?: number, height?: number): Promise<Buffer<ArrayBuffer>> {
+    public async convertImage(bytes: Uint8Array<ArrayBuffer>, width?: number, height?: number, circle?: boolean): Promise<Buffer<ArrayBuffer>> {
         return new Promise(async (resolve, reject) => {
             if (!filetype(bytes).find(x => x.extension && this._imgFormats.includes(x.extension))) {
                 return reject("Filetype not supported");
             }
 
-            const image = await new sharp(bytes)
+            const image = new sharp(bytes)
                 .webp()
-                .resize(width, height, { fit: "cover", position: "centre" })
-                .toBuffer();
-            return resolve(image);
+                .resize(width, height, { fit: "cover", position: "center" });
+            
+            if (width && circle) {
+                const r = width / 2;
+                const circleShape = Buffer.from(`<svg><circle cx="${r}" cy="${r}" r="${r}" /></svg>`);
+                image.composite([{
+                    input: circleShape,
+                    blend: 'dest-in'
+                }])
+            }
+            
+            return resolve(await image.toBuffer());
         })
     }
 
