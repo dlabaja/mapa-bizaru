@@ -1,5 +1,5 @@
 import {CSSProperties, ReactNode} from "react";
-import {AlignItems, FlexGap, JustifyContent} from "@/enums/flex";
+import {AlignItems, FlexGap, ElementType, JustifyContent} from "@/enums/flex";
 
 export interface IFlexProps {
     alignItems?: AlignItems
@@ -9,7 +9,7 @@ export interface IFlexProps {
     grow?: boolean
     fullWidth?: boolean
     style?: CSSProperties
-    element?: Element
+    element?: ElementType
     children: ReactNode
 }
 

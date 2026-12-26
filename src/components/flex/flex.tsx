@@ -1,6 +1,6 @@
 import styles from "./flex.module.scss"
 import {IFlexLayoutProps} from "@/components/flex/flex-props";
-import {AlignItems, Element, FlexGap, JustifyContent} from "@/enums/flex";
+import {AlignItems, ElementType, FlexGap, JustifyContent} from "@/enums/flex";
 import {cn} from "@/utils/style-utils";
 
 interface Props extends IFlexLayoutProps {
@@ -72,7 +72,7 @@ export function Flex(props: Props) {
         }
     };
     
-    const Elem = (element || Element.DIV);
+    const Elem = (element || ElementType.DIV);
 
     // @ts-ignore
     return <Elem className={cn(

@@ -25,12 +25,13 @@ export enum JustifyContent {
     STRETCH = "stretch"
 }
 
-export enum Element {
+export enum ElementType {
     DIV = "div",
     SECTION = "section",
     ARTICLE = "article",
     MAIN = "main",
     HEADER = "header",
     FOOTER = "footer",
-    ADDRESS = "address"
+    ADDRESS = "address",
+    FORM = "form"
 }
