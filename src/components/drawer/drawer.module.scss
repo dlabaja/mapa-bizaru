@@ -10,6 +10,7 @@ $buttonWidth: 25px;
   transform: translateX(0);
   z-index: 10; // kvůli štítku map, kterej má z-index 2 a nejde ho překrýt
   transition: transform 0.15s ease;
+  pointer-events: none;
 }
 
 .hidden {
@@ -22,6 +23,7 @@ $buttonWidth: 25px;
   left: 2px;
   display: flex;
   align-items: center;
+  pointer-events: none;
 }
 
 .button {
@@ -35,6 +37,7 @@ $buttonWidth: 25px;
   border-radius: $borderRadiusBase 0 0 $borderRadiusBase;
   transition: width 0.15s ease, color 0.15s ease;
   box-shadow: -6px 0 0.2em -4px $aluminium;
+  pointer-events: auto;
 }
 
 .button:hover {
@@ -47,4 +50,5 @@ $buttonWidth: 25px;
   box-shadow: -2px 0 0.2em $aluminium;
   padding: $offset $offset * 2;
   width: 500px;
+  pointer-events: auto;
 }

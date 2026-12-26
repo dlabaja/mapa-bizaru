@@ -2,7 +2,7 @@ import {NotificationType} from "@/enums/notification-type";
 
 export interface NotificationData<T> {
     message: string
-    data: T
+    data?: T
 }
 
 export class NotifyService {
