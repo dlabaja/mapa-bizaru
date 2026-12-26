@@ -8,6 +8,7 @@ import error from "@/assets/icons/error.png";
 import info from "@/assets/icons/info.png";
 import add from "@/assets/icons/add.png";
 import logout from "@/assets/icons/logout.png";
+import back from "@/assets/icons/back.png";
 
 interface Props {
     icon: IconType
@@ -36,6 +37,8 @@ export function Icon(props: Props) {
                 return add;
             case IconType.LOGOUT:
                 return logout;
+            case IconType.BACK:
+                return back;
         }
     }
 

@@ -6,5 +6,6 @@ export enum IconType {
     ERROR,
     INFO,
     ADD,
-    LOGOUT
+    LOGOUT,
+    BACK
 }
