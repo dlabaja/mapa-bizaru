@@ -1,15 +1,11 @@
 import {getService, getSession} from "@/containers/server-container";
 import {unauthorized} from "next/navigation";
 import {badRequest, ok} from "@/utils/response-utils";
-import {MediaFolder} from "@/enums/media-folder";
-import {MediaType} from "@/enums/media-type";
-import {editPointAction} from "@/actions/internal/point-actions";
-import path from "node:path";
+import {editPointAction, updatePointImagesAction} from "@/actions/internal/point-actions";
 import {editPointSchema} from "@/schemas/point-schema";
 
 export async function POST(request: Request) {
     const user = await getSession();
-    const mediaService = await getService("mediaService");
     const markdownService = await getService("markdownService");
 
     if (!user) {
@@ -38,8 +34,7 @@ export async function POST(request: Request) {
 
     if (data.file) {
         const imgBytes = await data.file.bytes();
-        const convertedImg = await mediaService.convertImage(imgBytes, 256, 256, true);
-        await mediaService.saveMedia(path.join(MediaFolder.POINT, data.id.toString()), MediaType.IMAGE, convertedImg);
+        await updatePointImagesAction(imgBytes, data.id)
     }
     
     return ok();

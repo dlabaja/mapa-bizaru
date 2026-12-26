@@ -133,11 +133,18 @@ export const dataRelations = defineRelations(
             })
         },
         point: {
-            img: r.one.media({
+            previewImg: r.one.media({
                 from: r.point.id,
                 to: r.media.ownerId,
                 where: {
                     mediaOwner: MediaOwner.POINT
+                }
+            }),
+            infoImg: r.one.media({
+                from: r.point.id,
+                to: r.media.ownerId,
+                where: {
+                    mediaOwner: MediaOwner.POINT_INFO
                 }
             })
         },

@@ -7,7 +7,8 @@ export interface IPoint {
     timeAdded: Date
     createdBy: string
     name: string
-    img: Media | null
+    previewImg: Media | null
+    infoImg: Media | null
 }
 
 export class Point {
@@ -17,7 +18,8 @@ export class Point {
     public timeAdded: Date;
     public createdBy: string
     public name: string;
-    public img: Media | null;
+    public previewImg: Media | null;
+    public infoImg: Media | null;
 
     constructor(data: IPoint) {
         this.id = data.id;
@@ -26,6 +28,7 @@ export class Point {
         this.timeAdded = data.timeAdded;
         this.createdBy = data.createdBy;
         this.name = data.name;
-        this.img = data.img;
+        this.previewImg = data.previewImg;
+        this.infoImg = data.infoImg;
     }
 }

@@ -12,7 +12,8 @@ export async function getPointsAction() {
     const db = await getDb();
     return await db.query.point.findMany({
         with: {
-            img: true
+            previewImg: true,
+            infoImg: true
         }
     }) as Point[]
 }
