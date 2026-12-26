@@ -12,7 +12,10 @@ import {LoggingService} from "@/services/logging-service";
 import {MediaFolder} from "@/enums/media-folder";
 import {RouterServiceServer} from "@/services/router-service/router-service.server";
 
-let rootContainer: AwilixContainer<ServerServices> | null = null;
+const global = globalThis as typeof globalThis & {
+    __rootContainer: AwilixContainer<ServerServices> | null
+    __rootContainerPromise?: Promise<AwilixContainer<ServerServices>>;
+};
 
 export interface ServerServices extends BaseServices {
     deviceService: DeviceService
@@ -37,28 +40,41 @@ async function registerServer(container: AppContainer) {
 
     const markdownService = new MarkdownService(path.resolve(process.cwd(), "src", "data", "wiki"));
     const mediaService = new MediaService();
-    
+
     container.register({
         markdownService: asFunction(() => markdownService, {lifetime: Lifetime.SINGLETON}),
         mediaService: asFunction(() => mediaService, {lifetime: Lifetime.SINGLETON}),
         loggingService: asClass(LoggingService, {lifetime: Lifetime.SINGLETON}),
-        
-        userService: asClass(UserServiceServer, { lifetime: Lifetime.SCOPED }),
+
+        userService: asClass(UserServiceServer, {lifetime: Lifetime.SCOPED}),
         deviceService: asClass(DeviceServiceServer, {lifetime: Lifetime.SCOPED}),
         databaseService: asFunction(() => new DatabaseService(connectionString), {lifetime: Lifetime.SCOPED}),
         routerService: asClass(RouterServiceServer, {lifetime: Lifetime.SCOPED})
     });
-    
+
     await markdownService.init();
     await mediaService.init(Object.values(MediaFolder));
 }
 
 // singletony nechá stejný, scoped a transient vytvoří znovu
+// i singletony můžou mít několik instancí, tohle tomu utne tipec
 export async function getServerContainer() {
-    if (!rootContainer) {
-        rootContainer = await createServerContainer();        
+    if (!global.__rootContainer) {
+        if (!global.__rootContainerPromise) {
+            global.__rootContainerPromise = createServerContainer()
+                .then((container) => {
+                    global.__rootContainer = container;
+                    return container;
+                })
+                .finally(() => {
+                    global.__rootContainerPromise = undefined;
+                });
+        }
+
+        await global.__rootContainerPromise;
     }
-    return rootContainer.createScope();
+    
+    return global.__rootContainer!.createScope();
 }
 
 export async function getService<T extends keyof ServerServices>(serviceName: T) {
