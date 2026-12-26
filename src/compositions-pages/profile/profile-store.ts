@@ -9,29 +9,22 @@ import {stripQueryParams, withRandomQueryParam} from "@/utils/url-utils";
 
 export class ProfileStore {
     public user: User
-    private _session: User|null;
     private _routerService: RouterService;
     private _notifyService: NotifyService;
 
-    constructor(user: User, session: User|null, routerService: RouterService, notifyService: NotifyService) {
+    constructor(user: User, routerService: RouterService, notifyService: NotifyService) {
         this.user = user;
-        this._session = session;
         this._routerService = routerService;
         this._notifyService = notifyService;
         makeAutoObservable(this)
     }
     
-    public set session(value: User|null) {
-        this._session = value;
-    }
-    
-    public get canEdit() {
-        return this._session 
-            && (this._session.admin || this._session.id == this.user.id)
+    public canEdit(session: User) {
+        return session.admin || session.id == this.user.id
     } 
 
-    public async changeUsername(username: string) {
-        if (this.user.username === username) {
+    public async changeUsername(session: User, username: string) {
+        if (session.username === username) {
             return;
         }
         
@@ -41,7 +34,7 @@ export class ProfileStore {
         }
 
         try {
-            await changeUsernameAction(username)
+            await changeUsernameAction(username, session.id)
             this.user.username = username;
             this._routerService.redirect(this._routerService.profilePath(username));
             this._notifyService.notify(NotificationType.SUCCESS, {message: "Přezdívka úspěšně změněna", data: null});
@@ -50,12 +43,14 @@ export class ProfileStore {
         }
     }
     
-    public async changeAvatar(file: File, fileService: FileService) {
+    public async changeAvatar(session: User, file: File, fileService: FileService) {
         try {
-            await fileService.uploadData(file, "/api/media/change-avatar")
+            await fileService.uploadData({
+                file: file
+            }, "/api/media/change-avatar")
             
             runInAction(() => {
-                this.user.avatarUrl = withRandomQueryParam(stripQueryParams(this.user.avatarUrl));
+                this.user.avatarUrl = withRandomQueryParam(stripQueryParams(session.avatarUrl));
             })
             
             this._notifyService.notify(NotificationType.SUCCESS, {message: "Avatar změněn", data: null})
@@ -65,12 +60,14 @@ export class ProfileStore {
         }
     }
     
-    public async changeBackground(file: File, fileService: FileService) {
+    public async changeBackground(session: User, file: File, fileService: FileService) {
         try {
-            await fileService.uploadData(file, "/api/media/change-background")
+            await fileService.uploadData({
+                file: file
+            }, "/api/media/change-background")
 
             runInAction(() => {
-                this.user.backgroundUrl = withRandomQueryParam(stripQueryParams(this.user.backgroundUrl));
+                this.user.backgroundUrl = withRandomQueryParam(stripQueryParams(session.backgroundUrl));
             })
             
             this._notifyService.notify(NotificationType.SUCCESS, {message: "Pozadí změněno", data: null})

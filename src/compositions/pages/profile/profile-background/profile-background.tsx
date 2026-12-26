@@ -6,6 +6,7 @@ import {ButtonType} from "@/enums/button-type";
 import {Icon} from "@/components/icon/icon";
 import {IconType} from "@/enums/icon-type";
 import {useService} from "@/hooks/container-hooks";
+import {useSession} from "@/hooks/user-hooks";
 
 interface Props {
     store: ProfileStore
@@ -14,16 +15,22 @@ interface Props {
 export const ProfileBackground = observer((props: Props) => {
     const {store} = props;
     const fileService = useService("fileService");
+    const session = useSession();
 
     return <div className={styles.container}>
         <img src={store.user.backgroundUrl} alt={"background"} className={styles.background}/>
-        {store.canEdit &&
+        {session.user && store.canEdit(session.user) &&
             <div className={styles.icons}>
                 <Button
                     onClick={() => {}}
                     fileOpener
                     acceptString={fileService.imageAcceptString}
-                    onFileChoose={async (file) => await store.changeBackground(file, fileService)}
+                    onFileChoose={async (file) => {
+                        if (!session.user) {
+                            return;
+                        }
+                        await store.changeBackground(session.user, file, fileService);
+                    }}
                     type={ButtonType.ICON}>
                     <Icon icon={IconType.EDIT} width={20} height={20}/>
                 </Button>
