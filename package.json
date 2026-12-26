@@ -8,7 +8,7 @@
     "start": "next start",
     "install-deps": "npm install",
     "drizzle-migrate": "npx drizzle-kit generate && npx drizzle-kit migrate",
-    "lint": "eslint"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
