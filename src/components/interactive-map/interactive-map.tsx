@@ -1,4 +1,4 @@
-import {Map, setWorkerUrl, StyleSpecification} from "maplibre-gl";
+import {Map as LibreMap, setWorkerUrl, StyleSpecification, NavigationControl} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./interactive-map.module.scss"
 import {useIsDesktop} from "@/hooks/device-hooks";
@@ -44,12 +44,19 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
                        ref: HTMLDivElement, popoverRef: RefObject<HTMLElement|null>, onPopoverShow: (long: number, lat: number) => void) {
     const style = await fetchStyle() ?? defaultStyleUrl;
 
-    const map = new Map({
+    const map = new LibreMap({
         container: ref,
         style: style,
         center: [15.47, 49.81], // střed čr
         zoom: isDesktop ? 7 : 6.5
     });
+
+    const nav = new NavigationControl({
+        showCompass: true,
+        showZoom: true,
+        visualizePitch: true, // 3D kompas
+    });
+    map.addControl(nav, 'top-right');
 
     map.resize();
 
@@ -117,7 +124,7 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
     });
 }
 
-async function renderMap(map: Map, points: Point[]) {
+async function renderMap(map: LibreMap, points: Point[]) {
     const image = await map.loadImage(point.src);
 
     map.addImage("custom-marker", image.data);
@@ -134,13 +141,23 @@ async function renderMap(map: Map, points: Point[]) {
                         coordinates: [point.long, point.lat]
                     },
                     properties: {
-                        src: point.img?.src,
+                        src: point.previewImg?.src,
                         point: point
                     }
                 }
             })
         }
     });
+    
+    const singleSize: any = [
+        "interpolate", ["linear"], ["zoom"],
+        2, 0.0675,
+        6, 0.125,
+        10, 0.25,
+        14, 0.375,
+        18, 0.75
+    ];
+    
 
     // 256x256
     map.addLayer({
@@ -148,21 +165,12 @@ async function renderMap(map: Map, points: Point[]) {
         type: "symbol",
         source: "points",
         layout: {
-            'icon-image': ["get", "src"],
-            "icon-size": [
-                "interpolate",
-                ["linear"],
-                ["zoom"],
-                2, 0.0675,
-                6, 0.125,
-                10, 0.25,
-                14, 0.375,
-                18, 0.75
-            ],
+            "icon-image": ["get", "src"],
+            "icon-size": singleSize,
             "icon-anchor": "bottom",
-            "icon-offset": [0, -140], // 140 nahoru
+            "icon-offset": [0, -165], // 140 nahoru
             "icon-allow-overlap": true,
-            "icon-ignore-placement": true
+            "icon-ignore-placement": true,
         }
     });
 
@@ -171,20 +179,11 @@ async function renderMap(map: Map, points: Point[]) {
         type: "symbol",
         source: "points",
         layout: {
-            'icon-image': "custom-marker",
-            "icon-size": [
-                "interpolate",
-                ["linear"],
-                ["zoom"],
-                2, 0.05,
-                6, 0.1,
-                10, 0.2,
-                14, 0.3,
-                18, 0.6
-            ],
+            "icon-image": "custom-marker",
+            "icon-size": singleSize,
             "icon-anchor": "bottom",
             "icon-allow-overlap": true,
-            "icon-ignore-placement": true
+            "icon-ignore-placement": true,
         }
     });
 }
