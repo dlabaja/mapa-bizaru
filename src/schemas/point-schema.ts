@@ -1,7 +1,7 @@
 import z from "zod";
 import {fileSchema} from "@/utils/zod-utils";
 
-export const uploadPostSchema = z.object({
+export const addPointSchema = z.object({
     // coerce přetypuje vstup na typ co chci
     long: z.coerce
         .number({ error: "Hodnota musí být číslo" })
@@ -16,4 +16,9 @@ export const uploadPostSchema = z.object({
         .max(60, "60 znaků na název by ti mělo stačit"),
     description: z.string().trim().max(10000, "10000 znaků na description je až až"),
     file: fileSchema()
+});
+
+export const editPointSchema = addPointSchema.extend({
+    id: z.coerce.number("Hodnota musí bát číslo").min(1, "Číslo musí být > 0"),
+    file: fileSchema().nullable()
 });

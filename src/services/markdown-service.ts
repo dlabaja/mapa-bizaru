@@ -6,11 +6,16 @@ import remarkParse from "remark-parse";
 import rehypeSanitize from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
 
+export interface IMarkdown {
+    html: string
+    raw: string
+}
+
 // singleton
 // do budoucna možná rozšířím o další markdowny
 export class MarkdownService {
     private readonly _markdownDir: string;
-    private readonly _markdowns = new Map<number, string>();
+    private readonly _markdowns = new Map<number, IMarkdown>();
 
     constructor(markdownDir: string) {
         this._markdownDir = markdownDir;
@@ -20,14 +25,14 @@ export class MarkdownService {
         const markdowns = await initMarkdownWithCache(this._markdownDir);
         for (const markdown of markdowns) {
             const html = await this.parseMarkdown(markdown.content);
-            this._markdowns.set(parseInt(markdown.id), html);
+            this._markdowns.set(parseInt(markdown.id), {html, raw: markdown.content});
         }
     }
     
     public async addMarkdown(markdown: string, id: number) {
         await fs.promises.writeFile(path.join(this._markdownDir, `${id}.md`), markdown, {encoding: "utf-8"});
         const parsed = await this.parseMarkdown(markdown);
-        this._markdowns.set(id, parsed);
+        this._markdowns.set(id, {html: parsed, raw: markdown});
     }
     
     public getMarkdown(pointId: number) {

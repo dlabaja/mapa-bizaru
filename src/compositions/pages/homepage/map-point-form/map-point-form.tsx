@@ -5,30 +5,41 @@ import {useSession} from "@/hooks/user-hooks";
 import {Heading} from "@/components/text/heading";
 import {TextBox} from "@/components/input/text-box/text-box";
 import {FlexRow} from "@/components/flex/flex-row";
-import {FlexGap} from "@/enums/flex";
+import {AlignItems, ElementType, FlexGap, JustifyContent} from "@/enums/flex";
 import {FlexColumn} from "@/components/flex/flex-column";
 import {Checkbox} from "@/components/input/checkbox/checkbox";
 import {TextArea} from "@/components/input/textarea/text-area";
-import {MapPointAddStore} from "@/compositions/pages/homepage/map-point-add/map-point-add.store";
+import {MapPointFormStore} from "@/compositions/pages/homepage/map-point-form/map-point-form.store";
 import {Button} from "@/components/button/button";
 import { ButtonType } from "@/enums/button-type";
 import {FileInput} from "@/components/input/file-input/file-input";
 import {useService} from "@/hooks/container-hooks";
+import {Icon} from "@/components/icon/icon";
+import {IconType} from "@/enums/icon-type";
 
 interface Props {
-    store: MapPointAddStore
+    store: MapPointFormStore
+    onBackClick: () => void
 }
 
-export const MapPointAdd = observer((props: Props) => {
-    const {store} = props;
+export const MapPointForm = observer((props: Props) => {
+    const {store, onBackClick} = props;
     const {user} = useSession();
 
     return <FlexColumn gap={FlexGap.SMALL_16}>
         <Text fontSize={FontSize.XS_16}>Pro zobrazení příspěvků a informací o bizáru vyber bod na mapě.</Text>
-        <FlexColumn gap={FlexGap.TINY_8}>
-            <Heading text={"Přidat bizár"} level={2}/>
+        <FlexColumn gap={FlexGap.TINY_8} fullWidth>
+            <FlexRow gap={FlexGap.TINY_8} justifyContent={JustifyContent.SPACE_BETWEEN} alignItems={AlignItems.CENTER} fullWidth>
+                <Heading text={store.editMode ? "Upravit bizár" : "Přidat bizár"} level={2}/>
+                <Button 
+                    onClick={() => onBackClick()} 
+                    type={ButtonType.ICON}
+                >
+                    <Icon icon={IconType.BACK} width={25}/>
+                </Button>
+            </FlexRow>
             {user
-                ? <MapPointAddForm store={store}/>
+                ? <MapPointAddForm {...props}/>
                 : <Text fontSize={FontSize.M_24}>
                     Pro přidání bizáru do mapy se (bohužel) musíš přihlásit :/
                 </Text>
@@ -41,14 +52,13 @@ const MapPointAddForm = observer((props: Props) => {
     const {store} = props;
     const fileService = useService("fileService");
 
-    return <form>
-        <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
+    return <FlexColumn gap={FlexGap.SMALL_16} element={ElementType.FORM} fullWidth>
             <TextBox
                 placeholder={"Název bizáru"}
                 value={store.name.value || ""}
                 error={store.name.errorMsg}
                 required
-                onValueChange={(value) => store.setName(value)}
+                onValueChange={(value) => store.name = value}
             />
             <FlexRow gap={FlexGap.SMALL_16} fullWidth>
                 <TextBox
@@ -56,42 +66,50 @@ const MapPointAddForm = observer((props: Props) => {
                     value={store.long.value || ""}
                     error={store.long.errorMsg}
                     required
-                    onValueChange={(value) => store.setLong(value)}
+                    onValueChange={(value) => store.long = value}
                 />
                 <TextBox
                     placeholder={"Zeměpisná délka"}
                     value={store.lat.value || ""}
                     error={store.lat.errorMsg}
                     required
-                    onValueChange={(value) => store.setLat(value)}
+                    onValueChange={(value) => store.lat = value}
                 />
             </FlexRow>
             <TextArea
                 placeholder={"Popisek bizáru (origin, zdroje, trivia, ...) - podporuje Markdown"}
                 value={store.description.value || ""}
                 required
-                onValueChange={(value) => store.setDescription(value)}
+                onValueChange={(value) => store.description = value}
             />
             <FileInput
                 text={"Náhledový obrázek"}
-                onChange={(file) => file[0] && store.setFile(file[0])}
+                onChange={(file) => file[0] && (store.file = file[0])}
                 acceptString={fileService.imageAcceptString}
-                required
+                required={!store.editMode}
             />
-            <Checkbox
+            {!store.editMode && <Checkbox
                 label={"Potvrzuji, že se na tomto místě daný bizár opravdu odehrál a informace jsou pravdivé"}
                 checked={store.isChecked}
                 required
-                onCheck={(value) => store.setIsChecked(value)}
-            />
+                onCheck={(value) => store.isChecked = value}
+            />}
             <Button
-                onClick={() => store.submit()}
+                onClick={(e) => {
+                    e.preventDefault();
+                    if (store.editMode) {
+                        store.submitEdit();
+                    }
+                    else {
+                        store.submitAdd();
+                    }
+                }}
                 type={ButtonType.NORMAL}
+                submit
             >
                 <Text fontSize={FontSize.M_24}>
-                    Přidat bizár
+                    {store.editMode ? "Upravit bizár" : "Přidat bizár"}
                 </Text>
             </Button>
         </FlexColumn>
-    </form>
 })
