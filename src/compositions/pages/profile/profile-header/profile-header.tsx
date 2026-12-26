@@ -9,7 +9,16 @@ import {BreakpointSwitch} from "@/components/breakpoint-switch/breakpoint-switch
 import {DeviceWidth} from "@/enums/device-width";
 import {ToggleableTextBox} from "@/components/input/toggleable-text-box/toggleable-text-box";
 import {FlexRow} from "@/components/flex/flex-row";
-import {AlignItems} from "@/enums/flex";
+import {AlignItems, FlexGap} from "@/enums/flex";
+import {ButtonType} from "@/enums/button-type";
+import {ButtonCommand} from "@/enums/button-command";
+import {Icon} from "@/components/icon/icon";
+import {IconType} from "@/enums/icon-type";
+import {Button} from "@/components/button/button";
+import {ConfirmDialog} from "@/components/modal/confirm-dialog";
+import {useService} from "@/hooks/container-hooks";
+import {removeAccountAction} from "@/actions/public/user-actions";
+import {useSession} from "@/hooks/user-hooks";
 
 interface Props {
     store: ProfileStore
@@ -17,6 +26,10 @@ interface Props {
 
 export const ProfileHeader = observer((props: Props) => {
     const {store} = props;
+    const routerService = useService("routerService");
+    const userService = useService("userService");
+    const session = useSession();
+    const modalId = "delete-account";
 
     const text = (fontSizeUsername: FontSize, fontSizeSubtitle: FontSize, align: TextAlign) => {
         return <div className={styles.avatarContent}>
@@ -27,14 +40,28 @@ export const ProfileHeader = observer((props: Props) => {
                 >
                     @
                 </Text>
-                {store.canEdit
-                    ? <ToggleableTextBox
-                        fontSize={fontSizeUsername}
-                        fontWeight={FontWeight.SEMIBOLD}
-                        displayedText={store.user.username}
-                        onConfirm={async (value) => await store.changeUsername(value)}
-                        height={40}
-                    />
+                {(session.user && store.canEdit(session.user))
+                    ? <FlexRow gap={FlexGap.TINY_8}>
+                        <ToggleableTextBox
+                            fontSize={fontSizeUsername}
+                            fontWeight={FontWeight.SEMIBOLD}
+                            displayedText={store.user.username}
+                            onConfirm={async (value) => {
+                                if (!session.user) {
+                                    return;
+                                }
+                                await store.changeUsername(session.user, value);
+                            }}
+                            height={40}
+                        />
+                        <Button
+                            type={ButtonType.ICON}
+                            command={ButtonCommand.OpenModal}
+                            modalId={modalId}
+                        >
+                            <Icon icon={IconType.REMOVE} width={28}/>
+                        </Button>
+                    </FlexRow>
                     : <Text
                         fontSize={fontSizeUsername}
                         fontWeight={FontWeight.SEMIBOLD}
@@ -50,6 +77,27 @@ export const ProfileHeader = observer((props: Props) => {
     }
 
     return <div className={styles.container}>
+        <ConfirmDialog
+            id={modalId}
+            title={"Smazat účet?"}
+            text={"Opravdu chceš tento účet smazat? Jakože doopravdy smazat, zůstanou jenom bizáry co jsi vytvořil/a..."}
+            onConfirm={async () => {
+                if (!session.user) {
+                    return
+                }
+                
+                console.log(session.user.id)
+                try {
+                    await removeAccountAction(session.user.id);
+                    await userService.signOut();
+                    routerService.redirect("/");
+                }
+                catch (e) {
+                    console.error(e)
+                }
+               
+            }}
+        />
         <ProfileBackground store={store}/>
         <BreakpointSwitch
             breakpoint={DeviceWidth.TABLET}

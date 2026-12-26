@@ -31,9 +31,9 @@ export const post = snakeCase.table("post", {
 // autoIncrement -> nikdy se nepoužije pk, který už v databázi někdy byl (můžou být díry)
 export const point = snakeCase.table("point", {
     id: integer().primaryKey({autoIncrement: true}),
-    createdBy: text().notNull()
+    createdBy: text().notNull(),
         // při smazání uživatele chci point nechat
-        .references(() => user.id),
+        //.references(() => user.id),
     long: real().notNull(),
     lat: real().notNull(),
     timeAdded: date().notNull(),
