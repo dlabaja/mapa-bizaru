@@ -5,6 +5,7 @@ export abstract class RouterService {
 
     public abstract redirect(path: string): void;
     public abstract redirectNoHistory(path: string): void;
+    public abstract refresh(): void;
     public abstract reload(): void;
 
     public profilePath(username: string) {

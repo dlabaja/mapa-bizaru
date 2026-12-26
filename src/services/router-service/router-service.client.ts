@@ -17,7 +17,11 @@ export class RouterServiceClient extends RouterService {
         this._router.replace(path);
     }
 
+    public refresh() {
+        this._router.refresh();
+    }
+
     public reload() {
-        //this._router.reload();
+        window.location.reload();
     }
 }

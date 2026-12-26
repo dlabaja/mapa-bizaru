@@ -10,7 +10,11 @@ export class RouterServiceServer extends RouterService {
         redirect(path, RedirectType.replace);
     }
 
-    public reload() {
+    public refresh() {
+        throw new Error("Refresh doesn't really exist on server :(");
+    }
+
+    public reload(): void {
         throw new Error("Reload doesn't really exist on server :(");
     }
 }
