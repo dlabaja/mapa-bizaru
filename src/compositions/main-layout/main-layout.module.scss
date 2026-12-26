@@ -5,7 +5,7 @@ $padding: $offset;
   flex-direction: column;
   width: 100%;
   max-width: calc(800px + $padding * 2);
-  margin: $offset * 3 auto 0;
+  margin: $offset auto 0;
   gap: $offset * 2;
   padding: 0 $padding;
 }

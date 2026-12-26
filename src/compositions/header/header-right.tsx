@@ -5,7 +5,6 @@ import {FontSize} from "@/enums/text";
 import {ButtonType} from "@/enums/button-type";
 import {Button} from "@/components/button/button";
 import {useService} from "@/hooks/container-hooks";
-import styles from "./header.module.scss"
 import {LoginModal} from "@/compositions/login-modal/login-modal";
 import {Avatar} from "@/compositions/avatar/avatar";
 import {useIsClient} from "@/hooks/is-client";
@@ -15,6 +14,7 @@ import {IconType} from "@/enums/icon-type";
 import {FlexRow} from "@/components/flex/flex-row";
 import {AlignItems, FlexGap, JustifyContent} from "@/enums/flex";
 import {NotificationType} from "@/enums/notification-type";
+import {ButtonCommand} from "@/enums/button-command";
 
 export const HeaderRight = observer(() => {
     const userService = useService("userService");
@@ -56,8 +56,8 @@ export const HeaderRight = observer(() => {
         <Button
             type={ButtonType.TRANSPARENT}
             onClick={() => {}}
-            command={"show-modal"}
-            commandFor={modalId}
+            command={ButtonCommand.OpenModal}
+            modalId={modalId}
         >
             <Text fontSize={FontSize.M_24}>
                 Přihlásit se

@@ -22,16 +22,14 @@ export const HomepageMap = observer((props: Props) => {
     const mapParentRef = useRef<HTMLDivElement | null>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
     const addPointStoreRef = useRef<MapPointFormStore | null>(null);
-
+    
     useMount(() => {
         notifyService.registerNotification((type) => {
             if (type !== NotificationType.ADD_POINT) {
                 return;
             }
 
-            store.pointFormStore = new MapPointFormStore({id: null}, fileService, notifyService, routerService)
-            store.mode = HomepageMapStoreMode.ADD_POINT
-            store.drawerOpen = true;
+            openPointForm();
         })
     })
 
@@ -39,11 +37,17 @@ export const HomepageMap = observer((props: Props) => {
         store.drawerOpen = false;
     })
 
+    function openPointForm(formStore?: MapPointFormStore) {
+        store.pointFormStore = formStore ?? new MapPointFormStore({id: null}, fileService, notifyService, routerService)
+        store.mode = HomepageMapStoreMode.ADD_POINT
+        store.drawerOpen = true;
+    }
+    
     return <div className={styles.container} ref={mapParentRef}>
         <MapPopover
             ref={popoverRef}
-            onClick={() => store.pointFormStore = addPointStoreRef.current
-                ?? new MapPointFormStore({id: null}, fileService, notifyService, routerService)}/>
+            onClick={() => openPointForm(addPointStoreRef.current || undefined)}
+        />
         <InteractiveMap
             points={store.points}
             // useState + async je na kokot
