@@ -13,6 +13,7 @@ interface Props {
     onPointClick: (point: Point) => void
     parentRef: RefObject<HTMLElement|null>
     popoverRef: RefObject<HTMLElement|null>
+    onPopoverShow: (long: number, lat: number) => void
 }
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -21,14 +22,14 @@ const elemId = "map-id";
 const defaultStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
 export function InteractiveMap(props: Props) {
-    const {points, onPointClick, parentRef, popoverRef} = props;
+    const {points, onPointClick, parentRef, popoverRef, onPopoverShow} = props;
     const isDesktop = useIsDesktop()
     const componentParkService = useService("componentParkService");
     const ref = useRef<HTMLDivElement>(null);
 
     useMount(() => {
         if (!componentParkService.unpark(elemId, parentRef.current!)) {
-            initMap(points, onPointClick, isDesktop, ref.current!, popoverRef);
+            initMap(points, onPointClick, isDesktop, ref.current!, popoverRef, onPopoverShow);
         }
     })
 
@@ -39,7 +40,8 @@ export function InteractiveMap(props: Props) {
     return <div id={elemId} className={styles.map} ref={ref}/>
 }
 
-async function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, ref: HTMLDivElement, popoverRef: RefObject<HTMLElement|null>) {
+async function initMap(points: Point[], onPointClick: (point: Point) => void, isDesktop: boolean, 
+                       ref: HTMLDivElement, popoverRef: RefObject<HTMLElement|null>, onPopoverShow: (long: number, lat: number) => void) {
     const style = await fetchStyle() ?? defaultStyleUrl;
 
     const map = new Map({
@@ -103,8 +105,7 @@ async function initMap(points: Point[], onPointClick: (point: Point) => void, is
         popover.style.top = `${y}px`;
         
         popover.showPopover();
-        popover.dataset.long = e.lngLat.lng.toString();
-        popover.dataset.lat = e.lngLat.lat.toString();
+        onPopoverShow(e.lngLat.lng, e.lngLat.lat)
     })
     
     map.on('mouseenter', 'points', () => {
