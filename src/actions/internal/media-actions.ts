@@ -1,45 +1,33 @@
 import {getDb} from "@/containers/server-container";
-import {eq} from "drizzle-orm";
-import {user} from "@/db/schema";
-import {NextResponse} from "next/server";
+import {media as mediaSchema} from "@/db/schema";
+import {and, eq} from "drizzle-orm";
+import {MediaOwner} from "@/enums/media-owner";
+import {MediaType} from "@/enums/media-type";
 
-export async function getFileFromRequest(request: Request) {
-    const maxBytes = 500 * 1024 * 1024; // 500 MB
-    const formData = await request.formData();
-    const file = formData.get("file");
-
-    if (!(file instanceof File)) {
-        return {
-            data: null,
-            response: NextResponse.json({ error: "Missing file" }, { status: 400 })
-        };
-    }
-
-    if (file.size > maxBytes) {
-        return {
-            data: null,
-            response: NextResponse.json({ error: "File too big, max size = 500 MB" }, { status: 413 })
-        };
-    }
-    
-    return {
-        data: await file.bytes(),
-        response: null
-    };
-}
-
-export async function changeAvatarUrlByIdAction(url: string, userId: string) {
+export async function addMediaAction(ownerId: number, mediaOwner: MediaOwner, src: string, type: MediaType) {
     const db = await getDb();
 
-    await db.update(user)
-        .set({avatarUrl: url})
-        .where(eq(user.id, userId))
+    const result = await db.insert(mediaSchema).values({
+        ownerId: ownerId,
+        mediaOwner: mediaOwner,
+        src: src,
+        type: type
+    })
+
+    return Number(result.lastInsertRowid);
 }
 
-export async function changeBackgroundUrlByIdAction(url: string, userId: string) {
+export async function editMediaAction(ownerId: number, mediaOwner: MediaOwner, src: string, type: MediaType) {
     const db = await getDb();
 
-    await db.update(user)
-        .set({backgroundUrl: url})
-        .where(eq(user.id, userId))
+    await db.update(mediaSchema).set({
+        ownerId: ownerId,
+        mediaOwner: mediaOwner,
+        src: src,
+        type: type
+    }).where(and(
+        eq(mediaSchema.ownerId, ownerId),
+        eq(mediaSchema.mediaOwner, mediaOwner),
+        eq(mediaSchema.src, src)
+    ))
 }

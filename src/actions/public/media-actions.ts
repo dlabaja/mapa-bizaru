@@ -1,7 +1,7 @@
 "use server"
 
 import {getSession} from "@/containers/server-container";
-import {changeAvatarUrlByIdAction, changeBackgroundUrlByIdAction} from "@/actions/internal/media-actions";
+import {changeAvatarUrlByIdAction, changeBackgroundUrlByIdAction} from "@/actions/internal/user-actions";
 
 export async function changeAvatarUrlAction(url: string) {
     const session = await getSession();

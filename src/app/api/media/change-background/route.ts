@@ -1,13 +1,11 @@
 import {getService, getSession} from "@/containers/server-container";
 import {unauthorized} from "next/navigation";
-import {
-    changeBackgroundUrlByIdAction,
-    getFileFromRequest
-} from "@/actions/internal/media-actions";
 import path from "node:path";
 import {ok, serverError} from "@/utils/response-utils";
 import {MediaType} from "@/enums/media-type";
 import {MediaFolder} from "@/enums/media-folder";
+import {getFileFromRequest} from "@/utils/request-utils";
+import {changeBackgroundUrlByIdAction} from "@/actions/internal/user-actions";
 
 export async function POST(request: Request) {
     const mediaService = await getService("mediaService");
