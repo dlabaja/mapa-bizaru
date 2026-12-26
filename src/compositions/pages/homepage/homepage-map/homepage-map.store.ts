@@ -23,6 +23,7 @@ export class HomepageMapStore {
     private readonly _points: Point[];
     private _pointFormStore;
     private _posts: Post[] | null = null;
+    private _isLoading = false;
 
     constructor(points: Point[], fileService: FileService) {
         this._points = points;
@@ -78,11 +79,15 @@ export class HomepageMapStore {
         return this._posts;
     }
 
+    get isLoading(): boolean {
+        return this._isLoading;
+    }
+
     public async changePoint(point: Point) {
         if (point.id === this._currentPoint?.id) {
             return;
         }
-
+        
         const cacheValue = this._cache.get(point.id);
         if (cacheValue) {
             runInAction(() => {
@@ -97,25 +102,31 @@ export class HomepageMapStore {
         this._requestId++;
         const requestId = this._requestId;
 
-        const [markdown, posts] = await Promise.all([
-            getMarkdownAction(point.id),
-            getPostsByPointIdAction(point.id)
-        ])
+        try {
+            this._isLoading = true;
+            const [markdown, posts] = await Promise.all([
+                getMarkdownAction(point.id),
+                getPostsByPointIdAction(point.id)
+            ])
 
-        this._cache.set(point.id, {
-            markdown: markdown || null,
-            posts: posts
-        })
+            this._cache.set(point.id, {
+                markdown: markdown || null,
+                posts: posts
+            })
 
-        // přišel novej request kterej se fetchuje, na tohle srát
-        if (requestId !== this._requestId) {
-            return;
+            // přišel novej request kterej se fetchuje, na tohle srát
+            if (requestId !== this._requestId) {
+                return;
+            }
+
+            runInAction(() => {
+                this._currentMarkdown = markdown || null;
+                this._posts = posts || null;
+                this._currentPoint = point;
+            });
         }
-
-        runInAction(() => {
-            this._currentMarkdown = markdown || null;
-            this._posts = posts || null;
-            this._currentPoint = point;
-        });
+        finally {
+            this._isLoading = false;
+        }
     }
 }
