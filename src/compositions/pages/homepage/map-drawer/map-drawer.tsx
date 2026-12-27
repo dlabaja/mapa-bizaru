@@ -1,5 +1,4 @@
 import {Drawer} from "@/components/drawer/drawer";
-import {Post} from "@/models/post";
 import {observer} from "mobx-react-lite";
 import {MapPointInfo} from "@/compositions/pages/homepage/map-point-info/map-point-info";
 import {useState} from "react";
@@ -16,16 +15,16 @@ import {FlexColumn} from "@/components/flex/flex-column";
 import {FlexItem} from "@/components/flex/flex-item";
 import {Loader} from "@/components/loader/loader.";
 import {removePointAction} from "@/actions/public/point-actions";
+import {MapPostForm} from "@/compositions/pages/homepage/map-post-form/map-post-form";
 
 interface Props {
     store: HomepageMapStore
     open: boolean
     onToggle: () => void
-    posts: Post[] | null
 }
 
 export const MapDrawer = observer((props: Props) => {
-    const {open, onToggle, posts, store} = props;
+    const {open, onToggle, store} = props;
     const [tabIndex, setTabIndex] = useState<number>(0);
     const fileService = useService("fileService");
     const notifyService = useService("notifyService");
@@ -59,7 +58,7 @@ export const MapDrawer = observer((props: Props) => {
                     key={0}
                 />
             case 1:
-                return <MapPosts posts={posts || []} key={1}/>
+                return <MapPosts store={store} key={1}/>
         }
     }
 
@@ -67,7 +66,6 @@ export const MapDrawer = observer((props: Props) => {
         if (!store.currentPoint && store.mode === HomepageMapStoreMode.VIEW) {
             return <MapDrawerEmpty/>
         }
-
 
         if (store.mode === HomepageMapStoreMode.VIEW) {
             return <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
@@ -85,10 +83,21 @@ export const MapDrawer = observer((props: Props) => {
             </FlexColumn>
         }
 
-        return <MapPointForm
-            store={store.pointFormStore}
-            onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
-        />
+        if (store.mode === HomepageMapStoreMode.ADD_POST || store.mode === HomepageMapStoreMode.EDIT_POST) {
+            return <MapPostForm
+                store={store.postFormStore}
+                onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
+            />
+        }
+
+        if (store.mode === HomepageMapStoreMode.ADD_POINT || store.mode === HomepageMapStoreMode.EDIT_POINT) {
+            return <MapPointForm
+                store={store.pointFormStore}
+                onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
+            />
+        }
+
+        return null
     }
 
     return <Drawer open={open} onToggle={onToggle}>

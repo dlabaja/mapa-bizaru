@@ -8,11 +8,14 @@ import {FileService} from "@/services/file-service";
 import {IMarkdown} from "@/services/markdown-service";
 import {NotifyService} from "@/services/notify-service";
 import {RouterService} from "@/services/router-service/router-service.abstract";
+import {MapPostFormStore} from "@/compositions/pages/homepage/map-post-form/map-post-form.store";
 
 export enum HomepageMapStoreMode {
     VIEW,
     ADD_POINT,
-    EDIT_POINT
+    EDIT_POINT,
+    ADD_POST,
+    EDIT_POST
 }
 
 export class HomepageMapStore {
@@ -24,13 +27,15 @@ export class HomepageMapStore {
     private _currentMarkdown: IMarkdown | null = null;
     private readonly _points: Point[];
     private _pointFormStore;
+    private _postFormStore;
     private _posts: Post[] | null = null;
     private _isLoading = false;
 
     constructor(points: Point[], fileService: FileService, notifyService: NotifyService, routerService: RouterService) {
         this._points = points;
         this._pointFormStore = new MapPointFormStore({id: null}, fileService, notifyService, routerService);
-
+        this._postFormStore = new MapPostFormStore({id: null, pointId: null}, fileService, notifyService, routerService)
+        
         // important, všechny fieldy jsou teď observable (i bez dekorátorů)
         makeAutoObservable(this);
     }
@@ -74,6 +79,16 @@ export class HomepageMapStore {
     set pointFormStore(value) {
         runInAction(() => {
             this._pointFormStore = value;
+        })
+    }
+
+    get postFormStore() {
+        return this._postFormStore;
+    }
+
+    set postFormStore(value) {
+        runInAction(() => {
+            this._postFormStore = value;
         })
     }
 
