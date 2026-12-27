@@ -6,6 +6,7 @@ import sharp from "sharp";
 import ffmpegPath from "ffmpeg-static";
 import {spawn} from "node:child_process";
 import {MediaType} from "@/enums/media-type";
+import {MediaFolder} from "@/enums/media-folder";
 
 // singleton
 export class MediaService {
@@ -29,6 +30,10 @@ export class MediaService {
             relUrl: path.join(this.mediaRelUrl, filename),
             path: absPath
         }
+    }
+    
+    public async removePostDir(postId: number) {
+        await fs.promises.rm(path.resolve(this._mediaFolder, MediaFolder.POST, postId.toString()), {recursive: true});
     }
 
     public async convertMedia(blob: Blob) {

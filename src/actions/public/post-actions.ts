@@ -1,7 +1,10 @@
 "use server"
 
-import {getDb} from "@/containers/server-container";
+import {getDb, getService, getSession} from "@/containers/server-container";
 import {Post} from "@/models/post";
+import {unauthorized} from "next/navigation";
+import {post} from "@/db/schema";
+import {and, eq} from "drizzle-orm";
 
 export async function getPostsByPointIdAction(pointId: number) {
     const db = await getDb();
@@ -15,4 +18,50 @@ export async function getPostsByPointIdAction(pointId: number) {
             media: true
         }
     }) as Post[]
+}
+
+export async function editPostAction(postId: number, content: string) {
+    const user = await getSession();
+
+    if (!user) {
+        unauthorized();
+    }
+    
+    const db = await getDb()
+
+    await db.update(post).set({
+        content: content,
+    }).where(and(
+        eq(post.id, postId),
+        eq(post.authorId, user.id)
+    ));
+}
+
+export async function removePostAction(postId: number) {
+    const user = await getSession();
+
+    if (!user) {
+        unauthorized();
+    }
+    
+    const loggingService = await getService("loggingService");
+    const mediaService = await getService("mediaService");
+
+    loggingService.log(`Removing post ${postId}`)
+    
+    const db = await getDb();
+    const result = await db.delete(post)
+        .where(and(
+            eq(post.id, postId),
+            eq(post.authorId, user.id)
+        ))
+    
+    if (!result.rowsAffected) {
+        return;
+    }
+
+    try {
+        await mediaService.removePostDir(postId)
+    }
+    catch {}
 }
