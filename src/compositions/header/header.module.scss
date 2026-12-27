@@ -6,7 +6,11 @@
   align-items: center;
 }
 
-.item {
+.left {
+  flex: 1;
+}
+
+.right {
   flex: 1;
 }
 
@@ -17,4 +21,20 @@
   justify-content: center;
   gap: $offset;
   max-height: 50px;
+}
+
+@media (max-width: $mediaQueryTablet) {
+  .title {
+    justify-content: flex-start;
+  }
+
+  .left {
+    display: none;
+  }
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .heading {
+    display: none;
+  }
 }

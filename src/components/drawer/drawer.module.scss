@@ -11,6 +11,7 @@ $buttonWidth: 25px;
   z-index: 10; // kvůli štítku map, kterej má z-index 2 a nejde ho překrýt
   transition: transform 0.15s ease;
   pointer-events: none;
+  max-width: 90vw;
 }
 
 .hidden {
@@ -51,4 +52,5 @@ $buttonWidth: 25px;
   padding: $offset $offset * 2;
   width: 500px;
   pointer-events: auto;
+  overflow: scroll;
 }

@@ -29,3 +29,10 @@
 .icon img {
   border-radius: $borderRadiusBase;
 }
+
+@media (max-width: $mediaQueryMobile) {
+  // snad to nebude právníkům vadit lol
+  .links {
+    display: none;
+  }
+}

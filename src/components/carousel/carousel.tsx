@@ -35,6 +35,10 @@ export const Carousel = observer((props: Props) => {
                 />
         }
     }
+    
+    if (!media.length) {
+        return null;
+    }
 
     return <div className={styles.container}>
         <button

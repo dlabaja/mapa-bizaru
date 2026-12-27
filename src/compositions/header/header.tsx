@@ -12,18 +12,18 @@ import {FlexRow} from "@/components/flex/flex-row";
 
 export const Header = observer(() => {
     return <header className={styles.header}>
-        <div className={styles.item}/>
-        <div className={styles.item}>
-            <div className={styles.title}>
-                <Link route={Route.HOME}>
-                    <FlexRow>
-                        <Image image={logo} alt={"Logo"} height={50} width={50}/>
+        <div className={styles.left}/>
+        <div className={styles.title}>
+            <Link route={Route.HOME}>
+                <FlexRow>
+                    <Image image={logo} alt={"Logo"} height={50} width={50}/>
+                    <div className={styles.heading}>
                         <Heading level={1} text={"Mapa bizáru"} noWrap/>
-                    </FlexRow>
-                </Link>
-            </div>
+                    </div>
+                </FlexRow>
+            </Link>
         </div>
-        <div className={styles.item}>
+        <div className={styles.right}>
             <HeaderRight/>
         </div>
     </header>

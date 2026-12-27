@@ -1,15 +1,14 @@
 import {Tab} from "@/components/tabs/tab";
 import styles from "./tabs.module.scss";
-import {useState} from "react";
 
 interface Props {
+    selected: number,
     titles: string[]
     onChange: (tabIndex: number) => void
 }
 
 export const Tabs = (props: Props) => {
-    const {titles, onChange} = props;
-    const [selected, setSelected] = useState(0);
+    const {titles, onChange, selected} = props;
 
     return <div className={styles.container}>
         {titles.map((title, i) =>
@@ -19,7 +18,6 @@ export const Tabs = (props: Props) => {
                 selected={i == selected}
                 onClick={() => {
                     onChange(i);
-                    setSelected(i);
                 }}
             />
         )}
