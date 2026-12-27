@@ -1,8 +1,9 @@
 import {getService, getSession} from "@/containers/server-container";
 import {unauthorized} from "next/navigation";
 import {badRequest, ok, serverError} from "@/utils/response-utils";
-import {addPointAction, updatePointImagesAction} from "@/actions/internal/point-actions";
+import {addPointAction} from "@/actions/internal/point-actions";
 import {addPointSchema} from "@/schemas/point-schema";
+import {updatePointImagesAction} from "@/actions/internal/media-actions";
 
 export async function POST(request: Request) {
     const user = await getSession();
