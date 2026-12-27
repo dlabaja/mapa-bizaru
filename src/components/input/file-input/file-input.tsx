@@ -2,10 +2,10 @@ import styles from "./file-input.module.scss";
 
 interface Props {
     text: string
-    multiple?: string
+    multiple?: boolean
     acceptString?: string
     required?: boolean
-    onChange: (file: File[]) => void;
+    onChange: (files: File[]) => void;
 }
 
 export const FileInput = (props: Props) => {

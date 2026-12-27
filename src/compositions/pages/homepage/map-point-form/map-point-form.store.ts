@@ -122,20 +122,24 @@ export class MapPointFormStore {
     }
 
     private validateAdd() {
-        return [this.long.validate(),
+        return [
+            this.long.validate(),
             this.lat.validate(),
             this.name.validate(),
             this.description.validate(),
             this.isChecked,
-            this.file].every(Boolean);
+            this.file
+        ].every(Boolean);
     }
 
     private validateEdit() {
-        return [this.long.validate(),
+        return [
+            this.long.validate(),
             this.lat.validate(),
             this.name.validate(),
             this.description.validate(),
-            this.isChecked].every(Boolean);
+            this.isChecked
+        ].every(Boolean);
     }
 
     public async submitAdd() {
@@ -143,26 +147,20 @@ export class MapPointFormStore {
             return;
         }
 
-        await this._formStore.submitForm(async () => {
-            const parsed = addPointSchema.safeParse({
+        await this._formStore.submitForm({
+            parseResult: addPointSchema.safeParse({
                 long: this.long.toFloat(),
                 lat: this.lat.toFloat(),
                 name: this.name.toString(),
                 description: this.description.toString(),
                 file: this.file ?? null
-            });
-
-            if (!parsed.success) {
-                return;
-            }
-
-            await this._fileService.uploadData(
-                parsed.data,
-                "/api/point/add-point"
-            );
-
-            this._routerService.reload();
-        }, this._notifyService);
+            }),
+            action: async (data) => {
+                await this._fileService.uploadData(data, "/api/point/add-point");
+                this._routerService.reload();
+            },
+            notifyService: this._notifyService
+        })
     }
 
     public async submitEdit() {
@@ -170,26 +168,20 @@ export class MapPointFormStore {
             return;
         }
 
-        await this._formStore.submitForm(async () => {
-            const parsed = editPointSchema.safeParse({
+        await this._formStore.submitForm({
+            parseResult: editPointSchema.safeParse({
                 id: this._id,
                 long: this.long.toFloat(),
                 lat: this.lat.toFloat(),
                 name: this.name.toString(),
                 description: this.description.toString(),
                 file: this.file ?? null,
-            });
-
-            if (!parsed.success) {
-                return;
-            }
-
-            await this._fileService.uploadData(
-                parsed.data,
-                "/api/point/edit-point"
-            );
-
-            this._routerService.reload();
-        }, this._notifyService)
+            }),
+            action: async (data) => {
+                await this._fileService.uploadData(data, "/api/point/edit-point");
+                this._routerService.reload();
+            },
+            notifyService: this._notifyService
+        })
     }
 }

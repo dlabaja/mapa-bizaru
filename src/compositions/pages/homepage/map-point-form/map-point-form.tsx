@@ -93,7 +93,7 @@ const MapPointAddForm = observer((props: Props) => {
         />
         <FileInput
             text={"Náhledový obrázek"}
-            onChange={(file) => file[0] && (store.file = file[0])}
+            onChange={(files) => files[0] && (store.file = files[0])}
             acceptString={fileService.imageAcceptString}
             required={!store.editMode}
         />

@@ -75,7 +75,6 @@ export const HomepageMap = observer((props: Props) => {
             store={store}
             open={store.drawerOpen}
             onToggle={() => store.drawerOpen = !store.drawerOpen}
-            posts={store.posts}
         />
     </div>
 })
