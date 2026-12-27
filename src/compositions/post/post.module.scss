@@ -1,0 +1,10 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $offset;
+  border: 2px solid $black;
+  border-radius: $borderRadiusSmall;
+  padding: $offset;
+  width: 100%;
+  align-items: flex-start;
+}
