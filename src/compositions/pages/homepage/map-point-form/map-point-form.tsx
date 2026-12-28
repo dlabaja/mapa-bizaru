@@ -100,7 +100,7 @@ const MapPointAddForm = observer((props: Props) => {
         <Checkbox
             label={store.editMode
                 ? "Potvrzuji, že jsou informace pořád pravdivé"
-                : "Potvrzuji, že se na tomto místě daný bizár opravdu odehrál a informace jsou pravdivé"
+                : "Potvrzuji, že se na tomto místě daný bizár opravdu odehrál a informace jsou pravdivé. Zároveň tímhle nikoho nedoxxuju."
 
             }
             checked={store.isChecked}

@@ -13,6 +13,7 @@ import {FlexRow} from "@/components/flex/flex-row";
 import {MapPostFormStore} from "@/compositions/pages/homepage/map-post-form/map-post-form.store";
 import {useService} from "@/hooks/container-hooks";
 import {removePostAction} from "@/actions/public/post-actions";
+import {useSession} from "@/hooks/user-hooks";
 
 interface Props {
     store: HomepageMapStore
@@ -23,34 +24,37 @@ export const MapPosts = observer((props: Props) => {
     const fileService = useService("fileService");
     const notifyService = useService("notifyService");
     const routerService = useService("routerService");
-    
+    const {user} = useSession();
+
     return <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
-        <Button
-            type={ButtonType.ICON}
-            onClick={() => {
-                if (!store.currentPoint) {
-                    return;
-                }
-                
-                store.postFormStore = new MapPostFormStore({id: null, pointId: store.currentPoint.id},
-                    fileService, notifyService, routerService)
-                store.mode = HomepageMapStoreMode.ADD_POST;
-            }}
-        >
-            <FlexRow gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
-                <Text fontSize={FontSize.M_24}>
-                    Přidat příspěvek
-                </Text>
-                <Icon icon={IconType.ADD} width={25}/>
-            </FlexRow>
-        </Button>
+        {user &&
+            <Button
+                type={ButtonType.ICON}
+                onClick={() => {
+                    if (!store.currentPoint) {
+                        return;
+                    }
+
+                    store.postFormStore = new MapPostFormStore({id: null, pointId: store.currentPoint.id},
+                        fileService, notifyService, routerService)
+                    store.mode = HomepageMapStoreMode.ADD_POST;
+                }}
+            >
+                <FlexRow gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
+                    <Text fontSize={FontSize.M_24}>
+                        Přidat příspěvek
+                    </Text>
+                    <Icon icon={IconType.ADD} width={25}/>
+                </FlexRow>
+            </Button>
+        }
         <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
             {store.posts?.length
                 ? store.posts.map((post, i) => {
                     if (!post.author) {
                         return null;
                     }
-                    
+
                     return <PostComponent
                         post={post}
                         author={post.author}

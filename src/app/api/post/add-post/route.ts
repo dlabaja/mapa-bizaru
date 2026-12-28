@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const data = parsed.data;
     const id = await addPostAction(user.id, data.pointId, new Date(), data.content)
     
-    loggingService.log(`Přidán point ${JSON.stringify(data)}`)
+    loggingService.log(`Přidán post ${JSON.stringify(data)}`)
 
     if (!id) {
         return serverError("Can't save data");

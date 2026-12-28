@@ -1,6 +1,6 @@
 import {getDb} from "@/containers/server-container";
 import {User} from "@/models/user";
-import {user} from "@/db/schema";
+import {user as userSchema} from "@/db/schema";
 import {eq} from "drizzle-orm";
 
 export async function getUserProfileAction(username: string) {
@@ -18,21 +18,21 @@ export async function getUserProfileAction(username: string) {
         where: {
             username: username
         }
-    }) as User|null
+    }) as User | null
 }
 
 export async function changeAvatarUrlByIdAction(url: string, userId: string) {
     const db = await getDb();
 
-    await db.update(user)
+    await db.update(userSchema)
         .set({avatarUrl: url})
-        .where(eq(user.id, userId))
+        .where(eq(userSchema.id, userId))
 }
 
 export async function changeBackgroundUrlByIdAction(url: string, userId: string) {
     const db = await getDb();
 
-    await db.update(user)
+    await db.update(userSchema)
         .set({backgroundUrl: url})
-        .where(eq(user.id, userId))
+        .where(eq(userSchema.id, userId))
 }

@@ -9,8 +9,8 @@ export interface IPoint {
     timeAdded: Date
     createdBy: string
     name: string
-    previewImg: Media | null
-    infoImg: Media | null
+    previewImg?: Media
+    infoImg?: Media
     pointLikes?: PointLikes[]
     pointVisited?: PointVisited[]
 }
@@ -22,8 +22,8 @@ export class Point {
     public timeAdded: Date;
     public createdBy: string
     public name: string;
-    public previewImg: Media | null;
-    public infoImg: Media | null;
+    public previewImg?: Media;
+    public infoImg?: Media;
     public pointLikes?: PointLikes[];
     public pointVisited?: PointVisited[];
 
