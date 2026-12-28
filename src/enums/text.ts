@@ -23,7 +23,7 @@ export enum TextAlign {
 
 export enum LineHeight {
     SMALL = 1,
-    NORMAL = 1.2
+    NORMAL = 1.4
 }
 
 export enum TextColor {

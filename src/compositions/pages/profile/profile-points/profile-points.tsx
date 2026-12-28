@@ -16,7 +16,7 @@ export const ProfilePoints = observer((props: Props) => {
     
     return <FlexColumn gap={FlexGap.TINY_8}>
         <Heading text={title} level={2}/>
-        <FlexRow gap={FlexGap.SMALL_16} justifyContent={JustifyContent.FLEX_START} style={{overflow: "scroll"}}>
+        <FlexRow gap={FlexGap.SMALL_16} justifyContent={JustifyContent.FLEX_START} style={{overflowX: "auto"}}>
             {points.map(point =>
                 <PointPreview point={point} key={point.id} />
             )}
