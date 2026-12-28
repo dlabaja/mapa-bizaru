@@ -22,7 +22,7 @@ interface Props {
 
 export const MapPointInfo = observer((props: Props) => {
     const {point, htmlMarkdown, onEditPointClick, onDeletePointClick} = props;
-    const user = useSession();
+    const {user} = useSession();
     const modalId = "delete-point";
 
     return <FlexColumn gap={FlexGap.SMALLEST_4}>
@@ -35,7 +35,7 @@ export const MapPointInfo = observer((props: Props) => {
         {point.infoImg && <img src={point.infoImg.src} className={styles.img}/>}
         <FlexRow justifyContent={JustifyContent.SPACE_BETWEEN} alignItems={AlignItems.CENTER} fullWidth>
             <Heading text={point.name} level={1}/>
-            {user.user &&
+            {user &&
                 <FlexRow gap={FlexGap.TINY_8}>
                     <Button
                         onClick={() => onEditPointClick(point)}
@@ -43,14 +43,15 @@ export const MapPointInfo = observer((props: Props) => {
                     >
                         <Icon icon={IconType.EDIT} width={25}/>
                     </Button>
-                    {user.user.admin &&
+                    {user.admin &&
                         <Button
                             type={ButtonType.ICON}
                             command={ButtonCommand.OpenModal}
                             modalId={modalId}
                         >
                             <Icon icon={IconType.REMOVE} width={25}/>
-                        </Button>}
+                        </Button>
+                    }
                 </FlexRow>
             }
         </FlexRow>

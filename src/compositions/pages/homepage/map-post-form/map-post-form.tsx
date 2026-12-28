@@ -18,10 +18,11 @@ import {FlexRow} from "@/components/flex/flex-row";
 interface Props {
     store: MapPostFormStore
     onBackClick: () => void
+    onPostEdit: (id: number | null, content: string) => void
 }
 
 export const MapPostForm = observer((props: Props) => {
-    const {store, onBackClick} = props;
+    const {store, onBackClick, onPostEdit} = props;
     const fileService = useService("fileService");
 
     return <FlexColumn gap={FlexGap.TINY_8}>
@@ -36,12 +37,13 @@ export const MapPostForm = observer((props: Props) => {
             </Button>
         </FlexRow>
         <Form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
                 e.preventDefault();
                 if (store.editMode) {
-                    store.submitEdit();
+                    await store.submitEdit();
+                    onPostEdit(store.id, store.content.toString())
                 } else {
-                    store.submitAdd();
+                    await store.submitAdd();
                 }
             }}
         >
@@ -53,7 +55,7 @@ export const MapPostForm = observer((props: Props) => {
             />
             {!store.editMode &&
                 <FileInput
-                    text={"Obrázky/videa"}
+                    text={"Obrázky k příspěvku"}
                     multiple
                     required={!store.editMode}
                     onChange={(files) => store.files = files}

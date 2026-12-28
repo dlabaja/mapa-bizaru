@@ -30,9 +30,14 @@ export class MapPostFormStore {
         this._routerService = routerService;
         this._id = data.id || null;
         this._pointId = data.pointId;
+        this._content.value = data.content || "";
         this._editMode = !!data.editMode;
         this._fileService = fileService;
         makeAutoObservable(this);
+    }
+
+    get id() {
+        return this._id;
     }
 
     get content(): FormValue {
@@ -87,10 +92,10 @@ export class MapPostFormStore {
         if (!this._formStore.validateForm(() => this.validateAdd())) {
             return;
         }
-        
+
         await this._formStore.submitForm({
             parseResult: addPostSchema.safeParse({
-                pointId: this._pointId, 
+                pointId: this._pointId,
                 content: this._content.toString(),
                 files: this.files ?? []
             }),
@@ -116,7 +121,6 @@ export class MapPostFormStore {
             }),
             action: async (data) => {
                 await editPostAction(data.postId, data.content);
-                this._routerService.reload();
             },
             notifyService: this._notifyService
         })

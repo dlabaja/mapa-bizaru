@@ -22,6 +22,7 @@ export class HomepageMapStore {
     private _requestId = 0;
     private _cache = new Map<number, { posts: Post[], markdown: IMarkdown | null }>();
     private _mode = HomepageMapStoreMode.VIEW;
+    private _tabIndex = 0;
     private _drawerOpen = false;
     private _currentPoint: Point | null = null;
     private _currentMarkdown: IMarkdown | null = null;
@@ -47,6 +48,16 @@ export class HomepageMapStore {
     set mode(value: HomepageMapStoreMode) {
         runInAction(() => {
             this._mode = value;
+        })
+    }
+
+    get tabIndex(): number {
+        return this._tabIndex;
+    }
+
+    set tabIndex(value: number) {
+        runInAction(() => {
+            this._tabIndex = value;
         })
     }
 
@@ -94,6 +105,12 @@ export class HomepageMapStore {
 
     get posts(): Post[] | null {
         return this._posts;
+    }
+
+    set posts(value: Post[] | null) {
+        runInAction(() => {
+            this._posts = value;
+        })
     }
 
     get isLoading(): boolean {

@@ -25,7 +25,6 @@ interface Props {
 
 export const MapDrawer = observer((props: Props) => {
     const {open, onToggle, store} = props;
-    const [tabIndex, setTabIndex] = useState<number>(0);
     const fileService = useService("fileService");
     const notifyService = useService("notifyService");
     const routerService = useService("routerService");
@@ -70,16 +69,17 @@ export const MapDrawer = observer((props: Props) => {
         if (store.mode === HomepageMapStoreMode.VIEW) {
             return <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
                 <Tabs
+                    selected={store.tabIndex}
                     titles={["Info", "Příspěvky"]}
                     onChange={(i) => {
-                        setTabIndex(i);
+                        store.tabIndex = i;
                     }}
                 />
                 {store.isLoading
                     ? <FlexItem alignItems={AlignItems.CENTER}>
                         <Loader/>
                     </FlexItem>
-                    : getTabContent(tabIndex)}
+                    : getTabContent(store.tabIndex)}
             </FlexColumn>
         }
 
@@ -87,6 +87,14 @@ export const MapDrawer = observer((props: Props) => {
             return <MapPostForm
                 store={store.postFormStore}
                 onBackClick={() => store.mode = HomepageMapStoreMode.VIEW}
+                onPostEdit={(id, content) => {
+                    store.mode = HomepageMapStoreMode.VIEW;
+                    const post = store.posts?.find(x => x.id === id);
+                    if (!post) {
+                        return;
+                    }
+                    post.content = content;
+                }}
             />
         }
 
