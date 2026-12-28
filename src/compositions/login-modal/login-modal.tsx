@@ -8,6 +8,10 @@ import styles from "./login-modal.module.scss"
 import {Icon} from "@/components/icon/icon";
 import {IconType} from "@/enums/icon-type";
 import {useService} from "@/hooks/container-hooks";
+import {Link} from "@/components/link/link";
+import {Route} from "@/enums/route";
+import {FlexColumn} from "@/components/flex/flex-column";
+import {AlignItems} from "@/enums/flex";
 
 interface Props {
     id: string
@@ -34,9 +38,14 @@ export const LoginModal = observer((props: Props) => {
                     </div>
                 </Button>
             </div>
-            <Text fontSize={FontSize.XS_16} textAlign={TextAlign.CENTER}>
-                Přihlášením se zavazuješ, že ananas na pizzu patří
-            </Text>
+            <FlexColumn alignItems={AlignItems.CENTER}>
+                <Text fontSize={FontSize.XS_16} textAlign={TextAlign.CENTER}>
+                    Přihlášením se zavazuješ, že ananas na pizzu patří
+                </Text>
+                <Text fontSize={FontSize.XS_16} textAlign={TextAlign.CENTER}>
+                    <Link route={Route.PRIVACY_POLICY}>Tady si můžeš přečíst</Link>, který údaje rozprodám...
+                </Text>
+            </FlexColumn>
         </div>
     </Modal>
 })
