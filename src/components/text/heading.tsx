@@ -1,4 +1,4 @@
-import {TextColor} from "@/enums/text";
+import {LineHeight, TextColor} from "@/enums/text";
 import styles from "./heading.module.scss"
 import {cn} from "@/utils/style-utils";
 import {getTextAlign, getTextColor, ITextBaseProps} from "@/components/text/text-base";
@@ -10,7 +10,7 @@ interface Props extends ITextBaseProps {
 }
 
 export function Heading(props: Props) {
-    const {textAlign, text, level, textAlignMobile, textColor, noWrap} = props;
+    const {textAlign, text, level, textAlignMobile, textColor, noWrap, ellipsis, lineHeight} = props;
     const Tag: any = `h${level}`;
 
     return <Tag
@@ -19,10 +19,11 @@ export function Heading(props: Props) {
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true),
             noWrap && baseStyles.noWrap,
+            ellipsis && baseStyles.ellipsis,
             getTextColor(textColor ?? TextColor.DEFAULT)
         )}
         style={{
-            textAlign: textAlign
+            lineHeight: lineHeight ?? LineHeight.NORMAL
         }}>
         {text}
     </Tag>

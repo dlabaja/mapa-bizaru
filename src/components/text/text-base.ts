@@ -1,10 +1,12 @@
-import {TextAlign, TextColor} from "@/enums/text";
+import {LineHeight, TextAlign, TextColor} from "@/enums/text";
 import styles from "./text-base.module.scss"
 
 export interface ITextBaseProps {
     textColor?: TextColor
     textAlign?: TextAlign
     textAlignMobile?: TextAlign
+    lineHeight?: LineHeight
+    ellipsis?: boolean
     noWrap?: boolean
 }
 

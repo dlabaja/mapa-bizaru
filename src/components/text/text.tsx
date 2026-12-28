@@ -9,13 +9,13 @@ import {getTextAlign, getTextColor, ITextBaseProps} from "@/components/text/text
 export interface ITextProps extends ITextBaseProps {
     fontSize: FontSize
     fontWeight?: FontWeight
-    lineHeight?: LineHeight
     style?: CSSProperties
     children: ReactNode
 }
 
 export function Text(props: ITextProps) {
-    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight, textColor, noWrap} = props;
+    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight, 
+        textColor, noWrap, ellipsis} = props;
 
     const getFontSize = (fontSize: FontSize) => {
         switch (fontSize) {
@@ -47,6 +47,7 @@ export function Text(props: ITextProps) {
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true),
             noWrap && baseStyles.noWrap,
+            ellipsis && baseStyles.ellipsis,
             getTextColor(textColor ?? TextColor.DEFAULT)
         )}
         style={{fontWeight: fontWeight, lineHeight: lineHeight ?? LineHeight.NORMAL, ...style}}>
