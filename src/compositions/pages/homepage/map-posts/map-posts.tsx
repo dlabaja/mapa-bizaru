@@ -46,9 +46,14 @@ export const MapPosts = observer((props: Props) => {
         </Button>
         <FlexColumn gap={FlexGap.SMALL_16} fullWidth>
             {store.posts?.length
-                ? store.posts.map((post, i) => 
-                    <PostComponent
+                ? store.posts.map((post, i) => {
+                    if (!post.author) {
+                        return null;
+                    }
+                    
+                    return <PostComponent
                         post={post}
+                        author={post.author}
                         onEditClick={(post) => {
                             store.postFormStore = new MapPostFormStore({
                                 id: post.id,
@@ -63,7 +68,8 @@ export const MapPosts = observer((props: Props) => {
                             store.posts = store.posts?.filter(x => x.id !== post.id) || []
                         }}
                         key={i}
-                    />)
+                    />;
+                })
                 : <Text fontSize={FontSize.M_24}>
                     Zatím sem nikdo nic neposlal... můžeš být první ;)
                 </Text>

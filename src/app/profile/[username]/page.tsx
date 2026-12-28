@@ -1,4 +1,4 @@
-import {getUserByUsernameAction} from "@/actions/internal/user-actions";
+import {getUserProfileAction} from "@/actions/internal/user-actions";
 import {ProfilePage} from "@/compositions-pages/profile/profile-page";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
@@ -24,7 +24,7 @@ export default function Page({params}: { params: Promise<Params> }) {
 
 export async function PageContent({params}: { params: Promise<Params> }) {
     const {username} = await params;
-    const user = await getUserByUsernameAction(username);
+    const user = await getUserProfileAction(username);
 
     if (!user) {
         return notFound();

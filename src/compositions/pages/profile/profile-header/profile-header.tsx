@@ -71,49 +71,47 @@ export const ProfileHeader = observer((props: Props) => {
                 }
             </FlexRow>
             <Text fontSize={fontSizeSubtitle} textAlign={align}>
-                20 navštívených bizárů
+                {store.user.pointVisited?.length || 0} navštívených bizárů
             </Text>
         </div>
     }
 
-    return <div className={styles.container}>
-        <ConfirmDialog
-            id={modalId}
-            title={"Smazat účet?"}
-            text={"Opravdu chceš tento účet smazat? Jakože doopravdy smazat, zůstanou jenom bizáry co jsi vytvořil/a..."}
-            onConfirm={async () => {
-                if (!session.user) {
-                    return
-                }
-                
-                console.log(session.user.id)
-                try {
-                    await removeAccountAction(session.user.id);
-                    await userService.signOut();
-                    routerService.redirect("/");
-                }
-                catch (e) {
-                    console.error(e)
-                }
-               
-            }}
-        />
-        <ProfileBackground store={store}/>
-        <BreakpointSwitch
-            breakpoint={DeviceWidth.TABLET}
-            moreThan={
-                <div className={styles.avatar}>
-                    <ProfileAvatar store={store}/>
-                    {text(FontSize.XL_40, FontSize.M_24, TextAlign.START)}
-                </div>
-            }
-            lessThan={
-                <div className={styles.avatarTablet}>
-                    <ProfileAvatar store={store}/>
-                    {text(FontSize.L_32, FontSize.S_18, TextAlign.CENTER)}
-                </div>
-            }
-        />
+    return <div className={styles.root}>
+        <div className={styles.container}>
+            <ConfirmDialog
+                id={modalId}
+                title={"Smazat účet?"}
+                text={"Opravdu chceš tento účet smazat? Jakože doopravdy smazat, zůstanou jenom bizáry co jsi vytvořil/a..."}
+                onConfirm={async () => {
+                    if (!session.user) {
+                        return
+                    }
 
+                    try {
+                        await removeAccountAction(session.user.id);
+                        await userService.signOut();
+                        routerService.redirect("/");
+                    } catch (e) {
+                        console.error(e)
+                    }
+                }}
+            />
+            <ProfileBackground store={store}/>
+            <BreakpointSwitch
+                breakpoint={DeviceWidth.TABLET}
+                moreThan={
+                    <div className={styles.avatar}>
+                        <ProfileAvatar store={store}/>
+                        {text(FontSize.XL_40, FontSize.M_24, TextAlign.START)}
+                    </div>
+                }
+                lessThan={
+                    <div className={styles.avatarTablet}>
+                        <ProfileAvatar store={store}/>
+                        {text(FontSize.L_32, FontSize.S_18, TextAlign.CENTER)}
+                    </div>
+                }
+            />
+        </div>
     </div>
 })

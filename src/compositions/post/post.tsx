@@ -17,37 +17,35 @@ import {Icon} from "@/components/icon/icon";
 import {IconType} from "@/enums/icon-type";
 import {ButtonCommand} from "@/enums/button-command";
 import {useSession} from "@/hooks/user-hooks";
+import {User} from "@/models/user";
 
 interface Props {
     post: Post
-    onEditClick: (post: Post) => void
-    onDeleteClick: (post: Post) => void
+    author: User
+    onEditClick?: (post: Post) => void
+    onDeleteClick?: (post: Post) => void
 }
 
 export const PostComponent = observer((props: Props) => {
-    const {post, onDeleteClick, onEditClick} = props;
+    const {post, onDeleteClick, onEditClick, author} = props;
     const routerService = useService("routerService");
     const {user} = useSession();
     const modalId = `delete-post-${post.id}`;
-
-    if (!post.author) {
-        return null;
-    }
 
     return <div className={styles.container}>
         <ConfirmDialog
             id={modalId}
             title={"Smazat příspěvek?"}
             text={"Opravdu chceš tento příspěvek smazat?"}
-            onConfirm={() => onDeleteClick(post)}
+            onConfirm={() => onDeleteClick && onDeleteClick(post)}
         />
         <FlexRow gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER} justifyContent={JustifyContent.SPACE_BETWEEN}
                  fullWidth>
-            <Link route={routerService.profilePath(post.author.username)}>
+            <Link route={routerService.profilePath(author.username)}>
                 <FlexRow gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
-                    <Avatar src={post.author?.avatarUrl} radius={40}/>
+                    <Avatar src={author?.avatarUrl} radius={40}/>
                     <Text fontSize={FontSize.M_24}>
-                        {post.author.username}
+                        {author.username}
                     </Text>
                 </FlexRow>
             </Link>
@@ -55,21 +53,25 @@ export const PostComponent = observer((props: Props) => {
                 <Text fontSize={FontSize.XS_16}>
                     {formatDate(post.datePublished, "dd. MM. yyyy")}
                 </Text>
-                {user?.id === post.authorId &&
+                {user?.id === author.id &&
                     <FlexRow gap={FlexGap.SMALLEST_4}>
-                        <Button
-                            onClick={() => onEditClick(post)}
-                            type={ButtonType.ICON}
-                        >
-                            <Icon icon={IconType.EDIT} width={20}/>
-                        </Button>
-                        <Button
-                            type={ButtonType.ICON}
-                            command={ButtonCommand.OpenModal}
-                            modalId={modalId}
-                        >
-                            <Icon icon={IconType.REMOVE} width={20}/>
-                        </Button>
+                        {onEditClick &&
+                            <Button
+                                onClick={() => onEditClick(post)}
+                                type={ButtonType.ICON}
+                            >
+                                <Icon icon={IconType.EDIT} width={20}/>
+                            </Button>
+                        }
+                        {onDeleteClick &&
+                            <Button
+                                type={ButtonType.ICON}
+                                command={ButtonCommand.OpenModal}
+                                modalId={modalId}
+                            >
+                                <Icon icon={IconType.REMOVE} width={20}/>
+                            </Button>
+                        }
                     </FlexRow>
                 }
             </FlexRow>

@@ -6,8 +6,10 @@ import {useStore} from "@/hooks/store-hooks";
 import {ProfileStore} from "@/compositions-pages/profile/profile-store";
 import {ProfileHeader} from "@/compositions/pages/profile/profile-header/profile-header";
 import {MainLayout} from "@/compositions/main-layout/main-layout";
-import {PostComponent} from "@/compositions/post/post";
 import {useService} from "@/hooks/container-hooks";
+import {ProfilePosts} from "@/compositions/pages/profile/profile-posts/profile-posts";
+import {FlexColumn} from "@/components/flex/flex-column";
+import { FlexGap } from "@/enums/flex";
 
 interface Props {
     user: User
@@ -18,11 +20,11 @@ export const ProfilePage = observer((props: Props) => {
     const routerService = useService("routerService");
     const notifyService = useService("notifyService");
     const store = useStore(() => new ProfileStore(user, routerService, notifyService))
-    
+
     return <MainLayout>
-        <ProfileHeader store={store}/>
-        <div>
-            {store.user.posts?.map(post => <PostComponent post={post} key={post.id}/>)}
-        </div>
+        <FlexColumn gap={FlexGap.LARGE_32} fullWidth>
+            <ProfileHeader store={store}/>
+            <ProfilePosts store={store} />
+        </FlexColumn>
     </MainLayout>
 })

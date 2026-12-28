@@ -3,11 +3,17 @@ import {User} from "@/models/user";
 import {user} from "@/db/schema";
 import {eq} from "drizzle-orm";
 
-export async function getUserByUsernameAction(username: string) {
+export async function getUserProfileAction(username: string) {
     const db = await getDb()
     return await db.query.user.findFirst({
         with: {
-            posts: true
+            posts: {
+                with: {
+                    media: true
+                }
+            },
+            pointVisited: true,
+            pointLikes: true
         },
         where: {
             username: username
