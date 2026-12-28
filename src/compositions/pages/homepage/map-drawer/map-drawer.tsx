@@ -1,7 +1,6 @@
 import {Drawer} from "@/components/drawer/drawer";
 import {observer} from "mobx-react-lite";
 import {MapPointInfo} from "@/compositions/pages/homepage/map-point-info/map-point-info";
-import {useState} from "react";
 import {MapPosts} from "@/compositions/pages/homepage/map-posts/map-posts";
 import {Tabs} from "@/components/tabs/tabs";
 import {HomepageMapStore, HomepageMapStoreMode} from "@/compositions/pages/homepage/homepage-map/homepage-map.store";
@@ -16,6 +15,8 @@ import {FlexItem} from "@/components/flex/flex-item";
 import {Loader} from "@/components/loader/loader.";
 import {removePointAction} from "@/actions/public/point-actions";
 import {MapPostForm} from "@/compositions/pages/homepage/map-post-form/map-post-form";
+import {useSession, useUserData} from "@/hooks/user-hooks";
+import {MapPointStore} from "@/compositions/pages/homepage/map-point-info/map-point-store";
 
 interface Props {
     store: HomepageMapStore
@@ -28,6 +29,8 @@ export const MapDrawer = observer((props: Props) => {
     const fileService = useService("fileService");
     const notifyService = useService("notifyService");
     const routerService = useService("routerService");
+    const {user} = useSession();
+    const userDataStore = useUserData();
 
     function getTabContent(tabIndex: number) {
         if (!store.currentPoint) {
@@ -37,7 +40,7 @@ export const MapDrawer = observer((props: Props) => {
         switch (tabIndex) {
             case 0:
                 return <MapPointInfo
-                    point={store.currentPoint}
+                    store={new MapPointStore(store.currentPoint, userDataStore)}
                     htmlMarkdown={store.currentMarkdown?.html || ""}
                     onEditPointClick={(point) => {
                         store.pointFormStore = new MapPointFormStore({
@@ -81,6 +84,10 @@ export const MapDrawer = observer((props: Props) => {
                     </FlexItem>
                     : getTabContent(store.tabIndex)}
             </FlexColumn>
+        }
+        
+        if (!user) {
+            return null
         }
 
         if (store.mode === HomepageMapStoreMode.ADD_POST || store.mode === HomepageMapStoreMode.EDIT_POST) {
