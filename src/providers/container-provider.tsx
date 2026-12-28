@@ -8,7 +8,6 @@ import {createSsrContainer} from "@/containers/ssr-container";
 import {useRouter} from "next/navigation";
 import {UserData} from "@/models/user-data";
 import {useMount} from "@/hooks/lifecycle-hooks";
-import {getUserDataAction} from "@/actions/public/user-actions";
 
 interface Props {
     children: ReactNode
@@ -26,10 +25,11 @@ export function ContainerProvider(props: Props) {
         // lazy one time load
         () => isClient ? createClientContainer(router) : createSsrContainer()
     )
-    
+
     useMount(() => {
-        getUserDataAction().then(x => {
-            setUserData(x)
+        fetch("/api/user-data").then(async (res) => {
+            const fetchedUserData = await res.json() as UserData;
+            setUserData(fetchedUserData)
         });
     })
 

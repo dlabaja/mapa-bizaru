@@ -5,44 +5,6 @@ import {forbidden, unauthorized} from "next/navigation";
 import {badRequest} from "@/utils/response-utils";
 import {pointLikes, pointVisited, user as userSchema} from "@/db/schema";
 import {and, eq} from "drizzle-orm";
-import {UserData} from "@/models/user-data";
-
-export async function getUserDataAction(): Promise<UserData | null> {
-    const user = await getSession();
-    if (!user) {
-        return null;
-    }
-
-    const db = await getDb()
-    const result = await db.query.user.findFirst({
-        where: {
-            id: user.id
-        },
-        with: {
-            pointVisited: {
-                with: {
-                    point: true,
-                },
-            },
-            pointLikes: {
-                with: {
-                    point: true,
-                },
-            },
-        },
-    });
-
-    if (!result) {
-        return null;
-    }
-
-    return {
-        // typesafe filter, nejdřív map a potom flat
-        // https://stackoverflow.com/questions/43118692/typescript-filter-out-nulls-from-an-array
-        likedPoints: result.pointLikes.flatMap(x => x.point ? [x.point] : []),
-        visitedPoints: result.pointVisited.flatMap(x => x.point ? [x.point] : [])
-    }
-}
 
 export async function likePointAction(pointId: number) {
     const user = await getSession();

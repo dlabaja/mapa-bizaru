@@ -1,17 +1,17 @@
 import {NextResponse} from "next/server";
 
 export function badRequest(message: string) {
-    return NextResponse.json({ok: false, error: message}, {status: 400});
+    return NextResponse.json({error: message}, {status: 400});
 }
 
 export function serverError(message: string) {
-    return NextResponse.json({ok: false, error: message}, {status: 500});
+    return NextResponse.json({error: message}, {status: 500});
 }
 
-export function ok() {
-    return NextResponse.json({ok: true});
+export function ok(data?: any) {
+    return NextResponse.json(data);
 }
 
 export function fileTooBig() {
-    return NextResponse.json({ok: false}, {status: 413});
+    return NextResponse.json({}, {status: 413});
 }
