@@ -15,7 +15,7 @@ export async function afterRegistrationAction(userId: string, username: string, 
 async function saveAvatarAndGetPath(userId: string, imageUrl?: string) {
     const mediaService = await getService("mediaService");
     const routerService = await getService("routerService");
-    const defaultUrl = User.getDefaultAvatarUrl(routerService);
+    const defaultUrl = User.getDefaultAvatarUrl();
 
     if (!imageUrl) {
         return defaultUrl;
@@ -28,8 +28,8 @@ async function saveAvatarAndGetPath(userId: string, imageUrl?: string) {
     }
 
     const path = routerService.join(MediaFolder.AVATAR, userId);
-    const {relUrl} =  await mediaService.saveMedia(path, MediaType.IMAGE, image)
-    return routerService.absUrl(relUrl);
+    const {relUrl} = await mediaService.saveMedia(path, MediaType.IMAGE, image)
+    return relUrl;
 }
 
 export function generateUsernameAction(name: string) {

@@ -7,7 +7,7 @@ import {MediaFolder} from "@/enums/media-folder";
 
 // singleton
 export class MediaService {
-    public readonly mediaRelUrl = "media"
+    public readonly mediaRelUrl = "/media"
     private readonly _mediaFolder = path.resolve(process.cwd(), "public", this.mediaRelUrl);
     private readonly _imgFormats = ["jpeg", "jpg", "png", "webp", "avif", "gif", "bmp"];
     private readonly _videoFormats = ["mp4", "webm", "mov", "mkv", "avi", "m4v"];

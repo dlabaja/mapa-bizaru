@@ -9,7 +9,6 @@ import {changeBackgroundUrlByIdAction} from "@/actions/internal/user-actions";
 
 export async function POST(request: Request) {
     const mediaService = await getService("mediaService");
-    const routerService = await getService("routerService");
     const user = await getSession();
 
     if (!user) {
@@ -25,7 +24,7 @@ export async function POST(request: Request) {
     try {
         const image = await mediaService.convertImage(data);
         const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.BACKGROUND, user.id), MediaType.IMAGE, image)
-        await changeBackgroundUrlByIdAction(routerService.absUrl(relUrl), user.id)
+        await changeBackgroundUrlByIdAction(relUrl, user.id)
     } catch {
         return serverError("cannot save media")
     }

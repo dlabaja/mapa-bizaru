@@ -13,7 +13,6 @@ export async function POST(request: Request) {
     const user = await getSession();
     const loggingService = await getService("loggingService");
     const mediaService = await getService("mediaService");
-    const routerService = await getService("routerService");
 
     if (!user) {
         return unauthorized();
@@ -47,9 +46,8 @@ export async function POST(request: Request) {
         }
         
         const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.POST, id.toString(), i.toString()), MediaType.IMAGE, image);
-        const imgUrl = routerService.absUrl(relUrl);
         
-        await addMediaAction(id, MediaOwner.POST, imgUrl, MediaType.IMAGE)
+        await addMediaAction(id, MediaOwner.POST, relUrl, MediaType.IMAGE)
     }))
     
     return ok();

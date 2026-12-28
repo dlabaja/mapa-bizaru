@@ -36,19 +36,16 @@ export async function editMediaAction(ownerId: number, mediaOwner: MediaOwner, s
 
 export async function updatePointImagesAction(bytes: Uint8Array<ArrayBuffer>, id: number) {
     const mediaService = await getService("mediaService");
-    const routerService = await getService("routerService");
 
     {
         const previewImg = await mediaService.convertImage(bytes, 256, 256, true);
         const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.POINT, id.toString()), MediaType.IMAGE, previewImg);
-        const imgUrl = routerService.absUrl(relUrl);
-        await addMediaAction(id, MediaOwner.POINT, imgUrl, MediaType.IMAGE);
+        await addMediaAction(id, MediaOwner.POINT, relUrl, MediaType.IMAGE);
     }
 
     {
         const infoImg = await mediaService.convertImage(bytes, 600, 200)
         const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.POINT_INFO, id.toString()), MediaType.IMAGE, infoImg);
-        const imgUrl = routerService.absUrl(relUrl);
-        await addMediaAction(id, MediaOwner.POINT_INFO, imgUrl, MediaType.IMAGE);
+        await addMediaAction(id, MediaOwner.POINT_INFO, relUrl, MediaType.IMAGE);
     }
 }

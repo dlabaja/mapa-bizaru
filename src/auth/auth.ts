@@ -30,7 +30,7 @@ function createAuth(db: DbClient, routerService: RouterService) {
                 backgroundUrl: {
                     type: "string",
                     required: true,
-                    defaultValue: User.getDefaultBackgroundUrl(routerService),
+                    defaultValue: User.getDefaultBackgroundUrl(),
                     input: false,
                 },
             },

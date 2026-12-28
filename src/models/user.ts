@@ -41,11 +41,11 @@ export class User {
         this.pointVisited = data.pointVisited;
     }
     
-    public static getDefaultAvatarUrl(routerService: RouterService) {
-        return routerService.absUrl("media/default/avatar.webp")
+    public static getDefaultAvatarUrl() {
+        return "/media/default/avatar.webp";
     }
 
-    public static getDefaultBackgroundUrl(routerService: RouterService) {
-        return routerService.absUrl("media/default/background.webp")
+    public static getDefaultBackgroundUrl() {
+        return "/media/default/background.webp";
     }
 }
