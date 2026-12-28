@@ -1,6 +1,10 @@
 import {useService} from "@/hooks/container-hooks";
 import {BetterFetchError} from "better-auth/client";
 import {User} from "@/models/user";
+import {useContext, useEffect} from "react";
+import {UserDataContext} from "@/providers/container-provider";
+import {useStore} from "@/hooks/store-hooks";
+import {UserDataStore} from "@/models/store/user-data-store";
 
 interface SessionWithError {
     user: User | null
@@ -38,3 +42,13 @@ export function useSession(): SessionWithError {
     } as SessionWithError
 }
 
+export function useUserData(): UserDataStore {
+    const userData = useContext(UserDataContext);
+    const store = useStore(() => new UserDataStore(userData))
+
+    useEffect(() => {
+        store.setUserData(userData)
+    }, [store, userData]);
+    
+    return store;
+}
