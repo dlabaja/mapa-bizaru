@@ -49,7 +49,9 @@ export class MapPointStore {
                 return;
             }
 
-            this._likeDisabled = true;
+            runInAction(() => {
+                this._likeDisabled = true;
+            })
             try {
                 if (this.liked) {
                     await unlikePointAction(this._point.id);
@@ -59,13 +61,14 @@ export class MapPointStore {
                     this._userDataStore.like(this._point);
                 }
             } finally {
-                this._likeDisabled = false;
+                runInAction(() => {
+                    this._likeDisabled = true;
+                })
             }
         })
     }
 
     public async toggleVisit() {
-        await runInAction(async () => {
             if (!this._userDataStore) {
                 return;
             }
@@ -74,7 +77,9 @@ export class MapPointStore {
                 return;
             }
 
-            this._visitDisabled = true;
+            runInAction(() => {
+                this._visitDisabled = true;
+            })
             try {
                 if (this.visited) {
                     await unvisitPointAction(this._point.id);
@@ -84,8 +89,9 @@ export class MapPointStore {
                     this._userDataStore.visit(this._point);
                 }
             } finally {
-                this._visitDisabled = false;
+                runInAction(() => {
+                    this._visitDisabled = false;
+                })
             }
-        })
     }
 }

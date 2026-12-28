@@ -31,3 +31,9 @@
   align-items: center;
   width: 100%;
 }
+
+@media (max-width: $mediaQueryTablet) {
+  .root {
+    height: 350px;
+  }
+}

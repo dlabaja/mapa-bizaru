@@ -12,8 +12,24 @@ export async function getUserProfileAction(username: string) {
                     media: true
                 }
             },
-            pointVisited: true,
-            pointLikes: true
+            pointVisited: {
+                with: {
+                    point: {
+                        with: {
+                            previewImg: true
+                        }
+                    }
+                }
+            },
+            pointLikes: {
+                with: {
+                    point: {
+                        with: {
+                            previewImg: true
+                        }
+                    }
+                }
+            }
         },
         where: {
             username: username
