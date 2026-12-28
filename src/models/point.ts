@@ -1,4 +1,6 @@
 import { Media } from "@/models/media";
+import {PointLikes} from "@/models/point-likes";
+import {PointVisited} from "@/models/point-visited";
 
 export interface IPoint {
     id: number
@@ -9,6 +11,8 @@ export interface IPoint {
     name: string
     previewImg: Media | null
     infoImg: Media | null
+    pointLikes?: PointLikes[]
+    pointVisited?: PointVisited[]
 }
 
 export class Point {
@@ -20,6 +24,8 @@ export class Point {
     public name: string;
     public previewImg: Media | null;
     public infoImg: Media | null;
+    public pointLikes?: PointLikes[];
+    public pointVisited?: PointVisited[];
 
     constructor(data: IPoint) {
         this.id = data.id;
@@ -30,5 +36,7 @@ export class Point {
         this.name = data.name;
         this.previewImg = data.previewImg;
         this.infoImg = data.infoImg;
+        this.pointLikes = data.pointLikes;
+        this.pointVisited = data.pointVisited;
     }
 }

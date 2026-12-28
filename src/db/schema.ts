@@ -1,4 +1,4 @@
-import {index, integer, real, snakeCase, text} from "drizzle-orm/sqlite-core";
+import {index, integer, primaryKey, real, snakeCase, text} from "drizzle-orm/sqlite-core";
 import {defineRelations, sql} from "drizzle-orm";
 import {MediaType} from "@/enums/media-type";
 import {MediaOwner} from "@/enums/media-owner";
@@ -32,8 +32,8 @@ export const post = snakeCase.table("post", {
 export const point = snakeCase.table("point", {
     id: integer().primaryKey({autoIncrement: true}),
     createdBy: text().notNull(),
-        // při smazání uživatele chci point nechat
-        //.references(() => user.id),
+    // při smazání uživatele chci point nechat
+    //.references(() => user.id),
     long: real().notNull(),
     lat: real().notNull(),
     timeAdded: date().notNull(),
@@ -47,6 +47,26 @@ export const media = snakeCase.table("media", {
     src: text().notNull(),
     type: integer().$type<MediaType>().notNull()
 });
+
+export const pointLikes = snakeCase.table("point-likes",
+    {
+        pointId: integer().notNull()
+            .references(() => point.id),
+        userId: text().notNull()
+            .references(() => user.id, {onDelete: "cascade"})
+    }, 
+    (table) => [primaryKey({ columns: [table.pointId, table.userId] })]
+);
+
+export const pointVisited = snakeCase.table("point-visited",
+    {
+        pointId: integer().notNull()
+            .references(() => point.id),
+        userId: text().notNull()
+            .references(() => user.id, {onDelete: "cascade"})
+    },
+    (table) => [primaryKey({ columns: [table.pointId, table.userId] })]
+);
 
 export const session = snakeCase.table("session",
     {
@@ -99,12 +119,20 @@ export const verification = snakeCase.table("verification",
 );
 
 export const dataRelations = defineRelations(
-    {user, post, point, media, session, account, verification},
+    {user, post, point, media, session, account, verification, pointLikes, pointVisited},
     (r => ({
         user: {
             posts: r.many.post({
                 from: r.user.id,
                 to: r.post.authorId
+            }),
+            pointLikes: r.many.pointLikes({
+                from: r.user.id,
+                to: r.pointLikes.userId
+            }),
+            pointVisited: r.many.pointVisited({
+                from: r.user.id,
+                to: r.pointVisited.userId
             }),
             sessions: r.many.session({
                 from: r.user.id,
@@ -146,6 +174,34 @@ export const dataRelations = defineRelations(
                 where: {
                     mediaOwner: MediaOwner.POINT_INFO
                 }
+            }),
+            pointLikes: r.many.pointLikes({
+                from: r.point.id,
+                to: r.pointLikes.pointId
+            }),
+            pointVisited: r.many.pointVisited({
+                from: r.point.id,
+                to: r.pointVisited.pointId
+            })
+        },
+        pointLikes: {
+            point: r.one.point({
+                from: r.pointLikes.pointId,
+                to: r.point.id
+            }),
+            user: r.one.user({
+                from: r.pointLikes.userId,
+                to: r.user.id
+            })
+        },
+        pointVisited: {
+            point: r.one.point({
+                from: r.pointVisited.pointId,
+                to: r.point.id
+            }),
+            user: r.one.user({
+                from: r.pointVisited.userId,
+                to: r.user.id
             })
         },
         session: {

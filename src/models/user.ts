@@ -1,5 +1,7 @@
 import {RouterService} from "@/services/router-service/router-service.abstract";
 import {Post} from "@/models/post";
+import {PointLikes} from "@/models/point-likes";
+import {PointVisited} from "@/models/point-visited";
 
 export interface IUser {
     id: string
@@ -9,7 +11,9 @@ export interface IUser {
     backgroundUrl: string
     createdAt: Date
     updatedAt: Date
-    posts?: Post[] 
+    posts?: Post[]
+    pointLikes?: PointLikes[]
+    pointVisited?: PointVisited[]
 }
 
 export class User {
@@ -21,6 +25,8 @@ export class User {
     public createdAt: Date;
     public updatedAt: Date;
     public posts?: Post[];
+    public pointLikes?: PointLikes[];
+    public pointVisited?: PointVisited[];
 
     constructor(data: IUser) {
         this.id = data.id;
@@ -31,6 +37,8 @@ export class User {
         this.createdAt = data.createdAt;
         this.updatedAt = data.updatedAt;
         this.posts = data.posts;
+        this.pointLikes = data.pointLikes;
+        this.pointVisited = data.pointVisited;
     }
     
     public static getDefaultAvatarUrl(routerService: RouterService) {
