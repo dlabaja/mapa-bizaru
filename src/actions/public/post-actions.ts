@@ -9,7 +9,7 @@ import {and, eq} from "drizzle-orm";
 export async function getPostsByPointIdAction(pointId: number) {
     const db = await getDb();
 
-    return await db.query.post.findMany({
+    const res = await db.query.post.findMany({
         where: {
             pointId: pointId
         },
@@ -18,6 +18,8 @@ export async function getPostsByPointIdAction(pointId: number) {
             media: true
         }
     }) as Post[]
+    
+    return res.sort((a, b) => b.datePublished.getTime() - a.datePublished.getTime())
 }
 
 export async function editPostAction(postId: number, content: string) {
