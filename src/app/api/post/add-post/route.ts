@@ -7,6 +7,7 @@ import {addMediaAction} from "@/actions/internal/media-actions";
 import {MediaOwner} from "@/enums/media-owner";
 import path from "node:path";
 import {MediaFolder} from "@/enums/media-folder";
+import {MediaType} from "@/enums/media-type";
 
 export async function POST(request: Request) {
     const user = await getSession();
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
     const parsed = addPostSchema.safeParse({
         pointId: formData.get("pointId"),
         content: formData.get("content"),
-        files: formData.get("files"),
+        files: formData.getAll("files"),
     });
 
     if (!parsed.success) {
@@ -39,15 +40,16 @@ export async function POST(request: Request) {
     }
 
     await Promise.all(data.files.map(async (file, i) => {
-        const media = await mediaService.convertMedia(file)
-        if (!media) {
+        const bytes = await file.bytes();
+        const image = await mediaService.convertImage(bytes)
+        if (!image) {
             return;
         }
         
-        const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.POST, id.toString(), i.toString()), media.type, media.data);
+        const {relUrl} = await mediaService.saveMedia(path.join(MediaFolder.POST, id.toString(), i.toString()), MediaType.IMAGE, image);
         const imgUrl = routerService.absUrl(relUrl);
         
-        await addMediaAction(id, MediaOwner.POST, imgUrl, media.type)
+        await addMediaAction(id, MediaOwner.POST, imgUrl, MediaType.IMAGE)
     }))
     
     return ok();
