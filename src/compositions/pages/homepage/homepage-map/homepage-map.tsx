@@ -59,6 +59,7 @@ export const HomepageMap = observer((props: Props) => {
                 }
 
                 store.mode = HomepageMapStoreMode.VIEW
+                store.tabIndex = 0;
                 store.drawerOpen = true;
                 await store.changePoint(point)
             }}
