@@ -21,7 +21,7 @@ export const HomepageMap = observer((props: Props) => {
     const routerService = useService("routerService");
     const mapParentRef = useRef<HTMLDivElement | null>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
-    const addPointStoreRef = useRef<MapPointFormStore | null>(null);
+    const pointFormStoreRef = useRef<MapPointFormStore | null>(null);
     
     useMount(() => {
         notifyService.registerNotification((type) => {
@@ -46,7 +46,15 @@ export const HomepageMap = observer((props: Props) => {
     return <div className={styles.container} ref={mapParentRef}>
         <MapPopover
             ref={popoverRef}
-            onClick={() => openPointForm(addPointStoreRef.current || undefined)}
+            onClick={() => openPointForm(pointFormStoreRef.current || undefined)}
+            onCopyLongClick={async () => {
+                await navigator.clipboard.writeText(pointFormStoreRef.current?.long.toString() || "")
+                notifyService.notify(NotificationType.SUCCESS, {message: "Zem. šířka zkopírována do schránky"});
+            }}
+            onCopyLatClick={async () => {
+                await navigator.clipboard.writeText(pointFormStoreRef.current?.lat.toString() || "")
+                notifyService.notify(NotificationType.SUCCESS, {message: "Zem. délka zkopírována do schránky"});
+            }}
         />
         <InteractiveMap
             points={store.points}
@@ -66,7 +74,7 @@ export const HomepageMap = observer((props: Props) => {
             parentRef={mapParentRef}
             popoverRef={popoverRef}
             onPopoverShow={(long, lat) =>
-                addPointStoreRef.current = new MapPointFormStore({
+                pointFormStoreRef.current = new MapPointFormStore({
                     id: null,
                     long: long.toString(),
                     lat: lat.toString()
