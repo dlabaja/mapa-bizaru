@@ -5,6 +5,22 @@ export class FileService {
     public readonly mediaAcceptString = `${this.imageAcceptString},${this.videoAcceptString}`
     public static readonly maxBytes = 500 * 1000 * 1000;
 
+    private appendData(formData: FormData, key: string, value: any) {
+        if (Array.isArray(value)) {
+            for (const item of value) {
+                this.appendData(formData, key, item);
+            }
+        }
+        else if (value instanceof Blob) {
+            formData.append(key, value);
+        } else if (typeof value === "object") {
+            // bez tohodle [object Object]
+            formData.append(key, JSON.stringify(value));
+        } else {
+            formData.append(key, String(value));
+        }
+    }
+    
     public async uploadData<T extends Record<string, any>>(data: T, route: string) {
         const formData = new FormData();
 
@@ -13,14 +29,7 @@ export class FileService {
                 continue;
             }
 
-            if (value instanceof Blob) {
-                formData.append(key, value);
-            } else if (typeof value === "object") {
-                // bez tohodle [object Object]
-                formData.append(key, JSON.stringify(value));
-            } else {
-                formData.append(key, String(value));
-            }
+            this.appendData(formData, key, value)
         }
 
         const res = await fetch(route, {
