@@ -7,5 +7,9 @@ export enum IconType {
     INFO,
     ADD,
     LOGOUT,
-    BACK
+    BACK,
+    VISITED,
+    NOT_VISITED,
+    HEART,
+    HEART_FILLED
 }

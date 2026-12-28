@@ -9,6 +9,10 @@ import info from "@/assets/icons/info.png";
 import add from "@/assets/icons/add.png";
 import logout from "@/assets/icons/logout.png";
 import back from "@/assets/icons/back.png";
+import visited from "@/assets/icons/visited.png";
+import notVisited from "@/assets/icons/not-visited.png";
+import heart from "@/assets/icons/heart.png";
+import heartFilled from "@/assets/icons/heart-filled.png";
 
 interface Props {
     icon: IconType
@@ -39,6 +43,14 @@ export function Icon(props: Props) {
                 return logout;
             case IconType.BACK:
                 return back;
+            case IconType.VISITED:
+                return visited;
+            case IconType.NOT_VISITED:
+                return notVisited;
+            case IconType.HEART:
+                return heart;
+            case IconType.HEART_FILLED:
+                return heartFilled;
         }
     }
 
