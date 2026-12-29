@@ -14,7 +14,7 @@ export function FooterIcon(props: Props) {
 
     return <div className={styles.icon} title={title}>
         <Link route={link}>
-            <Image image={image} alt={"icon"}/>
+            <Image src={image} alt={"icon"}/>
         </Link>
     </div>
 }

@@ -54,7 +54,7 @@ export function Icon(props: Props) {
         }
     }
 
-    return <Image image={getImage(icon)} width={width} height={height} alt={"icon"}/>
+    return <Image src={getImage(icon)} width={width} height={height} alt={"icon"}/>
 }
 
 

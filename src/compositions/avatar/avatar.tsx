@@ -1,4 +1,5 @@
 import styles from "./avatar.module.scss";
+import {Image} from "@/components/image/image";
 
 interface Props {
     src: string
@@ -9,6 +10,6 @@ export const Avatar = (props: Props) => {
     const {src, radius} = props;
 
     return <div className={styles.container} style={{width: radius, height: radius}}>
-        <img src={src} alt={"Avatar"} width={radius} height={radius} className={styles.image}/>
+        <Image src={src} alt={"Avatar"} width={radius} height={radius}/>
     </div>
 }

@@ -16,7 +16,7 @@ export const Header = observer(() => {
         <div className={styles.title}>
             <Link route={Route.HOME}>
                 <FlexRow>
-                    <Image image={logo} alt={"Logo"} height={50} width={50}/>
+                    <Image src={logo} alt={"Logo"} height={50} width={50}/>
                     <div className={styles.heading}>
                         <Heading level={1} text={"Mapa bizáru"} noWrap/>
                     </div>

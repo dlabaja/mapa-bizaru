@@ -7,6 +7,7 @@ import {Icon} from "@/components/icon/icon";
 import {IconType} from "@/enums/icon-type";
 import {useService} from "@/hooks/container-hooks";
 import {useSession} from "@/hooks/user-hooks";
+import {Image} from "@/components/image/image";
 
 interface Props {
     store: ProfileStore
@@ -18,7 +19,7 @@ export const ProfileBackground = observer((props: Props) => {
     const session = useSession();
 
     return <div className={styles.container}>
-        <img src={store.user.backgroundUrl} alt={"background"} className={styles.background}/>
+        <Image src={store.user.backgroundUrl} alt={"background"} width={800} height={200}/>
         {session.user && store.canEdit(session.user) &&
             <div className={styles.icons}>
                 <Button

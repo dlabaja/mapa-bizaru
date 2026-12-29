@@ -7,13 +7,15 @@ import {MediaFolder} from "@/enums/media-folder";
 
 // singleton
 export class MediaService {
-    public readonly mediaRelUrl = "/media"
-    private readonly _mediaFolder = path.resolve(process.cwd(), "public", this.mediaRelUrl);
+    private readonly _mediaFolderName = "media"
+    public readonly mediaRelUrl = `/${this._mediaFolderName}`
+    private readonly _mediaFolder = path.resolve(process.cwd(), "public", this._mediaFolderName);
     private readonly _imgFormats = ["jpeg", "jpg", "png", "webp", "avif", "gif", "bmp"];
     private readonly _videoFormats = ["mp4", "webm", "mov", "mkv", "avi", "m4v"];
 
     public async init(subfolders: string[]) {
         for (const subfolder of subfolders) {
+            console.log(path.join(this._mediaFolder, subfolder))
             await fs.promises.mkdir(path.join(this._mediaFolder, subfolder), {recursive: true})
         }
     }

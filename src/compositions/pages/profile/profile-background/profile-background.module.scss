@@ -1,15 +1,11 @@
-$backgroundHeight: 200px;
-
 .container {
   position: relative;
-  height: $backgroundHeight;
 }
 
-.background {
+.container > img {
   object-fit: cover;
   width: 100%;
   max-width: 800px;
-  height: $backgroundHeight;
   border: 2px solid $black;
   border-radius: $borderRadiusSmall;
 }

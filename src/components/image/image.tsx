@@ -4,7 +4,7 @@ import ImageNext from "next/image";
 import {StaticImport} from "next/dist/shared/lib/get-img-props";
 
 interface Props {
-    image: StaticImport|string
+    src: StaticImport|string
     alt: string
     width?: number
     height?: number
@@ -12,10 +12,10 @@ interface Props {
 }
 
 export function Image(props: Props) {
-    const {image, alt, width, height, style} = props;
+    const {src, alt, width, height, style} = props;
 
     return <ImageNext 
-        src={image} 
+        src={src} 
         alt={alt}
         width={width}
         height={height}

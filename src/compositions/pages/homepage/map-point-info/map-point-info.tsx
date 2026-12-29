@@ -7,6 +7,7 @@ import {FlexColumn} from "@/components/flex/flex-column";
 import styles from "./map-point-info.module.scss";
 import {MapPointStore} from "@/compositions/pages/homepage/map-point-info/map-point-store";
 import {MapPointInfoButtons} from "@/compositions/pages/homepage/map-point-info/map-point-info-buttons";
+import {Image} from "@/components/image/image";
 
 interface Props {
     store: MapPointStore
@@ -20,7 +21,9 @@ export const MapPointInfo = observer((props: Props) => {
     const {user} = useSession();
 
     return <FlexColumn gap={FlexGap.SMALL_16}>
-        {store.point.infoImg && <img src={store.point.infoImg.src} className={styles.img}/>}
+        {store.point.infoImg && <div className={styles.img}>
+            <Image src={store.point.infoImg.src} alt={store.point.name} height={200} width={600}/>
+        </div>}
         {user && <MapPointInfoButtons {...props} user={user} />}
         <FlexColumn gap={FlexGap.SMALLEST_4}>
             <Heading text={store.point.name} level={1} lineHeight={1} ellipsis/>
