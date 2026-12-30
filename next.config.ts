@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false
   },
+  output: "standalone",
   sassOptions: {
     loadPaths: [path.join(process.cwd(), "src/styles")],
     additionalData: `@use "@/styles/_vars" as *;`, 

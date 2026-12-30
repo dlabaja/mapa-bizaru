@@ -1,0 +1,41 @@
+# docker compose up -d --build
+
+services:
+  nextjs:
+    build:
+      context: .. # workdir
+      dockerfile: ./docker/next/Dockerfile
+    image: mb-next
+    container_name: mb-next
+    volumes:
+      - /srv/mapa-bizaru/data:/app/data # from:to
+      - /srv/mapa-bizaru/public:/app/public
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    expose:
+      - 3000
+    networks:
+      - app_net
+    restart: unless-stopped
+  
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    image: mb-nginx
+    container_name: mb-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - nextjs
+    networks:
+      - app_net
+    restart: unless-stopped
+
+networks:
+  app_net:
+    driver: bridge
