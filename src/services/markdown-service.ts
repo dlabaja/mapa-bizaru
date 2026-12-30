@@ -17,8 +17,8 @@ export class MarkdownService {
     private readonly _markdownDir: string;
     private readonly _markdowns = new Map<number, IMarkdown>();
 
-    constructor(markdownDir: string) {
-        this._markdownDir = markdownDir;
+    constructor() {
+        this._markdownDir = path.resolve(process.cwd(), "public", "wiki");
     }
 
     public async init() {

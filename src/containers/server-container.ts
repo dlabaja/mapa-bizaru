@@ -38,7 +38,7 @@ async function registerServer(container: AppContainer) {
         throw new Error("Connection string not found");
     }
 
-    const markdownService = new MarkdownService(path.resolve(process.cwd(), "src", "data", "wiki"));
+    const markdownService = new MarkdownService();
     const mediaService = new MediaService();
 
     container.register({
