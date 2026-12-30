@@ -17,7 +17,7 @@ interface Params {
 
 // suspense aby next neřval a já si mohl zjistit params
 export default function Page({params}: { params: Promise<Params> }) {
-    return <Suspense fallback={<div></div>}>
+    return <Suspense fallback={null}>
         <PageContent params={params}/>
     </Suspense>
 }
