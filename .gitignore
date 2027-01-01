@@ -49,3 +49,5 @@ public/media/point/*
 public/media/point_info/*
 public/media/post/*
 public/wiki/*
+
+docker/out

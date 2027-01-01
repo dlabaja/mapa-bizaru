@@ -41,12 +41,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # public
 COPY --from=builder --chown=node:node /app/public ./public
+RUN rm -rf ./public/media ./public/wiki
 
 # práva pro cache (.next)
 RUN mkdir .next
 RUN chown node:node .next
 
-# idk
+# vybuilděný části nextu
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 

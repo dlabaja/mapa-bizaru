@@ -7,9 +7,10 @@ services:
       dockerfile: ./docker/next/Dockerfile
     image: mb-next
     container_name: mb-next
-    volumes:
-      - /srv/mapa-bizaru/data:/app/data # from:to
-      - /srv/mapa-bizaru/public:/app/public
+    volumes: # from:to
+      - /srv/mapa-bizaru/data:/app/data
+      - /srv/mapa-bizaru/public/media:/app/public/media
+      - /srv/mapa-bizaru/public/wiki:/app/public/wiki
     environment:
       NODE_ENV: production
       PORT: 3000

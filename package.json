@@ -8,9 +8,7 @@
     "start": "next start",
     "install-deps": "npm install",
     "drizzle-migrate": "npx drizzle-kit generate && npx drizzle-kit migrate",
-    "lint": "tsc --noEmit",
-    "docker-build": "docker compose -f docker/docker-compose.yaml build --progress=plain",
-    "docker-save": "docker save -o docker/mb-next.tar mb-next && docker save -o docker/mb-nginx.tar mb-nginx"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
