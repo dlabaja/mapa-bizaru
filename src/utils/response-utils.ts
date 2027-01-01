@@ -9,7 +9,7 @@ export function serverError(message: string) {
 }
 
 export function ok(data?: any) {
-    return NextResponse.json(data);
+    return NextResponse.json(data ?? {ok: true});
 }
 
 export function fileTooBig() {

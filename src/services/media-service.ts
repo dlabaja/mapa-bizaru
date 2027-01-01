@@ -15,7 +15,6 @@ export class MediaService {
 
     public async init(subfolders: string[]) {
         for (const subfolder of subfolders) {
-            console.log(path.join(this._mediaFolder, subfolder))
             await fs.promises.mkdir(path.join(this._mediaFolder, subfolder), {recursive: true})
         }
     }

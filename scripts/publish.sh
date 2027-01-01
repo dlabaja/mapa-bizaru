@@ -22,5 +22,5 @@ docker compose -f ../docker/docker-compose.yaml --progress plain build
 docker save -o ../docker/out/mb-next.tar mb-next && docker save -o ../docker/out/mb-nginx.tar mb-nginx
 
 scp -r "../docker/docker-compose.yaml" "${SERVER_SSH_ADDRESS}:/srv/mapa-bizaru/docker-compose.yaml"
-scp -r "../docker/out/*" "${SERVER_SSH_ADDRESS}:/srv/mapa-bizaru/docker-images"
+scp -r ../docker/out/* "${SERVER_SSH_ADDRESS}:/srv/mapa-bizaru/docker-images"
 { cat ./_publish-server.sh; } | ssh -T "${SSH_OPTS[@]}" "${SERVER_SSH_ADDRESS}" 'bash -s'
