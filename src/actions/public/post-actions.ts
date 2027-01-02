@@ -31,6 +31,15 @@ export async function editPostAction(postId: number, content: string) {
     
     const db = await getDb()
 
+    if (user.admin) {
+        await db.update(post).set({
+            content: content,
+        }).where(and(
+            eq(post.id, postId),
+        ));
+        return;
+    }
+    
     await db.update(post).set({
         content: content,
     }).where(and(
@@ -52,11 +61,21 @@ export async function removePostAction(postId: number) {
     loggingService.log(`Removing post ${postId}`)
     
     const db = await getDb();
-    const result = await db.delete(post)
-        .where(and(
-            eq(post.id, postId),
-            eq(post.authorId, user.id)
-        ))
+    
+    let result;
+    if (user.admin) {
+        result = await db.delete(post)
+            .where(and(
+                eq(post.id, postId),
+            ))
+    }
+    else {
+        result = await db.delete(post)
+            .where(and(
+                eq(post.id, postId),
+                eq(post.authorId, user.id)
+            ))
+    }
     
     if (!result.rowsAffected) {
         return;

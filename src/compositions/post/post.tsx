@@ -53,7 +53,7 @@ export const PostComponent = observer((props: Props) => {
                 <Text fontSize={FontSize.XS_16}>
                     {formatDate(post.datePublished, "dd. MM. yyyy")}
                 </Text>
-                {user?.id === author.id &&
+                {(user?.id === author.id || user?.admin) &&
                     <FlexRow gap={FlexGap.SMALLEST_4}>
                         {onEditClick &&
                             <Button
